@@ -1,0 +1,158 @@
+\subsection{Proton Absorption Study}
+
+Protons leaving the target will encounter different materials on their way to the detector stack. In their passage, there is a probability that they will undergo elastic and inelastic collisions, or otherwise lose enough energy that they will be stopped or knocked out of the acceptance of the detectors. In this study, the number of protons lost that could have made a trigger but did not are quantified. In reality, it is the chance that a proton will be transmitted successfully all the way to the final trigger detector that is calculated and apply this as an efficiecy correction to the data cross section. The study was performed three different ways. The first study is a back-of-envelope calculation of materials, thicknesses, and their interaction and collision lengths. The second study used a GEANT4 simulation of materials. And the third way involves using \heep singles and coincidence data to calculate the ratio of the number of events within a good region of the SHMS acceptance (electron detector) that \textit{should} have had a proton within the HMS acceptance (proton detector), these are singles events, to those events that \textit{did} get detected, from the coincidence data.
+
+\subsubsection{Materials List}
+
+Calculating proton absorption using this method is simple. One only needs to compile a list of all materials, their thicknesses, and their densities to calculate the effective area the proton goes through, called X here. Then, one uses the nuclear collision length ($\lambda_T$), which is the mean free path a particle will take before undergoing any kind of nuclear reaction. It uses the total cross section to get the mean distance travelled by the particle before interacting, as follows:
+
+\begin{equation}
+    \lambda_T = \frac{A}{N_A \,\sigma_{Total}}
+\end{equation}  
+
+Where A is the atomic mass of said particle, and $N_A$ is Avogadro's number. Also, one uses the interaction length ($\lambda_I$) which is the mean free path a particle will take before an inelastic collision occurs. It uses the inelastic cross section only:
+\begin{equation}
+    \lambda_I = \frac{A}{N_A\,\sigma_{inelastic}}
+\end{equation} 
+Then, taking the average of the collision and interaction lengths, one can model the proton absorption as $1-e^{-\sum_i{X_i/\bar{\lambda_i}}}$. The total proton absorption found from this method was 6.22\%. Tab. \ref{tab:materials_list} contains the complete list of materials and quantities needed to calculate the proton absorption from each component. The materials interaction and collision lengths were taken from the PDG \cite{PDG:2026}.
+
+\begin{table}[h!]
+    \small
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|m{4em}|m{4em}|c|>{\centering\arraybackslash}X|}
+        \hline
+        Component (Material) & Thickness [cm] & Density [g/$cm^3$] & X [g/$cm^2$] & $\bar{\lambda}$ [g/$cm^2$] & X/$\bar{\lambda}$ & Proton Absorption [\%]\\
+        \hline
+        \hline
+        Target (LH$_2$) & 3.97 \footnotemark & 0.071 & 0.281 & 47.4 & 0.00593 & 9.23\\
+        \hline
+        Target Vessel Wall (Al) \cite{Meekins:targ_config} & 0.026 & 2.70	& 0.070 & 88.5	& 7.96e-4 &	1.24\\
+        \hline
+        Air x2 \cite{Jones:PC} & 95 &	0.001 &	0.095 & 75.7 &	0.001	& 1.95\\
+        \hline
+        Scattering Chamber Window (Al) \cite{Wood:hallc_std_equip_man} & 0.051	&2.70	& 0.137 & 88.5	& 0.002 & 2.41\\
+        \hline
+        Dipole Exit (Al) \cite{Jones:PC} & 0.028 & 2.70 & 0.075 & 88.5 &	8.53e-4	& 1.33\\
+        \hline
+        Vacuum Vessel Entrance (Kevlar) \cite{Jones:PC} & 0.038	&1.44&	0.055 & 67.3 & 8.15e-4 & 1.27\\
+        \hline
+        Vacuum Vessel Entrance (Mylar) \cite{Jones:PC}& 0.013 &	1.4	& 0.018 & 71.9	& 2.47e-40	& 0.38\\
+        \hline
+        DC Entrance/Exit Windows x4 (Mylar) \cite{Mkrtchyan_2013} & 0.010 & 1.4 & 0.014 & 71.9 & 1.98e-4 & 0.31 \\
+        \hline
+        DC Gas x2 (50/50 Ethane/Ar) \cite{Mkrtchyan_2013} & 30 &	0.001 &	0.043 & 84.8& 5.07e-4 &	0.78\\
+        \hline
+        Scintillator Plane (Plastic) \cite{Wood:hallc_std_equip_man} &2 &	1.03 &	2.06 & 69.3	& 0.030 & 46.36 \\
+        \hline
+        Aerogel Air Gap (Air) & 25	&0.001	&0.025& 75.7 & 3.30e-4 & 0.51\\
+        \hline
+        HGC Entrance/Exit Windows (Al) \cite{Wood:hallc_std_equip_man} & 0.102 & 2.70 &	0.274 & 88.5 & 0.003 &	4.83\\
+        \hline
+        HGC Gas ($C_4F_8O$ at 0.4 atm) \cite{Wood:hallc_std_equip_man} & 152.4	&0.004	& 0.610 & 79.3 & 0.008 & 11.96\\
+        \hline
+        HGC Mirror (SiO$_2$) \cite{Li:thesis}& 0.3 & 2.2 & 0.66 & 81.5	& 0.008 & 12.60\\ 
+        \hline
+        \hline
+        Total Proton Absorption & - & - &- &- & 0.0642 & \textbf{6.22}\\
+        \hline
+    \end{tabularx}
+    \caption{List of materials in the path of the proton from the target up to the second scintillator plane in the HMS. X is the effective amount of material the proton goes through. $\bar{\lambda}$ is the average of the nuclear collision length $\lambda_T$ and the interaction length $\lambda_I$. The proton absorption column shows the percent of the total contribution for each component with the total proton absorption percentage from all components shown at the end.}
+    \label{tab:materials_list}
+\end{table}
+\footnotetext{Thickness taken at smallest angle setting for maximum path through target}
+
+
+\subsubsection{GEANT4 Simulation}
+
+This GEANT4 simulation is a modification of an existing SHMS materials simulation \cite{Postuma:shmsPA}. The \texttt{hmsPA} code contains all HMS detectors, their materials, thicknesses, and positions from the focal plane. It incorporates energy and angular dependencies of cross sections, in contrast to using only total cross sections. This simulation was provided with focal plane and delta events from a hydrogen elastics run in the \deep experiment, so it is capable of accurately model particles going through the focal plane. The main advantage of using this GEANT4 simulation is that it is able to distinguish between stopped particles and missed triggers. The key difference is that some stopped particles might still make a successful 3/4 trigger via secondaries or showers. The quantity of interest is the missed triggers, and this is what is calculated using the other different methods as well.
+
+The original SHMS simulation, and thus the HMS one as well, is based on the example code \texttt{basic/B5}, which is freely available with the GEANT4 source code. This example code is a double-arm spectrometer simulation with drift chambers, hodoscopes, and calorimeters. The physics list implemented is the current GEANT4 default \texttt{FTFP\_BERT} \cite{ALLISON2016186} which models elastic, inelastic, and capture processes, and reproduces accurate calorimeter response. It also includes \texttt{G4OpticalPhysics}, to model Cerenkov radiation, and \texttt{G4EmLivermorePhysics} \cite{ALLISON2016186} for better handling of electromagnetic interactions at low energies. Significant modifications have been made to core classes. Some of these are \texttt{PAPrimaryGeneratorAction}, which allows to generate events using GEANT4's particle gun and to read in focal plane variables, and \texttt{PADetectorConstruction}, which defines detector geometry and materials. For a more detailed list of other modified classes refer to \cite{Postuma:technote}.
+
+After running the simulation for 100,000 events, the results summarized in tab. \ref{tab:GEANT4} were obtained. Note that using this method, the proton absorption was calculated by the number of identified protons that were detected. This was found to be 6.029 $\pm$ 0.008\%. The number of missed triggers was taken from the number of events that had less than three planes fired in the hodoscopes. This is more akin to what is calculated using the other methods. The number of missed 3/4 triggers was found to be 5.19\%.
+
+\begin{table}
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \multicolumn{2}{|c|}{\texttt{hmsPA} GEANT4 Simulation} \\
+        \hline
+        Total Events & 100000 \\
+        \hline
+        Missed 3/4 Triggers & 5.19\% \\
+        \hline
+        Stopped Tracks & 6.90\% \\
+        \hline
+        Proton Absorption & 6.029 $\pm$ 0.008\% \\
+        \hline
+    \end{tabular}
+    \caption{Summary of results from GEANT4 simulation.}
+    \label{tab:GEANT4}
+\end{table}
+
+
+%[1] https://geant4.web.cern.ch/documentation/dev/plg_html/PhysicsListGuide/reference_PL/FTFP_BERT.html
+% [2] https://geant4.web.cern.ch/documentation/pipelines/master/plg_html/PhysicsListGuide/electromagnetic/Liv.html
+% [3] https://github.com/acpostuma/shmsPA/blob/master/shmsPA_Technote_Postuma.pdf
+
+\subsubsection{Data Driven Method}
+For this study, \heep coincidence and singles data, as well as, aluminum dummy target data are used. First, with the coincidence data, one determines a good acceptance region in angle and $\delta$. The elastics events are selected based on missing energy. Fig. \ref{fig:em_delta_acc} shows the initial acceptance cuts on \xptar, \yptar, and $\delta$ for the HMS and SHMS. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/missing_energy.pdf}
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/delta_acceptance_SHMSvsHMS.pdf}
+    \caption{On the left, missing energy for \heep coincidence run 20851, the black line shows where the cut was placed. On the right, the $\delta$ acceptance for elastic events for the same run. The blue and red lines show where the cuts on the SHMS and HMS $\delta$ were placed.}
+    \label{fig:em_delta_acc}
+\end{figure}
+
+Then, the angular acceptance cuts are selected for those events that pass the missing energy and $\delta$ cuts. These cuts are an initial choice and will be refined later. Fig. \ref{fig:ang_acc} shows the initial angular acceptance cuts chosen. Afterward, using all cuts selected thus far, the Z-target variable from the aluminum target dummy run is looked at in order to select an area that cuts out the target walls cleanly. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/SHMS_ang_acc.pdf}
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/HMS_ang_acc.pdf}
+    \caption{SHMS and HMS angular acceptance. The blue and red lines show where the cuts are placed on \yptar and \xptar respectively.}
+    \label{fig:ang_acc}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.80\textwidth]{Proton Absorption/plots/SHMS_ztar_Al_dummy_run20857.pdf}
+    \caption{SHMS $Z_{tar}$ for aluminum dummy run 20857. The red lines show where the cut was placed.}
+\end{figure}
+
+Now, using the singles run, one can determine the number of elastics electrons detected in the SHMS within the good acceptance region that \textit{should} have a proton in coincidence in the HMS side ($e^-_{should}$), and the number of protons that \textit{did} get detected in the HMS ($e^-_{did}$), within the good acceptance region. Eq. \ref{eq:eshould_edid} details the cuts included in the selection of the \textit{should} and \textit{did} events. For the \textit{should} events, one applies cuts on SHMS momentum acceptance, SHMS angular acceptance, SHMS $Z_{tar}$, SHMS calorimeter PID (cut on normalized $E_{dep}/P$), and invariant mass. The cut on invariant mass was done from 0.9 GeV to 1.0 GeV to cleanly select elastic events. On the other hand, for the \textit{did} events, one applies all \textit{should} cuts, plus cuts on the HMS momentum acceptance and the SHMS hodoscope 3/4 trigger (TRIG1).
+ 
+\begin{equation} \label{eq:eshould_edid}
+\begin{split}
+    &e^-_{should} = \text{SHMS}\,\delta\; \land \;\text{SHMS}\,X'_{tar} \;\land\; \text{SHMS}\,Y'_{tar} \;\land\; \text{SHMS}\,Z_{tar} \;\land\; \text{SHMS CAL PID} \;\land\; W \\
+    &e^-_{did} = e_{should} \;\land\; \text{HMS}\,\delta\; \land \; \text{SHMS TRIG1}
+\end{split}
+\end{equation}
+
+Applying these cuts on the SHMS angular acceptance variables allows one to look at the proton transmittance along \xptar and \yptar. This will let one refine the angular acceptance cuts to a range where the transmittance is stable. This can be observed in fig. \ref{fig:PA_xptar_yptar}. Now all the cuts needed to determine the overall proton absorption are calculated.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/shms_xptar_did_should_ratio.pdf}
+    \includegraphics[width=0.48\textwidth]{Proton Absorption/plots/yptar_did_should_ratio.pdf}
+    \caption{Proton transmittance calculated using the SHMS angular acceptance variables. The blue lines show where the new cuts on SHMS \xptar and \yptar are. These are (-0.017, 0.017) rad for \xptar and (-0.007, 0.007) rad for \yptar.}
+    \label{fig:PA_xptar_yptar}
+\end{figure}
+
+The final step is to look at the invariant mass using the cuts defined in eq. \ref{eq:eshould_edid} and calculate the proton transmittance as follows:
+
+\begin{equation} \label{eq:PA}
+    \begin{split}
+        &\epsilon_{pTr} = \frac{e^-_{did}/\epsilon_{htrk}}{e^-_{should}} \\
+        &\delta\epsilon_{pTr} = \frac{\sqrt{e^-_{should}-(e^-_{did}/\epsilon_{htrk})}}{e^-_{should}}
+    \end{split}
+\end{equation}
+
+Where the $e^-_{did}$ events have been divided by the HMS tracking efficiency ($\epsilon_{htrk}$), since it uses variables that require tracking. The SHMS tracking efficiency would also be needed for the same reason but since both $e^-_{did}$ and $e^-_{should}$ use the SHMS quantities, it cancels out. Fig. \ref{fig:PA} shows the result for the proton transmittance was $0.953\pm0.011$. This is equivalent to a proton absorption of $4.69\pm1.1\%$. All three methods of calculating the proton absorption were consistent with each other within uncertainty. Ultimately, the data-driven method result was used in the cross section calculation.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.80\textwidth]{Proton Absorption/plots/PA.pdf}
+    \caption{Proton transmittance calculated from the invariant mass in the singles run 20857.}
+    \label{fig:PA}
+\end{figure}

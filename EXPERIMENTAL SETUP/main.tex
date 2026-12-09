@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=1.0in,bottom=1.25in,left=1.5in,right=1.0in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{subcaption}
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage{tabularx} %control whole table width
+\usepackage{enumitem}
+\usepackage{pifont} % more bullet styles
+\usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
+
+
+% for editing \paragraph{} 4th level heading
+\usepackage{titlesec}
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries\itshape}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+
+%fonts I like
+\usepackage{cmbright}
+%\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$D(e,e'p)n$}
+\newcommand{\heep}{$H(e,e'p)n$}
+\newcommand{\eep}{$(e,e'p)$}
+
+\lstset{style=mystyle}
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=true,maxbibnames=10]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+%\addbibresource{boiling.bib}
+\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+
+\title{Deuteron Experimental Setup}
+\author{Gema Villegas}
+\date{August 2026}
+
+\begin{document}
+\doublespacing
+\maketitle
+\section{Jefferson Lab and CEBAF}\label{section:Jefferson Lab and CEBAF}
+
+% History of JLAB
+% [1] The founding of CEBAF https://lss.fnal.gov/archive/other/fprint-95-02.pdf
+% [2] Making the case for Jefferson Lab https://iopscience.iop.org/article/10.1088/1742-6596/299/1/012001/pdf
+% [3] Jefferson Lab Historical timeline https://www.tiki-toki.com/timeline/entry/2240819/Jefferson-Lab-Historical-Timeline/
+% [4] The Jefferson Lab 12 GeV Upgrade https://arxiv.org/pdf/1009.3503
+
+During the 1960s and 1970s, the nuclear physics landscape was divided into two main focus areas: a group which studied particle production using electrons at high energies, and another group which investigated nuclear structure at mid-range energies but high duty factors. Duty factor is an accelerator metric which measures the amount of time the beam is active during a given interval. This metric was more relevant in the past, when pulsed linear accelerators (linacs) were more common. These would deliver microsecond pulses followed by millisecond pauses, allowing the machine to cool down and lowering the power needed; Their typical duty factors were $<\sim$1\%.
+
+SLAC at Stanford was constructed in the 60s to address the needs of higher energies, while higher duty factors were partially answered by the 400 MeV linac at MIT-Bates constructed in the 70s. It was clear, though, that the physics needed a more powerful machine. 
+
+By the end of the 70s, the picture of the atomic nucleus was in contention. Physicists already knew of the existence of quarks, both supported by experimental evidence and Quantum Chromodynamics which emerged at the beginning of the decade. It was also believed that the strong nuclear force was mediated by the exchange of mesons and that these were also responsible for the shape and size of nucleons due to a ``meson cloud''. To study the behavior of quarks in nuclear media, they used coincidence experiments, which had great success at giving information about the initial configuration of the nucleons inside an atomic nucleus. But it was evident that these experiments performed with electrons needed high duty factor machines due to their very low cross sections. A continuous beam would deliver electrons evenly spread out over time reducing the amount of accidentals that happen during the reaction time. By 1979, the community performing coincidence experiments with electrons had grown considerably, and they rallied behind the idea of a continuous electron beam facility.
+
+James McCarthy, who was a student of Robert Hofstadter, spearheaded the efforts to build a continuous accelerator. Robert Hofstadter won the Nobel Prize in 1961 for his pioneering contributions in electron scattering experiments. McCarthy gathered an accelerator building team and made the Continuous Electron Beam Accelerator Facility (CEBAF) a dream come true. However, McCarthy's team, which became the Southeastern Universities Research Association (SURA) was considered a dark horse in the competition for the design of the new accelerator facility. There were five main contenders: MIT-Bates, University of Illinois, Argonne National Laboratory (ANL), the National Bureau of Standards (NBS, or NIST today), and SURA, which presented proposals to the DOE for funding. MIT-Bates was considered the front-runner, with a design that supported a modest step-up in energy up to 2 GeV. SURA had great political support, yet it was the underdog in the competition with a more risky/cutting-edge design with greater energy capabilities to 4 GeV and more. Higher energies offered the possibility to breach a new frontier, studying quarks in nuclear matter. 
+
+The National Science Advisory Committee (NSAC) in 1983 formed the Panel on Electron Accelerator Facilities which would oversee the decision on which design to go with. By aligning themselves with the recommendations of the NSAC and the overall sentiment of the nuclear physics community at the time of a 4 GeV or more machine, SURA came on top. SURA had a design for a \$146.9 million 4 GeV linac stretcher, which was shown it could be readily upgraded to 6 GeV or more. Then, under Hermann Grunder as director, in 1985, CEBAF took on the design that most resembles how it looks like today. This is a racetrack-shaped electron beam accelerator which spans 1.4 km long and 30 ft deep underground, as in fig. \ref{fig:jlab12}. This design relies on superconducting radio frequency (srf) technology, which was in its infancy then; a risky and controversial move on their part. But advances in 1984, on elliptical srf cavities encouraged the decision. The director was ultimately convinces by the superior technology which would allow CEBAF to meet the energy needs and circumvent the criticisms of the scientific community. CEBAF was posed to develop this cutting edge technology. Three experimental halls were part of the design, with different capabilities. For a more detailed and enthralling history refer to Catherine Westfall's ``The Founding of CEBAF'' [1], and Franz Gross' ``Making the Case for Jefferson Lab'' [2].
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{plots/jlab_12gev.png}
+    \caption{Jefferson Lab design for the 12 GeV upgrade.}
+    \label{fig:jlab12} 
+\end{figure}
+
+The first beam was delivered to Hall C in 1994, and in 1995 it reaches the target 4 GeV of energy delivered. By the turn of the century, it already had capabilities for 6 GeV with the vision for further upgrades. The 6 GeV scientific program consisted of:
+\begin{itemize}
+    \item[\ding{112}] Charge distributions in the neutron and deuteron
+    \item[\ding{112}] Coincidence measurements of single particle emission
+    \item[\ding{112}] Two-body correlations in nuclei
+    \item[\ding{112}] Production of excited nucleons
+    \item[\ding{112}] Strangeness in nuclei
+    \item[\ding{112}] Numerical solutions to QCD
+    \item[\ding{112}] Parity-violating asymmetries
+    \item[\ding{112}] Structure functions for deep inelastic scattering
+    \item[\ding{112}] Generalized parton distributions
+\end{itemize}
+
+The plans for a 12 GeV upgrade were already cooking by 2001. The accelerator upgrade consisted of the addition of 5 cryomodules to each linac section, with new 7-cell cavities. The linacs then have an output of 1.1 GeV acceleration or 100 MeV per cryomodule. With the addition of a new fifth and a half pass, the beam has the capabilities to deliver 2.2 GeV, 4.4 GeV, 6.6 GeV, 8.8 GeV and 11 GeV to halls A, B, C, and D. Hall D also has the capability for 12 GeV. The beam can reach intensities up to 85 $\mu$A and $\sim$85\% polarization [3][4]. It had the following physics motivations: 
+\begin{itemize}
+    \item[\ding{112}] Search for exotic mesons $\rightarrow$ study confinement and the vacuum structure of QCD
+    \item[\ding{112}] Parity-violating experiments $\rightarrow$ physics beyond the standard model
+    \item[\ding{112}] Valence parton distributions $\rightarrow$ nuclear structure with broader kinematic reach
+    \item[\ding{112}] Generalized parton distributions $\rightarrow$ nuclear tomography/3D structure of nucleons
+\end{itemize}
+
+All halls were upgraded to fully exploit the new higher energy capabilities. Hall C had the addition of the Super High Momentum Spectrometer (SHMS), along with refurbishing of the existing High Momentum Spectrometer (HMS). For the spectrometer design specifications see section [] below.
+
+\section{Hall C Beamline}\label{section:Hall C Beamline}
+The experiment central to this dissertation, deuteron electrodisintegration (E12-10-003) was performed in Hall C of Jefferson Lab. The polarized electrons are produced at the injector by shining a laser into a Ga-As photo-cathode which produces bunches of electrons at the same frequency as the laser. Magnets guide the electron bunches into the first linear accelerator, the North linac, where a series of resonating radio frequency (RF) cavities give them a 1.1 GeV ``push". Then, more magnets guide the electrons into the South linac, where they get pushed once more. This process can be repeated up to five times for Halls A, B, and C and five and a half times for Hall D, for a total of 11 GeV and 12 GeV respectively.
+
+The Hall C beamline encompasses different systems which measure the beam energy, current, and polarization, as well as, measure and control its position. The beam enters through a stainless steel tubing entrance into the optics channel, composed of 8 dipoles, 12 quadrupoles, 8 hexapoles (rarely used), and 8 beam correctors, which focus and bend the beam 34.3$^\circ$ into the hall. Then, it goes through the target and into the beam dump undeflected. A Compton polarimeter and a Moller polarimeter are positioned in the Hall C alcove, between the green shield wall where the beam pipe first enters the hall, and the hall entrance.
+
+The beamline diagnostic systems consist of beam position monitors (BPMs), beam current monitors (BCMs), wire scanners or harps, and beam rastering systems. The positions of most these components are shown in figs. \ref{fig:beam_comp} and \ref{fig:beam_comp_down}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/hallc_beamline_components.png}
+    \caption{Beamline diagnostic equipment located in between the hall entrance and the target chamber. From source [2]}
+    \label{fig:beam_comp} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/hallc_beamlime_downstream.png}
+    \caption{Beamline downstream of the target. Two large BPMs are located just before the beam dump. From source [2]}
+    \label{fig:beam_comp_down} 
+\end{figure}
+
+% beam energy meas 1993 https://proceedings.jacow.org/p93/PDF/PAC1993_2136.PDF
+% [2] CYero Thesis 
+% table of 12 gev energy measurements https://hallcweb.jlab.org/wiki/index.php?title=Table_of_12_GeV_Beam_Energy_Measurements
+% [3]Hall C Equipment Manual https://hallcweb.jlab.org/safety-docs/Summer2022/Standard-Equipment-Manual.pdf
+% SHMS NIM paper https://arxiv.org/pdf/2503.08706
+
+\subsection{Beam Position Monitors}\label{section:Beam Position Monitors}
+There are three BPMs located 3.71 m (A), 2.25 m (B), and 1.23 m (C) upstream from the target chamber as shown in fig. \ref{fig:beam_comp}. They provide non-invasive accurate beam position measurements. The BPMs consist of a section of the beam pipe with four wire antennae that resonate at the same frequency of the beam (1.497 GHz) located at 45$^\circ$ from the beam coordinate system as shown in fig. \ref{fig:bpm}. As the beam traverses through the pipe it will produce signals proportional to how close it is to each antenna. The difference in the signals from opposite antenna over their sum (DOS) is one of the ways that the relative position is measured.  This measurement is accurate to 100 $\mu$m for currents above 1 $\mu$A. Then, this reading (in the EPICS coordinate system) is sent to the EPICS system and updated every 0.3 seconds. An alternate position measurement, on an event basis, is sent to the CODA data stream which has to be calibrated with the EPICS data. There are large diameter BPMs located downstream of the target, to track the beam on the way to the dump. These are shown in fig. \ref{fig:beam_comp_down}.
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=7cm 2cm 6cm 1cm, clip, width=0.7\textwidth]{plots/BPM_diagram.pdf}
+    \caption{Beam position monitor diagram. Inside the beam section are four antennae that resonate at the same frequency as the beam, with a signal amplitude proportional to the proximity to each wire. The position is then determined in the EPICS system, from the difference in the signals at opposite ends over their sum or DOS. Diagram inspired from source [3]}
+    \label{fig:bpm} 
+\end{figure}
+
+\subsection{Beam Current Monitors}\label{section:Beam Current Monitors}
+The goal of the BCMs is to perform stable non-invasive current measurements during beam operations. There are six beam current measurement systems: the primary set consists of BCM1, Unser monitor, and BCM2, while the secondary set consists of BCM4A, BCM4B, and BCM4C. The primary and secondary sets are located 7.7 m and 13 m upstream from the target, respectively, as shown in fig. \ref{fig:beam_comp}. The current monitoring systems are very sensitive to temperature fluctuations and thus are thermally insulated at 110$^\circ$F.
+
+The BCMs are stainless steel resonant cavities tuned to the beam frequency with a pick-up antenna inside. The output voltage level induced by the passing beam is proportional to the current. They provide continuous current monitoring during data taking since their signal offset is stable, provided their gains are properly calibrated to the Unser monitor current. 
+
+On the other hand, the Unser monitor is a parametric current transformer with very stable gains but a drifting offset which has to be properly calibrated. It provides an absolute measurement of the current against which all the other current measurements are calibrated. However, because the offset drifts every couple of minutes, it cannot be used to measure the current continuously during operations. The Unser monitor is toroidal in shape, with the circular parts made of a highly permeable material which gets magnetized in the presence of the beam's electromagnetic field. To cancel out the induced field, a current is induced in the coils around the toroid which are proportional to the beam current.
+
+\subsection{Harp Scanners}\label{section:Harp Scanners}
+There are several harp scanners placed throughout the beamline to provide absolute position and beam sized information. The harps located at positions 3C07 and 3C17 (see fig. \ref{fig:hallc_arc}), before and after the arc into the hall, are used in the beam energy measurement procedure. The harps located upstream of the target, in between the BPMs, are used to calibrate the BPMs, see fig. \ref{fig:beam_comp}. The harp scanners have a fork-like frame with three wires in a zigzag formation between the prongs, see fig. \ref{fig:harp}. During a scan, the fork is inserted into the beam pipe at 45$^\circ$, and when the wires intersect the beam they measure its size and position in the harp coordinate system, as shown in fig. \ref{fig:harp}. This measurement is invasive so data taking stops while a scan is in process.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/harp.png}
+    \caption{Harp scanner diagram. From source [2]}
+    \label{fig:harp} 
+\end{figure}
+
+\subsection{Beam Raster}\label{section:Beam Raster}
+%[1] raster https://www.sciencedirect.com/science/article/pii/S0168900204021874
+
+The typical size of the beam is 200-700 $\mu$m in diameter, which raises concerns of overheating for the beam facing elements like targets and beam dump. The goal of the beam raster is to spread out the beam over a larger area, which mitigates issues like boiling and density fluctuations in cryogenic targets, and damaging solid targets and other beam facing components due to overheating. The beam raster is a system of vertical and horizontal air-core magnets, driven by AC currents, which rapidly and evenly spread the beam over a larger area. The raster system relevant to this experiment is the Fast Raster, located $\sim$14 m upstream from the target as shown in fig. \ref{fig:beam_comp}. The raster size used for this experiment was 2 mm $\times$ 2 mm. A figure of the rastered beam variables X vs. Y is shown in fig. \ref{fig:raster}, which demonstrates how the beam is evenly spread out over the 2 mm $\times$ 2 mm area. For a more in depth description of the beam raster systems see [1]
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/raster.pdf}
+    \caption{Fast raster X vs. Y for $P_m = 120$ MeV/c run 20871. This plot shows how the beam is evenly spread over a 2 mm $\times$ 2 mm area.}
+    \label{fig:raster} 
+\end{figure}
+
+\subsection{Beam Energy Measurement}\label{section:Beam Energy Measurement}
+% [1] CYan beam energy measu https://proceedings.jacow.org/p93/PDF/PAC1993_2136.PDF
+% [2] table of 12gev measurement https://hallcweb.jlab.org/wiki/index.php?title=Table_of_12_GeV_Beam_Energy_Measurements
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/hallc_arc.png}
+    \caption{Depiction of the arc diverting the beam into Hall C. There are harps at the beginning, middle (not drawn), and end of the arc, used to measure the energy of the beam. An electron will emit synchrotron radiation while traversing the arc. From source [2]}
+    \label{fig:hallc_arc} 
+\end{figure}
+
+The energy measurement procedure in Hall C involves using the arc which bends the beam into the hall as a spectrometer. Only the dipoles and harp scanners, located at the start and end of the arc, are used for this procedure. Measuring the start and end positions of the beam, together with very accurate magnetic field integrals, this procedure gives an absolute  energy measurement to 10$^{-3}$ accuracy. A more accurate $\sim$10$^{-4}$ relative measurement can be done using the harps in the middle of the arc. Fig. \ref{fig:hallc_arc} shows a schematic of the beam energy measurement.
+
+During regular beam operations, all different magnets produce a second-order achromatic beam. Using only the dipoles, the beam dispersion allows for a very accurate energy measurement. This measurement uses the Lorentz force to calculate the momentum of the electrons exiting the arc.
+\begin{equation}
+    |\vec{F}_B| = e|\vec{v}_e|B_\perp = \frac{\gamma m_e |\vec{v}_e|^2}{\rho_c}
+\end{equation}
+
+Where $e = 1.602\times 10^{-19}$ C, $\vec{v}_e$ is the velocity of the electron traversing the arc, $B_\perp$ is the perpendicular component of the magnetic field, and $\rho_c$ is the curvature radius. The curvature radius can be expressed as $\rho_c = \tfrac{dL_{||}}{d\theta_{arc}}$ through the infinitesimal arc length and angle segments. This way the electron's momentum can be expressed as:
+\begin{equation}
+    p_e = eB_\perp\frac{dL_{||}}{d\theta_{arc}} = e \frac{\int_{0}^{L}B_\perp dL_{||}}{\theta_{arc}}
+\end{equation}
+
+Since the dipole fields are not constant, they must be integrated over the length of the arc, and $\theta_{arc} = 34.3^\circ$. A table with beam energy measurements using this technique is available at [2].
+
+The energy measurement does not account for energy loss due to synchrotron radiation in the arc. The formula for this energy loss is given by:
+\begin{equation}
+    \Delta E_{\text{sync}}= \frac{e}{3\varepsilon_0(m_0c^2)^4 } \frac{E^4}{\rho_c}
+\end{equation}
+
+Which reduces to eq. \ref{eq:sync} for electrons in the Hall C arc.  
+\begin{equation}\label{eq:sync}
+    \Delta E_{\text{sync}} [\text{keV}] = 88.46 \frac{E^4 [\text{GeV}^4]}{\rho_c [\text{m}] } \frac{\theta_{arc}[^\circ]}{360^\circ}
+\end{equation}
+
+Then, for an energy measurement of 10.549 (done June 12, 2022), radius of curvature $\rho_c=40.09$ m, and $\theta_{arc} = 34.3^\circ$, the resulting energy loss due synchrotron radiation is $\Delta E_{sync}=0.0026$ GeV. Also, the resulting relative uncertainty in the beam energy at the target would be $\frac{\delta E}{E} = 4.6 \times 10^{-4}$ by propagating the synchrotron energy loss to the beam uncertainty.
+
+% write about how you did the energy measurement
+For this instance of the E12-10-003 deuteron experiment, the energy was determined from an average of seven 5-pass energy measurements. These were all the available 5-pass energy measurements at the time this procedure was done. This procedure was suggested by Mark K. Jones, since a dedicated energy measurement was not done for this experiment. The specific measurements used are shown in tab. \ref{tab:Ebeam}. There are two measurements in this table, $E_{beam}\pm \delta E_{beam}$ are the measurements using the harps in the middle of the arc, and $E_{beam}^{\text{HALLC:p}}$ are the values from the EPICS HALLC:p variable which is a continuous measurement done with the BPMs at the start and end of the arc, and recorded throughout data-taking. Their respective full-arc synchrotron radiation  energy loss $\Delta E_{sync}$ is also listed in the table. A correction factor for the energy value used was devised using the ratio of the harp measurement (corrected for synchrotron loss) to the HALLC:p value, shown in eq. \ref{eq:Ecorr}.
+
+\begin{equation} \label{eq:Ecorr}
+    \mathcal{f}_E^{corr} = \frac{E_{beam} - \tfrac{1}{2}  \Delta E_{sync}}{E_{beam}^{\text{HALLC:p}}}
+\end{equation}
+
+This correction factor was calculated for each energy measurement and also listed in the table. Then, taking a set of 16 runs evenly spaced out throughout the experiment, the HALLC:p energy value was extracted and averaged out to be 10.537. And, applying the average correction factor of 1.00048, the final corrected energy value is \textbf{10.542}.
+
+\begin{equation}
+    E_{beam}^{corr} = E_{beam}^{\text{HALLC:p,avg}}\cdot \mathcal{f}_E^{corr,avg} = 10.537*1.00048 \text{ GeV} = 10.542\text{ GeV}
+\end{equation}
+
+The relative uncertainty from the averaged measurements is obtained by adding beam uncertainties and sychrotron losses, normalized by the beam energy, in quadrature and dividing by the number of measurements. This results in $\tfrac{\delta E}{E} = 1.75 \times 10^{-4}$. This could be used in the calculation of systematic uncertainty due to kinematic variables done in section [].
+
+\begin{table}
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Date & $E_{beam}$ [GeV] & $\delta E_{beam}$ [GeV]& $\Delta E_{sync}$ [GeV]& $E_{beam}^{\text{HALLC:p}}$ [GeV]& $\mathcal{f}_{E}^{corr}$ \\
+        \hline
+        04-30-2018 &  10.6031 & 0.00415  &    0.00265 &   10.5977 &  1.00039 \\ 
+        10-04-2018  & 10.5991 & 0.00415 &      0.00265 &   10.5976 & 1.00002 \\
+        03-13-2019 & 10.2140 &  0.00404 &      0.00265 &   10.2054 & 1.00072 \\
+        02-20-2020  & 10.3927 & 0.00409 &      0.00244 &   10.3862 &  1.00051 \\
+        08-19-2020 &  10.3907 & 0.00409  &     0.00244 &   10.3852 & 1.00041 \\
+        06-12-2022  & 10.5494 & 0.00414 &    0.00260  &   10.5392 & 1.00084 \\
+        09-19-2023 &  10.5444 & 0.00414 &    0.00260 &    10.5378 & 1.00051 \\
+        \hline
+    \end{tabular}
+    \caption{Table of 12 GeV energy measurement used in the energy determination procedure for E12-10-003. $E_{beam}\pm \delta E_{beam}$ is the energy measurement done using the harps in the middle of the arc, $\Delta E_{sync}$ is the synchrotron radiation calculated for the whole arc using eq. \ref{eq:sync}, $E_{beam}^{\text{HALLC:p}}$ is the EPICS variable containing the energy measurements from the BPMs in the arcs, and $\mathcal{f}_{E}^{corr}$ is the correction factor applied to the experimental energy measurement explained in the text in eq. \ref{eq:Ecorr}}
+    \label{tab:Ebeam}
+\end{table}
+
+\section{Hall C Target}\label{section:Hall C Target}
+% [3]Hall C Equipment Manual https://hallcweb.jlab.org/safety-docs/Summer2022/Standard-Equipment-Manual.pdf
+
+%Target
+\begin{figure}
+    \centering
+    \includegraphics[trim=2cm 5cm 1cm 3cm, clip,width=\textwidth]{plots/scat_chamb-1.pdf}
+    \caption{Scattering chamber CAD drawings. The side of the thin aluminum window is shown. From [3]}
+    \label{fig:scat_chamb} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{plots/scattering_chamber_photo.png}
+    \caption{Photo of the scattering chamber exit window. The ripples in the aluminum are from its hydro formed design. From [3]}
+    \label{fig:exit_window} 
+\end{figure}
+
+The beam can be split off and sent into a Hall at 1 to 5 pass energies. In Hall C, it is guided through beamline into the fixed cryogenic target chamber. This is a 2-inch thick aluminum hollow cylinder designed to isolate the beamline vacuum from each spectrometer so that they could rotate freely within the confines of the target windows. The target chamber contains the systems of targets used for Hall C experiments. In its standard configuration, the target system has a vertical ladder mechanism which gives the ability to utilize a variety of targets while an experiment is running. A thin 0.02-inch thick aluminum window faces the spectrometers and an exit beam pipe protrudes from it confining the angular range at which scattered particles can easily exit the chamber without interfering with the exit beam. These angles are 3.2$^\circ$ to 77$^\circ$ on the HMS side, 3.2$^\circ$ to 47$^\circ$ on the SHMS side, horizontally, and $\pm$17.3$^\circ$ vertically. The spectrometer entrance windows are placed close to the target exit window. So, a particle scattered at the target has to traverse through the target cell window, scattering chamber exit window, some air, and through the spectrometer entrance window before encountering the spectrometer vacuum. What is actually seen by the spectrometers is further limited by the rotation of the spectrometers and their vertical angular acceptance \ref{tab:spec_perf}. CAD drawings of the scattering chamber are shown in fig. \ref{fig:scat_chamb} and a photo of the exit window facing the spectrometers is shown in fig. \ref{fig:exit_window}.
+
+The target system relevant to this experiment is the target ladder containing three cryogenic gas targets that can be set to circulate liquid hydrogen (LH$_2$), \textbf{liquid deuterium} (LD$_2$) and gaseous helium ($^3$He or $^4$He), and a series of solid targets, which hang at the bottom. CAD drawings of the target ladder are shown in fig. \ref{fig:tar_ladder}. The movement of the target is controlled remotely via a graphical user interface managed by the target operator during data-taking. The targets used in the E12-10-003 experimental run in Feb-Mar 2023 were LH$_2$ in loop 1, LD$_2$ in loop 2, 10-cm Al dummy, and the solid $^{12}$C. This can be observed in the target GUI show in fig. \ref{fig:tar_gui}. 
+
+\begin{itemize}
+    \item[\ding{112}] \textbf{Liquid Hydrogen (10 cm)}: this target is kept at a temperature of 19.0$\pm$0.1 K and a pressure of 24$\pm$2 PSIA. The freezing temperature of liquid hydrogen is 13.86 K and the boiling temperature is 22.24 K. At nominal conditions, the density of the target is 0.0723 g/cm$^3$ and the stopping power $\tfrac{dE}{dx}$ is $\sim$4.8 MeV/g/cm$^2$. This target was used to perform a delta scan of the SHMS, in which hydrogen elastic scattering data was focused at different point in the delta acceptance of the spectrometer. These runs are used for calibrations: studying the SHMS acceptance, determining kinematic offsets, studying proton absorption in the HMS, and determining hydrogen elastics normalization.
+    \item[\ding{112}] \textbf{Liquid Deuterium (10 cm)}: this target is kept at a temperature of 22.0$\pm$0.1 K and a pressure of 24$\pm$2 PSIA. The freezing temperature of liquid deuterium is 18.73 K and the boiling temperature is 25.13 K. At nominal conditions, the density of the target is 0.167 g/cm$^3$ and the stopping power $\tfrac{dE}{dx}$ is $\sim$2.4 MeV/g/cm$^2$. This is the main target of this experiment used for the production runs.
+    \item[\ding{112}] \textbf{Aluminum Dummy (10 cm)}: this target consists of thin aluminum foils mounted at a distance resembling the cryogenic target cell entrance and exit windows, for this experiment it was 10 cm. Their purpose is to mimic the background coming from the cell's windows, so it can be subtracted from the data. The foils are around 1 mm thick, making them around 10 times thicker than the cell windows which are typically around 0.005 in. 
+    \item[\ding{112}] \textbf{Carbon-12:} this is a solid target used to perform a luminosity scan for a study on target boiling for the cryogenic targets.
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=5cm 5cm 5cm 3cm, clip,width=\textwidth]{plots/target-ladder.pdf}
+    \caption{Standard configuration target ladder. The top three loops are the cryogenic liquid and gas targets which run liquid hydrogen or deuterium, as well as, gas helium, respectively. Bellow, are the aluminum dummy targets, configured to match the size of the target cells, optics targets, and the solid target ladder. From [3]}
+    \label{fig:tar_ladder} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/target_gui.png}
+    \caption{Target GUI screenshot, taken during the E12-10-003 experimental run.}
+    \label{fig:tar_gui} 
+\end{figure}
+
+The solid targets are cooled by conduction from the cryotargets which provide a 20 K thermal reservoir. In contrast, the cryotargets are part of a circulating system that passes the target gas through a heat exchanger to liquefy, then the fluid circulates through the target cell and finally flows back into the heat exchanger. There are heaters and a fan which aid with the fluid circulation and temperature regulating in the loop. Also, the loop is cooled down by a 15 K helium supply from the end-station refrigeration or ESR. The amount of coolant sent around each loop is controlled via a Joule-Thompson (JT) valve, which can be remotely opened or closed via the target GUI, and it is a task of the target operator to manage the ESR supply consumption.
+
+\section{Hall C Spectrometer Package}\label{section:Hall C Spectrometer Package}
+%Hall C Spectrometer Package
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/HMS_detector_rendering_yerothesis.png}
+    \caption{The High Momentum Spectrometer (HMS) detector stack.}
+    \label{fig:hms_schematic} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/SHMS_detector_rendering_yerothesis.png}
+    \caption{The Super High Momentum Spectrometer (SHMS) detector stack.}
+    \label{fig:shms_schematic} 
+\end{figure}
+
+Hall C's primary experimental equipment consists of two spectrometers with a similar blueprint capable of performing high-precision cross section measurements at high luminosity. These are the HMS and SHMS as seen in figs. \ref{fig:hms_schematic} and \ref{fig:shms_schematic}. The HMS operates on the right side of the beamline while the SHMS is on the left. Both spectrometers consist of a set of magnets which guide charged particles into a concrete/lead shielding hut where the different detector systems reside. All equipment: hut, magnet, and support systems, are mounted on a rotating framework which allows to set each spectrometer central ray at different angles with respect to the beamline. This angle is set up remotely by reading the floor markings through a camera feed, as shown in fig. \ref{fig:floor_angle}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.35\textwidth]{plots/IMG_1815-1.pdf}
+    \includegraphics[width=0.35\textwidth]{plots/IMG_1815-2.pdf}
+    \caption{Angle reading on the spectrometer railing. The angle is adjusted remotely from the counting house by reading the angle on the floor with aid from the vernier from the camera feed.}
+    \label{fig:floor_angle} 
+\end{figure}
+
+\begin{table}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{|l|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        Parameter & HMS Specification & SHMS Specification\\
+        \hline
+        \hline
+        Central Momentum Range (GeV/c) & 0.4 -- 7.4 & 2 -- 11\\
+        \hline
+        Momentum Acceptance (\%) & $\pm$10 & -10 -- 22 \\
+        \hline
+        Momentum Resolution (\%) & 0.1 -- 0.15 & 0.03 -- 0.08 \\
+        \hline
+        Scattering Angle Range ($^\circ$) & 10.5 -- 90 & 5.5 -- 40 \\
+        \hline
+        Target Length Accepted at Max Angle (cm) & 10 & 25 \\
+        \hline
+        Horizontal Angle Acceptance (mrad) & $\pm$32 & $\pm$18 \\
+        \hline
+        Vertical Angle Acceptance (mrad) & $\pm$85 & $\pm$45 \\
+        \hline
+        Solid Angle Acceptance (msr) & 8.1 & 4.0 \\
+        \hline
+        Horizontal Angle Resolution (mrad) & 0.8 & 0.5 -- 1.2\\
+        \hline
+        Vertical Angle Resolution (mrad) & 1.0 & 0.3 -- 1.1 \\
+        \hline
+        Target Resolution -- $Y_{tar}$(cm) & 0.3 & 0.1 -- 0.3 \\
+        \hline
+        Maximum Event Rate (kHz) & 4 -- 5 & 4 -- 5 \\
+        \hline
+        Maximum Flux in Acceptance (MHz) & $\sim$5 & $\sim$5 \\
+        \hline
+        Electron/Hadron Discrimination & $>$1000:1 at 98\% efficiency & $>$1000:1 at 98\% efficiency \\
+        \hline
+        Pion/Kaon Discrimination & 100:1 at 95\% efficiency & 100:1 at 95\% efficiency \\
+        \hline
+    \end{tabularx}
+    \caption{HMS and SHMS performance specifications.}
+    \label{tab:spec_perf}
+\end{table}
+
+The spectrometers are composed of the following systems, which are further explained the sections below:
+\begin{itemize}
+\item[\ding{112}] Entrance slits
+\item[\ding{112}] Magnets         
+\item[\ding{112}] Drift Chambers
+\item[\ding{112}] Hodoscopes
+\item[\ding{112}] Threshold Cherenkov Detectors             
+\item[\ding{112}] Calorimeters                  
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=8.6cm 0cm 10cm 0cm,clip,width=0.7\textwidth]{plots/shms_stack_photo.pdf}
+    \caption{Photo of SHMS detector stack. From left to right are visible the back layer of hodoscopes, aerogel PMTs, heavy gas Cherenkov, front layer of hodoscopes, drift chambers, and noble gas Cherenkov.}
+    \label{fig:shms_back_photo} 
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=22cm 0.1cm 24.5cm 0cm,clip,width=0.3\textwidth]{plots/shms_back_photo.pdf}
+    \caption{SHMS photo of aerogel detector, S2X/S2Y hodoscope pair, and pre-shower and shower layers of calorimeter.}
+    \label{fig:shms_back_photo} 
+\end{figure}
+
+% Add spectrometer performance specifications
+
+% Hall C Equipment Manual https://hallcweb.jlab.org/safety-docs/Summer2022/Standard-Equipment-Manual.pdf
+% SHMS NIM paper https://arxiv.org/pdf/2503.08706
+\subsection{Spectrometer Pre-Hut Elements}\label{section:Spectrometer Pre-Hut Elements}
+
+\subsubsection{Slit Systems}
+Each spectrometer is equipped with an octagonal-shaped collimator slit, which defines the acceptance, and a sieve slit for optical studies. For the HMS, the entrance slits are installed before the first quadrupole (Q1) magnet. For the SHMS, these are located in between its horizontal bender (HB) magnet and Q1 magnet.
+
+\subsubsection{Magnets}
+After the entrance slits, a series of superconducting magnets guide the particles to the detector hut. The HMS has three quadrupole magnets (Q1, Q2, and Q3) for focusing the stream of particles, and a upward-bending dipole (D) to vertically disperse particles according to momentum. The SHMS has an identical magnet package (Q1, Q2, Q3, and D) with the addition of a horizontal bending (HB) dipole located between the target chamber and the entrance slit. The HB magnet bends particles that match the SHMS central momentum by $3^\circ$ away from the beamline and into the entrance slit. The central momentum of the magnets can be programmed by selection of the coil currents.
+
+\subsection{Detectors}\label{section:Detectors}
+\subsubsection{Drift Chambers}
+The drift chambers used in both spectrometers are classic wire chambers where layers of cathode-anode planes of wires are surrounded by an ionizing gas mixture inside a metal plate frame. A particle flying through the gas will ionize it producing an avalanche of electrons which can be `caught` by a nearby sense wire, then recorded by a time-to-digital converter (TDC). Both the HMS and SHMS have similar drift chambers installed around 2017 for the 12 GeV era upgrade. For information on the legacy HMS drift chambers refer to [2].
+
+\paragraph{Design\/}
+
+% SHMS drift chambers https://hallcweb.jlab.org/document/howtos/shms_drift_chambers.pdf
+% [2] HMS drift chambers https://www.sciencedirect.com/science/article/pii/0168900295007377
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/SHMS_drift_chamber.png}
+    \caption{SHMS drift chambers design}
+    \label{fig:pDC} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/IMG_1803(1)-1.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/IMG_1803(1)-2.pdf}
+    \caption{SHMS (left), and HMS (right) drift chamber photos.}
+    \label{fig:DC_photo} 
+\end{figure}
+
+ The drift chambers are the first detector system a particle encounters in the spectrometer stack and their function is to accurately measure charged particles' momenta and angle from the central ray of the spectrometer. The two identical half-drift chamber planes are mounted on an aluminum frame separated by 80 m from the middle plane. The active area is 80 cm $\times$ 80 cm cut out to match the focal plane of the spectrometer. Each chamber package contains 6 planes of wires in different orientations surrounded by aluminum plates which provide structural support. A fiberglass plane is located the middle of each half-chamber which supports the discriminator cards that read out the data from the sense wires. The active area is cut out of the fiberglass and covered by Mylar\texttrademark. A wire plane is formed by 20 $\mu$m gold tungsten sense wires followed by 80 $\mu$m copper plated beryllium field wires, separated by 0.5 cm. Each wire plane is in between cathode planes made of 5 mm thick copper plated Kapton\texttrademark. The wire planes are labeled X, U, and V for their orientations. The X plane is oriented horizontally, parallel to the hall floor. The U plane is rotated 60$^\circ$ clockwise around the spectrometer central axis. The V plane is rotated 60$^\circ$ counterclockwise around the spectrometer central axis. Rotating the planes from top to bottom creates the planes X', U', and V'. This rotation produces planes in the same orientation but shifted by half a cell, for left-right distinction. A schematic of the planes' configuration is shown in fig. \ref{fig:DC_schematic}. The SHMS has the planes arranged in U, U', X, X', V, V' order for DC1 and V', V, X', X, U', U order for DC2 in a 180$^\circ$ rotation around the vertical axis of DC1. The HMS has them in identical order with V, and V' swapped. 
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0.5cm 0.5cm 0.5cm 0.5cm,clip,width=\textwidth]{plots/drift_chamber_view1.pdf}
+    \includegraphics[trim=0.5cm 0.5cm 0.5cm 0.5cm,clip,width=0.7\textwidth]{plots/drift_chamber_view2.pdf}
+    \caption{Drift chamber schematics. The top figure shows how the inside planes are arranged, the bottom figure shows an imagined front view of what the wire planes would look like from the perspective of a particle traveling through the spectrometer}
+    \label{fig:DC_schematic} 
+\end{figure}
+
+The drift chambers are sealed tight and a 50/50 gas mixture of Ethane and Argon flows across the planes. The gas mixture serves the purpose of producing ionization avalanches for the sense wires and quenching runaway electrons for better quality signals. The cathode planes and field wires are kept at a negative potential $<$ 3 kV, while the sense wires are grounded. This produces an electric field pointing away from sense wires towards nearby field wires and cathode planes.
+
+\paragraph{Calibration\/}
+
+\subsubsection{Hodoscopes}
+The hodoscopes are groups of $\approx$ 10-26 long scintillator paddles arranged vertically or horizontally to form a plane, each paddle has a Photo-Multiplier Tube (PMT) at each end. If a particle passes through a paddle capable of exciting the scintillator material, light will be emitted in the paddle which can be collected by the PMTs. The main function of the hodoscopes is to set the trigger for the detector read-out electronics. The signals are read by both TDCs and ADCs for the most accurate timing measurement.
+
+\paragraph{Design\/}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{plots/hodo_schematic.png}
+    \caption{Schematic of a hodoscope pair of planes.}
+    \label{fig:hodo_schematic} 
+\end{figure}
+
+Both spectrometers have four hodoscope planes: two horizontal (S1X/S2X) and two vertical (S1Y/S2Y), arranged in an (S1X-S1Y)-(S2X-S2Y) formation. The first pair of planes is located just after the drift chambers, and the second set is located in between the aerogel plane and the pre-shower layer on the SHMS and the heavy gas Cherenkov and the pre-shower layer on the HMS. Using the signals from each plane, several triggers can be formed. One is the 3-out-of-4 hodoscope trigger, which requires the signal of at least three planes. 
+
+In the SHMS, the S1X, S1Y, and S2X planes contain plastic scintillators, while the S2Y plane contains quartz or fused silica scintillators. In the HMS, all planes contain plastic scintillators. The dimensions of the paddles are summarized in tab. \ref{tab:paddles}. To avoid gaps in between paddles, they overlap by about 0.5 cm in a stack. Plastic scintillators, or the traditional kind, work because in the presence of charged particles, the molecules in the material will get excited and subsequently relax back into the ground state by emitting a photon of a specific wavelength. Quartz scintillators, on the other hand, work through the Cherenkov effect where a particle travelling faster than light in the medium will emit electromagnetic disturbances. These signals can them be picked up by the PMTs located at each paddle end. The design specifications of the paddles ensure $\geq$99\% detection efficiency, independent on the position on the paddle, $\approx$100 ps time resolution, and capable of enduring very high event rates ($>$1 MHz). 
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \cline{2-9}
+       %\multirow{2}{*}{} & \multicolumn{4}{4}{HMS} &\multicolumn{4}{4}{SHMS}\\
+       \multicolumn{1}{c|}{\multirow{2}{*}{}} & \multicolumn{4}{c}{HMS}& \multicolumn{4}{|c|}{SHMS}\\
+       \cline{2-9}
+        \multicolumn{1}{c|}{}& S1X & S1Y & S2X & S2Y & S1X & S1Y & S2X & S2Y\\
+        \hline
+        Length (cm) & 75.5 & 120.5 & 75.5 & 120.5 & 100.0 & 100.0 & 110.0 & 125.0 \\
+        \hline
+        Height (cm) & 8.0 &8.0 &8.0 &8.0 &8.0 &8.0 & 10.0 & 5.5\\
+        \hline
+        Thickness (cm) & 1.0 & 1.0 & 1.0 & 1.0 & 0.5 & 0.5 & 0.5 & 2.5 \\
+        \hline
+        \# of paddles & 16 & 10 & 16 & 10 & 13 & 13 & 14 & 21(16 in use) \\
+        \hline
+    \end{tabular}
+    \caption{Summary paddles specifications for each scintillator plane in the hodoscope detectors. The length aligns with the y-axis in the spectrometer coordinate system (horizontal/parallel to the hall floor), the height aligns with the x-axis (vertical), and the thickness aligns with the z-axis. }
+    \label{tab:paddles}
+\end{table}
+
+\paragraph{Calibration\/}
+
+\subsubsection{Threshold Cherenkov Detectors}
+The main function of the Cherenkov (ChER) detectors is to identify high momentum charged particles. The detection mechanism relies on the Cherenkov effect, in which a particle that can traverse a transparent medium faster than a photon, will produce a conical shock-wave of radiation due to the electromagnetic disturbance in that medium. The medium's refractive index can be set up as a threshold to trigger Cherenkov radiation based on particles of a particular mass and momentum. Note that due to the expected low coincidence rates and background in the \deep experiment, additional particle identification was not needed at the trigger level. 
+
+
+\paragraph{Design\/}
+% Wenliang li thesis https://uregina.scholaris.ca/items/635ec693-2d63-492c-bfc0-678454821fcb
+
+Both the HMS and SHMS have heavy gas-based Cherenkovs. Additionally, the SHMS has a noble gas-based and an aerogel-based Cherenkovs. 
+
+\paragraph{Calibration\/}
+
+\subsubsection{Calorimeters}
+A calorimeter is essentially a radiation bucket. Their main purpose is to catch all the energy of the incoming particles via ionization or Bremsstrahlung radiation. Electrons and positrons in a high $Z$ medium lose their energy mainly via Bremsstrahlung radiation which is produced by the change in speed brought about the atoms' electromagnetic fields. Then, the given off photon can go on to produce an electron-positron pair or interact with other electrons in the medium, triggering a shower. Other particles are more likely to deposit their energy in the detector via ionization ($\frac{dE}{dx}$) which is why the main use for the calorimeters in this experiment is to cleanly select electrons.
+
+\paragraph{Design\/}
+The HMS calorimeter consists of 4 vertical stacks of 13 long lead glass blocks coupled to PMTs at one or two ends. The first layer is labelled the pre-shower, and is used at the trigger label to detect the earliest showers in the detectors which correlate to electrons. The subsequent layers constitute the ``shower" and are meant to catch the remaining radiation. The SHMS calorimeter has a different design, the pre-shower layer is a vertical stack of 14 lead glass blocks coupled to a PMT at each end. The shower layer consists of 228 lead blocks arranged in a grid, pointing in the incoming particle direction, each coupled to a PMT at the far end.  
+
+\paragraph{Calibration\/}
+
+\section{Data Acquisition and Trigger Logic}\label{section:Data Acquisition and Trigger Logic}
+
+\newpage
+%\printbibliography
+
+\end{document}

@@ -1,0 +1,705 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.0in,right=1.0in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage{tabularx} %control whole table width
+\usepackage{enumitem}
+\usepackage{pifont} % more bullet styles
+\usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
+
+
+%\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+
+%fonts I like
+%\usepackage{cmbright}
+\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$D(e,e'p)n$ }
+\newcommand{\heep}{$H(e,e'p)$ }
+\newcommand{\eep}{$(e,e'p)$ }
+\newcommand{\xptar}{$X'_{tar}$\,}
+\newcommand{\yptar}{$Y'_{tar}$\,}
+
+\lstset{style=mystyle}
+
+\setlength{\jot}{10pt} % Change 10pt to your preferred spacing
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=true,maxbibnames=10,backref=true]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+\addbibresource{ch5.bib}
+\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+
+\title{Cross Section Extraction and Systematics}
+\author{Gema Villegas}
+\date{August 2026}
+
+\begin{document}
+ 
+\maketitle
+\section{Experimental \deep Cross Section}\label{section:Experimental deep Cross Section}
+
+% reference Povh - Particles and Nuclei
+\begin{figure}
+    \centering
+    \includegraphics[trim=0.5cm 0.1cm 0.5cm 0.1cm,clip,width=1.0\textwidth]{plots/xsec_diagram.pdf}
+    \caption{Cross section diagram. A flux of electrons with cross-sectional area $A$ is incident on a target with thickness $D$. The detectors P and H are located some distance from the target and have acceptances $\Delta\Omega_e\Delta E'$ and $\Delta\Omega_p$, respectively.}
+    \label{fig:xsec_diagram} 
+\end{figure}
+
+The experimental differential cross section for the \deep experiment can be defined more generally for a typical two spectrometer arms coincidence experiment. A schematic of the reaction is shown in fig. \ref{fig:xsec_diagram}. An incident electron beam with cross-sectional area $A$ has a flux on the target $\Phi_e$, which is equal to the number of electrons hitting the target per unit time per unit area. This is equivalent to the product of number of electrons in the volume of the beam times their velocity.
+\begin{equation}
+    \Phi_e = \frac{\dot{N}_e}{A} = n_e \cdot v_e = [\text{Area}\times\text{Time}]^{-1}
+\end{equation}
+
+The number of particles seen by the beam in the target is then $N_t = n_t \cdot A \cdot D$, where $n_t$ is the density of particles in the target, and $D$ is the thickness of the target. At this point it is convenient to define luminosity $\mathcal{L}$ as the product of the number of electrons per unit time incident on the target times the density of particles and the thickness of the target, as in eq. \ref{eq:lumi}:
+\begin{equation} \label{eq:lumi}
+    \mathcal{L} = \Phi_e \cdot N_t = \dot{N}_e \cdot n_t \cdot D = [\text{Area}\times\text{Time}]^{-1}
+\end{equation}
+
+Then, the detectors $H$ and $P$ located some distance from the target have a solid angle acceptance of $\Delta\Omega_p$ and $\Delta\Omega_e$ respectively. Also, the acceptance for the energy measurement of the electrons at $P$ is $\Delta E'$. Therefore, the rate of the reactions seen by these detectors is proportional to the differential cross section, as in eq. \ref{eq:N_react}.
+\begin{equation}\label{eq:N_react}
+    \dot{N}_{react} = \mathcal{L} \cdot \frac{d^5\sigma}{d\Omega_e d\Omega_p dE'} \cdot \Delta\Omega_e \Delta\Omega_p \Delta E'
+\end{equation}
+
+In simple terms, the differential cross section for this coincidence experiment is:
+\begin{equation}
+    \frac{d^5\sigma}{d\Omega_e d\Omega_p dE'} = \frac{\dot{N}_{react}}{\mathcal{L} \cdot \Delta\Omega_e \Delta\Omega_p \Delta E'} = \frac{\text{Reaction Rate Detected}}{\text{Luminosity} \cdot \text{Reaction Phase Space}} = \frac{[\text{Area}]}{[\text{Angle}^2 \times\text{Energy}]}
+\end{equation}
+In this \deep experiment the differential cross section is in units of $\tfrac{\mu b}{\text{MeV}\cdot sr^2}$. The acceptance of the \deep reaction depends on the specific kinematics and was modeled by the Monte Carlo SIMC. Given an input beam energy $E_b$, SIMC randomly generates the spectrometer angles $X'_{tar}, Y'_{tar}$ and recoil electron energies $E'$ for each event. This completely determines the kinematics of the reaction which can subsequently be calculated. The generated angles and electron energies form the complete phase space acceptance for this reaction $(\Delta\Omega_e,\,\Delta\Omega_p,\,\Delta E')$. The SIMC generated phase space is normalized by the ratio of the accepted events $N_{acc}$ over the total generated events $N_{gen}$. The angles $X'_{(e,p),tar},\, Y'_{(e,p),tar}$ are converted from spectrometer coordinates to spherical coordinates via the factor $J_{spec\rightarrow sph}$. This forms the SIMC phase hyperspace $V^{SIMC}_{PS}$, as in eq. \ref{eq:V_PS}.
+
+\begin{equation}\label{eq:V_PS}
+    V^{\text{SIMC}}_{PS} = \tfrac{N_{acc}}{N_{gen}}\cdot J_{spec\rightarrow sph}\cdot \Delta X'_{e,tar}\Delta Y'_{e,tar} \Delta X'_{p,tar}\Delta Y'_{p,tar} \Delta E' = \tfrac{N_{acc}}{N_{gen}}\Delta\Omega_e\Delta\Omega_p\Delta E'
+\end{equation}
+
+Integrating over the rate of incident electrons gives the total number of electrons or charge accumulated. To reduce the number of times the Monte Carlo is run, which can be time-consuming, each SIMC simulation is normalized to 1 mC. The reaction rate can be integrated over the entire experiment to obtain the total number of \deep coincidence events detected or the experimental yield $Y$.
+\begin{equation}
+    \int \left(\frac{dN}{dt}\right)_{react}\, dt = Y_{react}
+\end{equation} 
+
+The experimental yield has to be corrected for inefficiencies and normalized by the total charge, so it can be comparable to the simulation. The corrected yield is corrected for radiative effects $\mathcal{f}_{rad}$, tracking efficiencies for both the HMS and SHMS $\epsilon_{htrk}, \epsilon_{ptrk}$, total EDTM livetime $\epsilon_{tLT}$, target boiling effect $\epsilon_{tgtBoil}$, proton transmission effect $\epsilon_{pTr}$, and normalized with the total charge $Q_{tot}$, as in eq. \ref{eq:Ycorr}. 
+
+\begin{equation}\label{eq:Ycorr}
+    Y_{corr} = \frac{Y_{uncorr}\cdot \mathcal{f}_{rad}}{Q_{tot}\cdot  \epsilon_{htrk}\cdot \epsilon_{ptrk} \cdot \epsilon_{tLT} \cdot \epsilon_{tgtBoil} \cdot \epsilon_{pTr}}
+\end{equation}
+
+Therefore, the \deep five-fold differential cross section can be more explicitly defined as:
+\begin{equation}
+    \left(\frac{d^5\sigma}{d\Omega_e d\Omega_p dE'}\right)_{(P_m,\theta_{rq})} = \left(\frac{Y_{corr}}{\mathcal{L} \cdot V^{\text{SIMC}}_{PS}}\right)_{(P_m,\theta_{rq})}
+\end{equation}
+
+Here the result is a cross section binned in $(P_m,\theta_{rq})$ calculated for an arbitrary bin center. This cross section will then be transported to the average vertex kinematics via the correction $\mathcal{f}_{VC}$, which will complete the five-fold differential cross section extraction.
+\begin{equation}
+    \left(\frac{d^5\sigma}{d\Omega_e d\Omega_p dE'}\right)_{(\overline{P}_{m,v},\overline{\theta}_{rq,v})} =  \left(\frac{d^5\sigma}{d\Omega_e d\Omega_p dE'}\right)_{(P_m,\theta_{rq})} \cdot \mathcal{f}_{VC,(P_m,\theta_{rq})}
+\end{equation}
+
+The following sections in this chapter detail how each of these normalization factors are obtained and applied to the experimental yield. This is accompanied by the systematic uncertainty analysis of this experiment.
+
+
+\section{Data Normalization}\label{section:Data Normalization}
+
+\subsection{Charge Normalization}\label{section:Charge Normalization}
+In order to have a fair comparison between data and simulation, they must be taken at the same charge. To limit the amount of times the simulation is run for all different currents in all the different data runs, instead, the data yield is normalized by the total charge accumulated in a run or group of runs. The normalization is performed after the runs are combined for a given setting, with their total charge determined. The charge used in the analysis was from BCM1. For more information about BCMs refer back to section []. The uncertainty in the charge comes from the calibration of the BCMs and is dependent on the current. For instance, for BCM1 it was determined to be 2.2\% at 10 $\mu A$ and 1\% at 60 $\mu A$. 
+
+The error model is built as follows:
+\begin{equation}
+    \frac{dI}{I} = \sqrt{(4\delta_{\text{gain}})^2 + \left(\frac{\delta_{\text{offset}}}{I}\right)^2 + \delta_{\text{wire}}^2 + \left(\frac{\delta_{\text{non-linearity}}}{I}\right)^2} 
+\end{equation}
+
+Where the relative error in the current, e.g. BCM1, is calculated by sum in quadrature of the errors in the gain, $\delta_{\text{gain}}$, the offset, $\delta_{\text{offset}}$, the wire calibration of the BCMs, $\delta_{\text{wire}}$, and the non-linearity of the BCMs at high currents, $\delta_{\text{non-linearity}}$. The result is the relative error of the current.
+
+Since the deuteron experiment did not take any BCM calibration runs during its data taking period. The run used for the BCM calibration was from the previous XEM2 experiment (EMC, E12-10-008 and $x > 1$, E12-06-105), taken in January 2023. The gain for BCM1 is 5615.16 with an error of 0.23\%. The error in the gain is multiplied by 4 at the suggestion of D. Mack [], to account for temperature fluctuations from the time that the BCM calibration run was taken to the time the experiment ran at the end of February 2023. The offset for BCM1 is 2390.66 with an error of 0.19 $\mu$A; the error in the offset was taken as is. The error in the wire calibration of the BCMs is 0.2\%. The error due to the non-linearity correction is calculated as is eq. \ref{eq:dnonlin}, where it only kicks in after a current of 50 $\mu$A. Fig. [] shows the error model and its individual components for BCM1. After getting the relative uncertainties for the current, it is multiplied by the total charge in the run to obtain the absolute uncertainty in the charge for that run.
+
+\begin{equation} \label{eq:dnonlin}
+    \delta_{\text{non-linearity}} = \frac{1}{2}(0.00175)\text{MAX}(I-50,0)^2
+\end{equation}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{plots/BCM1_error_model.pdf}
+    \caption{BCM1 error model. During the experiment, most runs were kept at currents between 30 $\mu$A and 60 $\mu$A ensuring an error around 1\% for the charge normalization.}
+    \label{fig:BCM1error} 
+\end{figure}
+
+\subsection{Spectrometer Tracking Efficiencies}\label{section:Spectrometer Tracking Efficiencies}
+
+In order to account for inaccuracies in the determination of particle tracks by the Hall C spectrometer algorithms (either selecting wrong tracks or missing tracks), a tracking efficiency is calculated. The spectrometer tracking efficiency measures the efficacy of the drift chambers, and the ensemble of detectors used to determine a good particle track. It is defined as the ratio of the particle tracks that were detected over the particles that should have made a clean track through the detector stack but did not. This is shown in eq. \ref{eq:htrk,etrk}. 
+
+\begin{equation}\label{eq:htrk,etrk}
+    \epsilon_{(htrk/etrk)} = \frac{N_{\text{did}}}{N_{\text{should}}}   
+\end{equation}
+\begin{equation}\label{eq:}
+    \delta\epsilon_{(htrk/etrk)}=\frac{\sqrt{N_{\text{should}}-N_{\text{did}}}}{N_{\text{should}}}
+\end{equation}
+
+For a given run, the events that should have made a track ($N_{\text{should}}$) are defined the following criteria:
+
+\begin{equation}
+    N_{\text{should}} \equiv (N_{\texttt{GoodScinHit}}) + (0.5 \geq \beta_{\texttt{NoTrack}} \geq 1.5) + (E_\texttt{{totNorm,SHMS/HMS}}) + (N_{\texttt{NGCER/CER,npeSum}})
+\end{equation}
+\begin{equation}
+    N_{\text{did}} \equiv (N_{\text{should}}) 
+    + (N_{\texttt{DC,nTrack}} > 0)
+\end{equation}
+
+\begin{itemize}
+    \item {$N_{\texttt{GoodScinHit}}$}: have scintillator hit in a predetermined region of the hodoscopes that has been deemed a ``good'' region.
+    \item $\beta_{\texttt{NoTrack}}$: have a beta $(v/c)$, calculated without tracking variables, between 0.5 and 1.5.
+    \item $E_\texttt{{totNorm}}$: have a calorimeter signal corresponding to electrons or hadrons. For electrons the energy deposited over the momentum $E_{dep}/P$ would be 1, but as this quantity is calculated without tracking and is less accurate, a generous cut of greater than 0.6 was placed on the SHMS. For hadrons, anything much less than 1 is expected, so the cut was placed at anything less than 0.6 on the HMS side.
+    \item $N_{\texttt{NGCER/CER,npeSum}}$: have a signal from the \v{c}erenkov detector corresponding to the detected particle. For the SHMS, the NGCER cut is set for events greater than 1.5. For the HMS, the cut is placed for events less than 0.5.   
+\end{itemize}
+
+Additionally, the events that did make a track ($N_{\text{did}}$) are defined by all the criteria mentioned above with the additional restriction that it must have at least one track signal in the drift chamber ($N_{\texttt{DC,nTrack}}$). For the deuteron experiment, the average SHMS and HMS tracking efficiencies were 98\%. This is shown in fig. \ref{fig:trkeff}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/trkeff_run_allruns.pdf}
+    \caption{Tracking efficiency for HMS and SHMS, for all runs in the deuteron experiment.}
+    \label{fig:trkeff} 
+\end{figure}
+
+\subsection{EDTM Total Live Time}\label{section:EDTM Total Live Time}
+\begin{figure}
+    \centering
+    \includegraphics[trim=12.5cm 4cm 12.5cm 4cm,clip,width=0.8\textwidth]{plots/EDTM_trigger_layout.pdf}
+    \caption{EDTM Trigger Layout. The EDTM signal is mixed in at the same level as the physics pre-trigger for each detector system, e.g. the hodoscope 3/4 HMS/SHMS pre-trigger. The original EDTM signal and the mixed-in pre-trigger signal are both read-out by scalers and TDCs. Then, they are routed to the master trigger logic, where the coincidence/singles triggers are formed, and then, to a final trigger interface where copies of the accepted triggers are sent to }
+    \label{fig:EDTM_diagram} 
+\end{figure}
+
+Another efficiency to account for is the live time/dead time of a run which is measured and corrected for during the analysis. Two main types of dead time are measured: the dead time caused by very high rates of signals, which blocks some signals from being read out, is the electronic dead time, and the time it takes the electronics to read out a signal (during which no other signals can be read out) is the computer dead time. In Hall C, the dead time is measured using an EDTM [insert possible ref], which mixes in a clocked fixed-frequency signal with the incoming physics pre-trigger. Then, when it is read out by the front-end trigger master the computer and electronic live times are measured. Fig. \ref{fig:EDTM_diagram} shows a diagram of the EDTM signal path. 
+
+The total live time of a run is calculated as the ratio of the received EDTM TDC signals over the total scaler events sent by the EDTM.
+\begin{equation}
+    T_{tLT} = \frac{N_{\texttt{EDTM,accepted}}}{N_{\texttt{EDTM,scalers}}}
+\end{equation}
+Then, the total dead time is simply $T_{tDT} = 1 - T_{tLT}$. There are several corrections to be mindful of on the total live time. One is due to the often frequent beam trip periods during a run. When this happens the live time would artificially be 100\% since there is no physics happening. To mitigate this a beam current cut above a threshold is placed on both the \texttt{accepted} and \texttt{scaler} events to remove the beam off periods. On the other hand, there is the fact that clocked signals cannot block themselves as opposed to Poisson source like real physics events. A correction was devised for this, see [1]. Nevertheless, this experiment was kept at 10 Hz EDTM rate and this correction is negligible at low rates. Finally, prescaled runs and runs with multiple active triggers need an additional correction which usually takes the form of $C^n = \frac{1}{PSF^n}$ where n is the trigger number and PSF stands for pre-scale factor. This is due to the EDTM signal affecting all triggers at the same time, but only the first trigger recorded will carry the EDTM event as well. Further details on this correction can be found in [2]. This experiment used a coincidence trigger without prescaling, due to naturally low rates, as its main trigger, therefore this correction was not necessary. Fig. \ref{fig:tLT} shows the total live time throughout the experiment, with an average of 94\%.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/tLT_allruns.pdf}
+    \caption{Total EDTM Live Time for runs in the deuteron experiment.}
+    \label{fig:tLT} 
+\end{figure}
+
+The error in the total live time can be calculated as a binomial error, as shown in eq. \ref{eq:dtLT}.
+\begin{equation}\label{eq:dtLT}
+    \delta T_{tLT} = \frac{\sqrt{N_{\texttt{EDTM,accepted}}\left(1-\tfrac{N_{\texttt{EDTM,accepted}}}{N_{\texttt{EDTM,scalers}}}\right)}}{N_{\texttt{EDTM,scalers}}}
+\end{equation}
+
+Another kind of live time that can be calculated is the computer live time. This is not necessary for the normalization of the cross section but was used in other studies like target boiling studies (check this!) [ref.]. The computer live time is defined as the ratio of the accepted physics triggers from the TDC signals over then total read out scaler events for that trigger.
+\begin{equation}\label{eq:cLT}
+    T_{cLT}^n = \frac{N_{\texttt{TRIGn,accepted}}}{N_{\texttt{TRIGn,scalers}}}
+\end{equation}
+Eq. \ref{eq:cLT} shows the computer live time where n is the trigger number, e.g. TRIG6 was the coincidence trigger used for production. The EDTM events are removed from both the \texttt{accepted} and \texttt{scaler} events so as to count only the pure physics events.
+
+Finally, the electronic live time can be obtained from the following formula:
+\begin{equation}
+    T_{eLT}^n = \frac{T_{tLT}}{T_{cLT}^n}
+\end{equation}
+This gives a more holistic view of the quality of the experiment as it is running.
+
+%1 https://hallcweb.jlab.org/DocDB/0010/001001/002/EDTMnonPoissonBiasCorrectionv2.pdf
+% 2 https://hallcweb.jlab.org/DocDB/0011/001177/002/EDTM_Study_Report.pdf
+
+\input{Target_Boiling_Study/main.tex}
+
+\input{Proton Absorption/main.tex}
+
+\subsection{\heep Normalization}\label{section:heep Normalization}
+% https://doi.org/10.1016/j.physletb.2017.11.023
+
+\subsection{Radiative Correction}\label{section:Radiative Correction}
+% Introduction of what RC corrects (bremsstrahlung radiation before or after reaction)
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf}
+        \caption{$P_m=120 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf}
+        \caption{$P_m=580 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf}
+        \caption{$P_m=800 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf}
+        \caption{$P_m=900 MeV$}   
+    \end{subfigure}
+    \caption{2D histograms of the radiative correction factor binned in the same fashion as the data cross section, for each setting.}
+    \label{fig:radcorr_2Dhisto} 
+\end{figure}
+
+This procedure accounts for radiation occurring when an electron or proton interacts with the Coulomb field of the nuclear target or other nuclei in their path, modifying their velocity and emitting a photon. This deceleration which causes the emission of a photon is called Bremsstrahlung radiation. There are two types of Bremsstrahlung radiation that are corrected for. Internal radiation occurs when the interaction happens at the nuclear reaction site, between the electron/proton and the nuclear target. External radiation occurs when the interaction happens between the particle and any other nucleus outside the reaction. The interaction can happen at any point in the particle's path. In experiments like this one, where we have an electron interacting with a nuclear target and then being detected along with a recoil proton, the radiation can happen before the electron reaches the target, or after the reaction. The proton can also undergo internal or external radiation, though due to its mass it is more likely to go through internal radiation. This will cause a modification of the kinematics, and the cross section, since the energy of the particle is modified. This in turn will cause the reconstruction of the vertex kinematics to be modified, obscuring the true kinematics. Since this effect is experiment specific, most theoretical models do not account for it. So in order to be able to do a faithful comparison between theory and experiment, this correction is applied to the data yield. The first radiative correction formulas in scattering reactions where devised by J. Schwinger [1], and later improved upon by L. Mo and Y. Tsai [2]. The radiative correction procedure implemented in the Monte Carlo SIMC was devised by R. Ent et al. [3].
+
+% 1 https://doi.org/10.1103/PhysRev.76.790
+% 2 https://doi.org/10.1103/RevModPhys.41.205
+% 3 https://doi.org/10.1103/PhysRevC.64.054610
+
+% How does SIMC corrects for this, where do the formulas come from
+The Monte Carlo SIMC individually generates energies for the incoming and outgoing electrons, and outgoing proton, in their respective directions. This is possible because in the radiative correction cross section, the energies and angular distributions can be factorized in the three independent directions. The energies are generated within a range ($E_{min}$, $E_{max}$) set by the limits of the model spectral function, the spectrometer acceptance, and the generated particles' energies and momenta. Then, the radiated energy is subtracted from the vertex energy for each particle. A radiation weight is assigned to each event which contains, for each direction, a function which describes the probability of emitting a photon in the shape of a radiative tail (from the cross section), a factor which accounts for external radiation, and a single second order virtual photon radiation vertex correction.
+Therefore, events radiating into a particular bin with missing energy and momentum ($E_m$, $P_m$) are accounted for by modifying the vertex. And, events radiating out of a bin are accounted for by applying the radiation weight. This procedure is described in detail by D. Dutta in [1].
+
+% 1 https://github.com/JeffersonLab/simc_gfortran/blob/master/documents/radcor.pdf
+
+% How do we apply to correction to the deep yield
+In the deuteron experiment, a multiplicative factor is applied to the yield made of the ratio of the non-radiative to radiative SIMC yields  ($Y_{rad}^{SIMC}$, and $Y_{norad}^{SIMC}$ respectively), binned the same way as the data, as shown in eq. \ref{eq:frad}. This is done so that the radiative effects correction can be evaluated separately in a convenient manner. 
+
+\begin{equation} \label{eq:frad}
+    f_{rad} = \frac{Y_{norad}^{SIMC}}{Y_{rad}^{SIMC}}
+\end{equation}
+
+% Show some plots of how the RC look like: 2D histo, projections for 35, 45, 75 deg for every setting, yield example before and after correction 
+The radiative correction factor histograms can be seen in fig. \ref{fig:radcorr_2Dhisto}. These can then be multiplied with the yield to apply a bin by bin radiative correction, which will increase the yield in each bin. A projection of the radiative correction factor for 35$^\circ$ angle can be seen in fig. \ref{fig:radcorrfac_35}. The model used in SIMC to make these factors was the JML model. A significant difference was not found between PWIA and FSI models. The average correction factor is around 1.5 for the 35$^\circ$ bin but, especially for the higher missing momentum settings, this value decreases the higher the bin. Additionally, the MS CDB model was implemented in SIMC and compared against the JML model, and again, a difference was not found between the radiative correction factors. Fig. [fig pending] shows the ratio of JML to CDB radiative correction factors. Lastly, a comparison of the corrected and uncorrected yields is shown in fig. \ref{fig:radcorryield_35}. This clearly shows how the events lost due to radiation are recovered by increasing the yields overall.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/all_Rad_Corr_Fac_Proj_35.pdf}
+    \caption{Radiative correction factor projection for $\theta_{rq}=35^\circ$ for all settings. The solid soft colored squares represent the factors made with the PWIA JML model loaded in SIMC, while the open bold colored squares were run with the FSI version of the JML model. }
+    \label{fig:radcorrfac_35} 
+\end{figure}
+ 
+% figure with JML-CDB radcorr fac comparison  
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/all_Rad_Corr_Yield_Proj_35.pdf}
+    \caption{Radiative correction yield projection for $\theta_{rq}=35^\circ$ for all settings. The soft colored filled histograms are the yield with the radiative correction, while the bold colored hatched histograms are the original normalized yields.}
+    \label{fig:radcorryield_35} 
+\end{figure}
+
+\subsection{Vertex Kinematics Correction}\label{section:Vertex Kinematics Correction}
+When the measured cross section is first binned, in $p_r$ and $\theta_{rq}$, it is simply plotted at the bin center. Yet, the results are better quoted at the average vertex kinematics. The kinematics at which the reaction actually happened or vertex kinematics averaged over a particular bin lie, most likely, not at the bin center, since it is known that the cross section can vary rapidly over the span of a bin. This correction aims to scale the cross section to what it would be at the average vertex kinematics. 
+\begin{equation}\label{eq:f_VC}
+    f_{VC,k} = \frac{\sigma^{model}(\overline{k}_v)}{\sigma^{model}_{SIMC,norad}(k)}
+\end{equation}
+Eq. \ref{eq:f_VC} defines the correction factor applied to the cross section. It is built of a ratio where the numerator is the model cross section calculated at the average vertex kinematics $\overline{k}_v=(\overline{P}_{m,v}\,,\overline{\theta}_{rq,v}\,, ...)$, and the denominator is the modeled measured cross section, calculated using SIMC without radiative effects, at the average of the bin $k=(P_m,\theta_{rq})$. The JML model with FSI was used to calculate this factor. The factor is applied to the data cross section ${\sigma}^{data}(k)$, to obtain a vertex corrected cross section $\sigma_{VC}^{data}(\overline{k}_v)$, as follows.
+\begin{equation}\label{eq:sigma_vc}
+    \sigma_{VC}^{data}(\overline{k}_v) = {\sigma}^{data}(k) \cdot f_{VC,k}
+\end{equation}
+
+Because of how this analysis is set up, eq. \ref{eq:sigma_vc} is the most convenient way of applying the vertex correction, but one can show that eq. \ref{eq:sigma_vc2} is also a valid way of obtaining the vertex corrected cross section. In eq. \ref{eq:sigma_vc2}, $Y^{data}_{corr,\epsilon}$ is the normalized data yield corrected for efficiencies, and $Y^{model}_{SIMC,rad}$ is the modeled measured yield, using SIMC with radiative effects.
+\begin{equation}\label{eq:sigma_vc2}
+    \sigma_{VC}^{data}(\overline{k}_v) = \frac{Y^{data}_{corr,\epsilon}}{Y^{model}_{SIMC,rad}}\cdot \sigma^{model}(\overline{k}_v)
+\end{equation}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0.1cm 0.5cm 0.5cm 0.1cm, clip, width=1.0\textwidth]{plots/VC_diagram.pdf}
+    \caption{Representation of the vertex kinematics correction to the data. The data cross section $\sigma^{data}(k)$ at bin center $k=(P_m,\theta_{rq})$ is transported to the average vertex kinematics $\overline{k}_v=(\overline{P}_{m,v}\,,\overline{\theta}_{rq,v})$ which has a vertex corrected cross section $\sigma^{data}_{VC}(\overline{k}_v)$. The vertex correction factor is constructed by taking the ratio of the model cross section at the average vertex kinematics $\sigma^{model}(\overline{k}_v)$ to the modeled measured cross section by SIMC without radiative effects $\sigma^{model}_{SIMC}(k)$}
+    \label{fig:VC_diagram} 
+\end{figure}
+
+Fig. \ref{fig:VC_diagram} shows a representation of what the vertex correction does to the data cross section. 
+
+The Monte Carlo SIMC was used to get the average vertex kinematics, since it models the kinematics at the reaction vertex correcting for energy loss at the target. Then, the average is obtained as shown in eq. \ref{eq:AVK}. In this weighted average, $\mathcal{O}(k)$ is an arbitrary kinematic quantity applied to a histogram binned in $P_m$ and $\theta_{rq}$ (as in the cross section), the weights $w$ are the model cross section, and the sums are over all events $i$ in a particular bin $k$. When the histogram is divided by $w$, what is left is the average vertex kinematic $\overline{\mathcal{O}}(k)$ in each $k$ bin. The kinematics in question are, for instance, the electron incident energy $(E_{in})$, the negative 4-momentum squared and energy of the virtual photon $(Q^2\,, \omega)$, the center of mass in-plane and out-of-plane angles between the proton and the virtual photon $(\theta_{pq}^{CM}\,, \phi_{pq}^{CM})$, among others. These mentioned are used as input for the JML model cross section.  
+
+\begin{equation} \label{eq:AVK}
+    \overline{\mathcal{O}}(k)=\frac{\left(\sum_i \mathcal{O}_iw_i\right)_k}{\left(\sum_iw_i\right)_k}
+\end{equation}
+
+The vertex correction factors as a function of missing momentum for the 35$^\circ$ and 45$^\circ$ bins are shown in fig. \ref{fig:VC_35_45}. The lowest missing momentum setting of 120 MeV required the largest correction factors, between 10\% and 20\% correction on average, while the higher settings required factors of less than 10\%, going between 10\% and 20\% above 1 GeV. This is expected as the cross section varies rapidly for lower missing momenta and slower as it goes beyond 500 MeV. The divergence of the PWIA and FSI models beyond 1 GeV can be explained by the difference in the cross section models, which can be seen in the cross section plots of section []. The FSI correction factors were chosen since the FSI models better resemble the data trend. Note that these also require the smallest corrections for the high missing momentum settings. A comparison before and after vertex corrections of the data cross section is shown for each 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/BCfactor_allpm_35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/BCfactor_allpm_45.pdf}
+    \caption{Vertex kinematics correction factor for all settings in the deuteron experiment. The soft colored solid data points were calculated using the PWIA JML model, while the darker colored open data points use the FSI JML model. Each setting is also color coded in red, orange, green and magenta for the 120 MeV, 580 MeV, 800 MeV, and 900 MeV settings respectively.}
+    \label{fig:VC_35_45} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_120set_1_dataXsecBC_35.pdf}
+        \caption{$P_m=120 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_580set_1_dataXsecBC_35.pdf}
+        \caption{$P_m=580 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_800set_1_dataXsecBC_35.pdf}
+        \caption{$P_m=800 MeV$}   
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{plots/pm_900set_1_dataXsecBC_35.pdf}
+        \caption{$P_m=900 MeV$}   
+    \end{subfigure}
+    \caption{Data cross section at 35$^\circ$ for each missing momentum setting, before and after vertex corrections. The black points denote the cross section with radiative corrections before the vertex correction while the red points include the vertex correction as well.}
+    \label{fig:dataXsec_VC} 
+\end{figure}
+
+\section{Systematic Effects Studies}\label{section:Systematic Effects Studies}
+The systematic effects studies for this experiment was done for three different effects. First, the effect of varying cuts was studied and checked for the impact on the cross section extraction using Roger Barlow's method. Then, the uncertainty due to the normalization factors was evaluated. And, finally, the uncertainty due to variations in the measured kinematic quantities, the contribution from the target cell walls, and the spectrometer acceptance were evaluated.
+
+\subsection{Cuts Systematic Effects Checks} \label{ss:cuts_systematic_effects_checks}
+
+There is some ambiguity when choosing the limits of the event selection cuts. Nevertheless, the cross section should not change dramatically when slightly altering the cuts. This check aims to determine if a variation in the event selection cuts amounts to a significant change in the cross section. If there is a significant change, this could indicate a systematic effect and additional checks are needed before adding it as a systematic uncertainty. The method used to check for a systematic effect is prescribed by R. Barlow and described in [1]. Note that, as emphasized by Barlow, this is a check and not an evaluation of a known systematic effect. This serves more as a sanity check that the steps in the analysis are yielding sensible results.
+
+The data cross section can be calculated using the standard event selection cuts, defined in [], yielding $\sigma_1 \pm \delta_1$. Then, one can choose a cut and vary it slightly, keeping all others the same, producing $\sigma_2 \pm \delta_2$. One can define the difference in these two measurements as $\Delta = \sigma_1 - \sigma_2$. And the uncertainty in $\Delta$ is $\delta_\Delta = \sqrt{\sigma_2^2 -\sigma_1^2}$ provided the following two conditions are met. The test selects a subset of the data, e. g. by placing different cuts, and that the quantity in question is an average of measurements, as is the cross section binned in $(P_m,\theta_{rq})$. Then, the ratio of $\Delta$ to $\delta_\Delta$, defined as in eq. \ref{eq:R_Barlow}, can show the sensitivity of the cross section to the change in the cut.
+
+\begin{equation}\label{eq:R_Barlow}
+    R_{\mathrm{Barlow}} \equiv \frac{\Delta}{\delta_\Delta}
+\end{equation}
+
+The test will pass if $R_{\mathrm{Barlow}} < 2$, and fail if $R_{\mathrm{Barlow}} > 4$, as suggested by [1]. For $2 < R_{\mathrm{Barlow}} < 4$, the test is ambiguous and further tests should be performed, or a judgement must be made about the test. For this experiment, the Barlow ratio was calculated for the cuts shown in tab. \ref{tab:barlow_cuts} with the ranges specified. Note that not all event selection cuts were tested. The cuts on the spectrometer's $\delta$ is defined by the range where the optics are well known which then defines the acceptance, therefore, it is excluded from the test since it cannot be varied. Moreover, the cut on $Q^2$ defines the specific subject of study for this experiment. Additionally, the Barlow test was performed on the difference between PWIA and FSI models on radiative and vertex corrections, and difference between wave-function models (specifically the JML and MS CD-Bonn models) on the radiative correction.
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Cut Name & Nom. Range & Var. 1 & Var. 2 & Var. 3 & Var. 4  \\
+        \hline
+        BCM1 Current & ON & OFF & -- & -- & -- \\
+        \hline
+        Missing Energy (GeV) & $\pm 0.05$ & $\pm 0.08$ & $\pm 0.07$ & $\pm 0.06$ & $\pm 0.04$\\
+        \hline
+        (e, p) Coincidence Time (ns) & $\pm 2$ & OFF & $\pm 1$ & $\pm 0.5$ & -- \\
+        \hline
+        HMS Collimator (scale) & $\times 1$ & $\times 1.1$ & $\times 0.9$ & $\times 0.5$ & -- \\
+        \hline
+        No EDTM & ON & OFF & -- & -- & -- \\
+        \hline
+        SHMS Calorimeter PID & (0.7, 1.3) & OFF & (0.8,1.2) & (0.9,1.1) & -- \\
+        \hline
+        Z-Target Difference (cm) & $\pm 2$ & $\pm 2.5$ & $\pm 1.5$ & $\pm 1$ & -- \\
+        \hline
+    \end{tabular}
+    \caption{Summary of the event-selection cuts and variations used in the Barlow checks. See [], for details on what each cut does, and how the cuts were placed. Some quantities have very clean histograms and thus to examine their impact they were turned OFF completely, rather than choosing a different range. For others, both ON/OFF and range techniques were used.}
+    \label{tab:barlow_cuts}
+\end{table}
+
+The results for the 35$^\circ$ and 45$^\circ$ recoil angle bins, for one variation of each cut examined, are shown in the figs. \ref{fig:RB_1} to \ref{fig:RB_6}. Several observations can be made from these figures. Some cuts, like BCM1 current cut and the no EDTM cut, have very little to no points. This is because the difference between the errors is zero, which would make the ratio undefined. The test still passes in these cases as one can judge that the difference in the cross sections is minimal. Another observation is that for the cuts that were tested with the ON/OFF method, like the current, coincidence time, and calorimeter PID cuts, this produced a seemingly biased result in the ratio, where they are all positive. This effect goes away when the cuts are tested by ranges instead, as shown in the top row of figs. \ref{fig:RB_2} and \ref{fig:RB_5}. As the ratio remains below $R_{\mathrm{Barlow}}=2$ the tests pass. All other cuts produce randomly distributed ratios for each missing momentum bin, with most data points below 2 and all points below 4. The few points above or below $\pm4$ could be explained by relatively small variations in the errors resulting in larger ratios.
+
+Similarly, the results of the Barlow ratio test for the FSI/PWIA and JML/MS CD-Bonn differences are shown in figs. \ref{fig:RB_7} and \ref{fig:RB_8}, respectively. The first quantity tested for these differences is the radiative correction factor, meaning that in one method it was constructed using the FSI JML model and in the other using the PWIA JML model, shown in the top row of fig. \ref{fig:RB_7}. In the second test, in one method the radiative correction factor was calculated with the FSI JML model and in the other with the FSI MS CDB model, shown in fig. \ref{fig:RB_8}. In conclusion, for the radiative corrections, the tests pass as the ratios remain below 2 though an interesting trend can be observed at higher missing momenta. This can be easily explained by the fact that this is the region, above 1 GeV, where the models differ the most. But ultimately, this difference does not make a big impact on the cross section. On the other hand, the vertex corrections were also tested using the FSI/PWIA difference, shown in the bottom row of fig. \ref{fig:RB_7}. Similar results to the radiative corrections were found. The test passed and a similar trend was found for higher missing momenta.
+
+% 1 arXiv:hep-ex/0207026
+
+% plots for this section
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf}
+    \caption{Test for the BCM1 current cut. The cut was turned off in this instance.}
+    \label{fig:RB_1} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_CT_A.pdf}
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_CT_OFF.pdf}
+    \caption{Test for the (e, p) coincidence time cut. In the top row of figures the range $\pm 1$ ns was investigated, while in the bottom row of figures the cut was turned off.}
+    \label{fig:RB_2} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_Em_D.pdf}
+    \caption{Test for the missing energy cut. The cut range examined was $\pm 0.04$ GeV in this instance.}
+    \label{fig:RB_3} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_HCOLL_C.pdf}
+    \caption{Test for the HMS collimator cut. The cut scale examined was $\times 0.5$ GeV in this instance.}
+    \label{fig:RB_4} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf}
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf}
+    \caption{Test for the SHMS calorimeter PID cut. In the top row of figures the range $(0.9, 1.1)$ was investigated, while in the bottom row of figures the cut was turned off.}
+    \label{fig:RB_5} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_ZT_B.pdf}
+    \caption{Test for the Z-Target difference (HMS $Z_{tar}$ - SHMS $Z_{tar}$) cut. The cut range examined was $\pm 1.5$ cm in this instance.}
+    \label{fig:RB_6} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf}
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_BC_35_45_FSI_PWIA.pdf}
+    \caption{Test for the FSI/PWIA impact on the cross section. In the top row of figures the radiative corrections were calculated with FSI and PWIA JML models, while in the bottom row of figures the vertex corrections were calculated with FSI and PWIA JML models.}
+    \label{fig:RB_7} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_JML_CDB.pdf}
+    \caption{Test for the JML and MS CDB model impact on the cross section. In the first method, the radiative corrections were calculated using SIMC with the JML model loaded, while in the second method the MS CDB model was loaded.}
+    \label{fig:RB_8} 
+\end{figure}
+
+\subsection{Uncertainty due to Normalization Factors} \label{section:Uncertainty due to Normalization Factors}
+The corrected and normalized experimental cross section can be written as:
+\begin{equation}
+    \sigma^{exp} =  \sigma^{exp}_{uncorr} \, \prod_i \mathcal{f}_i
+\end{equation}
+
+Where $\sigma^{exp}_{uncorr}$ refers here to the experimental yield corrected for radiative effects and vertex kinematics, divided by the SIMC phase space, as in eq. \ref{eq:sig_exp_uncorr}. And the $f_i$ are the correction factors for efficiencies and charge normalization, as in eq. \ref{eq:fi}.
+
+\begin{equation}\label{eq:sig_exp_uncorr}
+    \sigma^{exp}_{uncorr} = \frac{Y^{exp}_{uncorr} \cdot \mathcal{f}_{rad} \cdot \mathcal{f}_{VC}}{\mathcal{L}\cdot V_{PS}}
+\end{equation}
+
+\begin{equation} \label{eq:fi}
+    \prod_i \mathcal{f}_i = \mathcal{f}_{tgtBoil} \cdot \mathcal{f}_{pTr} \cdot \mathcal{f}_{pTrk} \cdot \mathcal{f}_{hTrk} \cdot \mathcal{f}_{tLT} \cdot \mathcal{f}_{Q_{tot}}
+\end{equation}
+
+The correction factors are defined as follows:
+\begin{align}
+    \label{eq:f1}
+    \mathcal{f}_{tgtBoil} &= \frac{1}{\epsilon_{tgtBoil}} &\text{Target Boiling Correction} \\
+    \label{eq:f2}
+    \mathcal{f}_{pTr} &= \frac{1}{\epsilon_{pTr}}  &\text{Proton Transmission Correction} \\
+    \label{eq:f3}
+    \mathcal{f}_{pTrk} &= \frac{1}{\epsilon_{pTrk}} &\text{SHMS Tracking Efficiency} \\
+    \label{eq:f4}
+    \mathcal{f}_{hTrk} &= \frac{1}{\epsilon_{hTrk}} &\text{HMS Tracking Efficiency} \\
+    \label{eq:f5}
+    \mathcal{f}_{tLT} &= \frac{1}{\epsilon_{tLT}} &\text{Total EDTM Livetime} \\
+    \label{eq:f6}
+    \mathcal{f}_{Q_{tot}} &= \frac{1}{\epsilon_{Q_{tot}}} &\text{Total Charge Normalization}
+\end{align}
+
+These are the six normalization factors for which the systematic uncertainties were calculated. Radiative and vertex corrections were not included since they were shown to not produce a systematic effect on the cross section in the previous section \ref{ss:cuts_systematic_effects_checks}. 
+
+Then, the total systematic uncertainty due to these systematic factors $\mathcal{f}_i$ is:
+\begin{equation}
+    \left(\delta\sigma^{exp}_{sys,norm}\right)^2 = \sum_i \left(\frac{d\sigma^{exp}}{d\mathcal{f}_i}\right)^2 \cdot \delta_{\mathcal{f}_i}^2
+\end{equation}
+
+The derivative of the cross section respect to each factor is:
+\begin{equation}
+    \frac{d\sigma^{exp}}{d\mathcal{f}_i} = \frac{\sigma^{exp}}{\mathcal{f}_i}
+\end{equation}
+
+And therefore, the uncertainty ends up simply as:
+\begin{equation}\label{eq:dsig_sys}
+    \left(\delta\sigma^{exp}_{sys,norm}\right)^2 = (\sigma^{exp})^2 \sum_i \left(\frac{\delta_{\mathcal{f}_i}}{\mathcal{f}_i}\right)^2
+\end{equation}
+
+Explicitly, the systematic error in the cross section, eq. \ref{eq:dsig_sys}, is the sum of the squares of the relative errors of each correction/efficiency/normalization times the square of the experimental cross section, shown below.
+\begin{equation*}
+    \left(\delta\sigma^{exp}_{sys,norm}\right)^2 = (\sigma^{exp})^2 \cdot \left[ \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{tgtBoil}^2 + \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{pTr}^2 + \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{pTrk}^2 + \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{hTrk}^2 + \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{tLT}^2 + \left(\frac{\delta_{\mathcal{f}}}{\mathcal{f}}\right)_{Q_{tot}}^2\right]
+\end{equation*}
+
+The relative errors of each factor were calculated from the weighted average over all runs in a given set per missing momentum setting. A summary of the averages for each normalization factor is shown in tab. \ref{tab:normfac_wavg}. Also, the calculated relative errors are summarized in tab. \ref{tab:normfac_relerr}. When the different momentum settings are combined, the systematic errors of each factor are added in quadrature for overlapping bins. 
+
+% investigate about target wall and spec accp contributions to the systematic error
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        $P_m$ [GeV] & Set \# & $\epsilon_{tgtBoil}$ & $\epsilon_{pTr}$ & $\epsilon_{pTrk}$ & $\epsilon_{hTrk}$ & $\epsilon_{tLT}$ & $Q_{tot}$ [mC]\\
+        \hline
+        120 & 1 & 0.9828 & 0.9530 & 0.9880 & 0.9772 & 1.0106 & 171.12 \\  
+        120 & 2 & 0.9939 & 0.9530 & 0.9907 & 0.9836 & 1.0011 & 802.41 \\
+        580 & 1 & 0.9810 & 0.9530 & 0.9820 & 0.9921 & 1.0034 & 4020.08 \\
+        580 & 2 & 0.9763 & 0.9530 & 0.9806 & 0.9832 & 0.9990 & 5975.86 \\
+        800 & 1 & 0.9889 & 0.9530 & 0.9816 & 0.9902 & 1.0008 & 15081.69 \\
+        900 & 1 & 0.9921 & 0.9530 & 0.9818 & 0.9871 & 1.0025 & 20760.00 \\
+        \hline
+    \end{tabular}
+    \caption{Summary of efficiencies and normalization factor weighted averages for each missing momentum setting run set. The run sets were determined by the group of consecutive runs taken for a give setting during the experiment. The proton transmission factor is the same for all runs. The charge shown here is the total accumulated charge for the run set, rather than a weighted average.}
+    \label{tab:normfac_wavg}
+\end{table}
+
+\begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $P_m$ [GeV] & Set \# & $\delta{\epsilon_{tgtBoil}}$ [\%]& $\delta{\epsilon_{pTr}}$ [\%]& $\delta{\epsilon_{pTrk}}$ [\%] & $\delta{\epsilon_{hTrk}}$ [\%]& $\delta{\epsilon_{tLT}}$ [\%]& $\delta{Q_{tot}}$ [\%] & Total [\%]\\
+        \hline
+        120 & 1 & 0.0753 & 1.1542 & 0.0243 & 0.0786 & 0.0451 & 0.8395 & 1.4323 \\  
+        120 & 2 & 0.0134 & 1.1542 & 0.0111 & 0.0313 & 0.0092 & 0.4919 & 1.2552 \\
+        580 & 1 & 0.0380 & 1.1542 & 0.0803 & 0.0952 & 0.0079 & 0.6025 & 1.3086 \\
+        580 & 2 & 0.0287 & 1.1542 & 0.0701 & 0.1151 & 0.0095 & 0.2183 & 1.1828 \\
+        800 & 1 & 0.0113 & 1.1542 & 0.0565 & 0.0771 & 0.0046 & 0.1436 & 1.1671 \\
+        900 & 1 & 0.0080 & 1.1542 & 0.0536 & 0.0872 & 0.0036 & 0.1252 & 1.1656 \\
+        \hline
+    \end{tabular}
+    \caption{Summary of the relative errors for the efficiencies and normalization factors for each missing momentum setting run set.}
+    \label{tab:normfac_relerr}
+\end{table}
+
+% plots for this section
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf}
+    \caption{Relative error contributions from each normalization factor defined in eq. \ref{eq:f1} to \ref{eq:f6}. The black error bar denotes the total systematic uncertainty contribution.}
+    \label{fig:rel_err_sys_35} 
+\end{figure}
+
+\subsection{Uncertainty due to Kinematics}\label{section:Uncertainty due to Kinematics}
+
+This section aims to quantify the uncertainty in the measurement of the kinematics of the \deep reaction. The kinematics in question are the beam energy $(E_b)$, the recoil electron momentum and scattering angle $(k',\theta_e)$, and the recoil proton momentum and angle $(p',\theta_p)$. $(E_b, k', \theta_e)$ and either $p'$ or $\theta_p$ are needed to fully determine the \deep reaction kinematics. 
+
+The impact of variations in each kinematic can be assessed by computing the derivatives of the deuteron cross section respect to each kinematic. This was done using the de Forest off-shell cross section. Fig. \ref{fig:xsec_derv} shows the cross section derivatives respect to $E_b,k',\theta_e,\text{ and }\theta_p$ for the $\theta_{rq} = 35^\circ$ bin. The electron angle shows the largest impact on the cross section, with contributions of 15\% to 25\% for the 120 MeV setting and around 10\% for the higher missing momentum settings. This can be understood from the scattering angle dependence of the eN scattering cross section (Mott) shown in eq. \ref{eq:sig_mott_dep}. The other kinematics $(E_b,k',\theta_p)$ have a  $<5\%$ contribution for all settings. The behavior of the derivatives beyond 1 GeV can be attributed to the limits of the form factor fits used in the code. In conclusion, the electron angle is the quantity that should be know to the highest precision $(<1\text{ mrad})$ as this has the highest impact on the cross section.
+
+\begin{equation}\label{eq:sig_mott_dep}
+    \left(\frac{d\sigma}{d\Omega}\right)_{\mathrm{Mott}} \propto \frac{1}{\sin^4{{\theta_e}/{2}}}
+\end{equation}
+
+%check model, update figures
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/kin_derv_pm_120_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_derv_pm_580_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_derv_pm_800_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_derv_pm_900_thnq35.pdf}
+    \caption{\deep cross section derivatives respect to $E_b,k',\theta_e,\text{ and }\theta_p$ for all missing momentum settings at $\theta_{rq} = 35^\circ$}
+    \label{fig:xsec_derv} 
+\end{figure}
+
+The uncertainties in each kinematic were calculated by an offset calculation procedure. In this procedure, the differences between data and SIMC distributions are obtained, and a linear system is solved using $\chi^2$ minimization to find the best parameters that minimize the measured difference. The parameters calculated by this procedure are the uncertainties in each of the measured kinematic quantities. Also, the covariance and correlation matrices are calculated which describe the errors in the calculated parameters and any correlations between the measured quantities. More details about this procedure can be found in section []. The procedure was performed after all offsets were determined using other methods. The results from this calculation are summarized in tab. \ref{tab:kin_err}, for the uncertainties in the kinematics and their correlations.
+
+\begin{table}
+    \centering
+    \begin{tabular}{|l|c|}
+        \hline
+        \multicolumn{2}{|c|}{Kinematic Uncertainties}\\
+        \hline
+        $\delta\theta_e$ [mrad] & 0.1212 \\
+        \hline
+        $\delta\theta_p$ [mrad] & 0.1930  \\ 
+        \hline 
+        $\delta k'/k'$ & 6.6639e-4 \\
+        \hline
+        $\delta E_b/E_b$ & 5.5010e-4 \\
+        \hline
+        cov$(E_b,\,\theta_e)$ [rad] & -6.4621e-08 \\
+        \hline
+        cov$(E_b,\,\theta_p)$ [rad]& -3.7226e-08 \\
+        \hline
+        cov$(E_b,\,k')$ & 3.6602e-07 \\
+        \hline
+        cov$(k',\,\theta_e)$ [rad]& -7.8964e-08 \\
+        \hline
+        cov$(k',\,\theta_p)$ [rad]& -4.1112e-08 \\
+        \hline
+        cov$(\theta_e,\,\theta_p)$ $[rad^2]$& 4.5230e-09 \\
+        \hline
+    \end{tabular}
+    \caption{Uncertainties in the measured kinematic quantities. The cov(x,y) terms are the off-diagonal terms from the covariance matrix which give the correlated errors in the x, y quantities.}
+    \label{tab:kin_err}
+\end{table}
+
+The complete systematic uncertainty due to variations in the kinematics with correlation terms is shown in eq. \ref{eq:dsig_sys_kin}. Notice that many of the correlation terms from the covariance matrix are negative, which reduce the total systematic uncertainty.
+
+\begin{equation} \label{eq:dsig_sys_kin}
+    \begin{split}
+    \left(\delta\sigma^{exp}_{sys,kin}\right)^2 =& \left(\frac{\partial\sigma}{\partial E_b}\frac{\delta E_b}{E_b} E_b\right)^2 + \left(\frac{\partial\sigma}{\partial k'}\frac{\delta k'}{k'} k'\right)^2 + \left(\frac{\partial\sigma}{\partial \theta_e} \delta\theta_e\right)^2 + \left(\frac{\partial\sigma}{\partial \theta_p} \delta\theta_p\right)^2 \\ \vspace{16pt}&+ 2\frac{\partial\sigma}{\partial E_b}\frac{\partial\sigma}{\partial \theta_e}\text{cov}(E_b,\theta_e) + 2\frac{\partial\sigma}{\partial E_b}\frac{\partial\sigma}{\partial \theta_p}\text{cov}(E_b,\theta_p) +  2\frac{\partial\sigma}{\partial E_b}\frac{\partial\sigma}{\partial k'}\text{cov}(E_b,k') \\ &+ 2\frac{\partial\sigma}{\partial k'}\frac{\partial\sigma}{\partial \theta_e}\text{cov}(k',\theta_e) + 2\frac{\partial\sigma}{\partial k'}\frac{\partial\sigma}{\partial \theta_p}\text{cov}(k',\theta_p) + 2\frac{\partial\sigma}{\partial\theta_e}\frac{\partial\sigma}{\partial \theta_p}\text{cov}(\theta_e,\theta_p)
+    \end{split}
+\end{equation}
+
+The relative systematic contributions for each kinematic along with the total systematic uncertainty due to kinematics for each missing momentum bin in the 35$^\circ$ recoil angle bin, for each setting, are shown in fig. \ref{fig:kin_syst_cont}. As shown in the figure, the largest contribution is the correlated uncertainty, cov($E_b,\theta_e$), which reduces the total error since it is negative.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/kin_syst_contributions_pm_120_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_syst_contributions_pm_580_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_syst_contributions_pm_800_thnq35.pdf}
+    \includegraphics[width=0.45\textwidth]{plots/kin_syst_contributions_pm_900_thnq35.pdf}
+    \caption{Kinematic uncertainty contributions respect to each kinematic quantity $(E_b, k', \theta_e, \theta_p)$ and their correlations for all missing momentum settings at $\theta_{rq} = 35^\circ$. The largest contributions to the total uncertainty overall for all settings is the correlated error: cov($E_b,\theta_e$) in olive green. This contribution is negative, so it reduces the overall error to the red error bar. For the 120 MeV/c, 800 MeV/c, and 900 MeV/c settings, the cov($E_b,k'$) in light orange, and cov($k',\theta_e$) in darker orange are the more impactful contributions. But for the 580 MeV/c setting, the individual $E_b$, in teal, and $\theta_e$, in purple, contributions are more important.}
+    \label{fig:kin_syst_cont} 
+\end{figure}
+
+The kinematic systematic uncertainties were added in quadrature, together with the normalization uncertainties and statistical error for overlapping bins when combining the settings. Refer to section [] for a detailed breakdown of the uncertainties for all bins.
+
+\subsection{Uncertainty due to Target Walls Contribution}\label{section:Uncertainty due to Target Walls Contribution}
+
+The target wall uncertainty arises from the electron interacting with the aluminum vessel of the target. Assuming that these reactions are constant across the missing energy spectrum, one can estimate this contribution by isolating a section in the negative 
+
+\subsection{Uncertainty due to Spectrometer Acceptance}\label{section:Uncertainty due to Spectrometer Acceptance}
+
+
+\newpage
+\printbibliography
+
+\end{document}

@@ -1,0 +1,54 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{cyero-boiling}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d1e39b7deacba74a769497f6cdc1223b}{%
+           family={Yero},
+           familyi={Y\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{bibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorbibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authornamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{HMS Target Boiling Studies}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/doc-private/ShowDocument?docid=1023&version=2
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/doc-private/ShowDocument?docid=1023&version=2
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

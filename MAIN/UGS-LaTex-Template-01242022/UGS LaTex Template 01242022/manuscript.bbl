@@ -1,0 +1,13 @@
+\begin{thebibliography}{HU79}
+
+\bibitem[HU79]{hu79}
+John~E. Hopcroft and Jeffrey~D. Ullman.
+\newblock {\em Introduction to Automata Theory, Languages, and Computation}.
+\newblock Addison-Wesley, 1979.
+
+\bibitem[RS59]{rabinscott59}
+Michael Rabin and Dana Scott.
+\newblock Finite automata and their decision problems.
+\newblock {\em {IBM} Journal of Research and Development}, 3(2):114--125, 1959.
+
+\end{thebibliography}

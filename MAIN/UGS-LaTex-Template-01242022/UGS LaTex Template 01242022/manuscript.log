@@ -1,0 +1,280 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  25 AUG 2026 13:24
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**"/home/gvill/deuteron/Deep Thesis/MAIN/UGS-LaTex-Template-01242022/UGS LaTex Template 01242022/manuscript.tex"
+(/home/gvill/deuteron/Deep Thesis/MAIN/UGS-LaTex-Template-01242022/UGS LaTex Template 01242022/manuscript.tex
+LaTeX2e <2024-06-01> patch level 2
+L3 programming layer <2024-09-10>
+(./fiu.cls
+Document Class: fiu 2011/07/29 v1.0 Florida International University dissertation class
+(/usr/local/texlive/2024/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2024/02/08 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2024/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2024/02/08 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count194
+\c@chapter=\count195
+\c@section=\count196
+\c@subsection=\count197
+\c@subsubsection=\count198
+\c@paragraph=\count199
+\c@subparagraph=\count266
+\c@figure=\count267
+\c@table=\count268
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen141
+)
+\@abhdskip=\skip51
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/mathpazo.sty
+Package: mathpazo 2020/03/25 PSNFSS-v9.3 Palatino w/ Pazo Math (D.Puga, WaS) 
+\symupright=\mathgroup4
+) (./macros.tex
+\c@theorem=\count269
+)
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 46.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ot1ppl.fd
+File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count270
+\l__pdf_internal_box=\box52
+) (./manuscript.aux (./prologue.aux) (./chap1.aux) (./chap2.aux) (./chap3.aux) (./chap4.aux) (./chap5.aux) (./chap6.aux) (./epilogue.aux))
+\openout1 = `manuscript.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+\big@size=\dimen142
+\openout2 = `prologue.aux'.
+
+ (./prologue.tex
+Title page
+LaTeX Font Info:    Trying to load font information for OML+zplm on input line 4.
+(/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/omlzplm.fd
+File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 4.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/omszplm.fd
+File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 4.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/omxzplm.fd
+File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 4.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ot1zplm.fd
+File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
+)
+
+[1
+
+
+{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+[2
+
+
+]
+
+[3]
+Copyright page
+LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 11.
+(/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ts1ppl.fd
+File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
+)
+
+[4
+
+]
+
+[5
+
+]
+
+[6
+
+]
+Abstract
+(./abstract.tex
+Overfull \hbox (1.86275pt too wide) in paragraph at lines 1--3
+\OT1/ppl/m/n/12 This in-stance of the deuteron electro-distegration ex-per-i-ment mea-sured $\OML/zplm/m/it/12 D\OT1/zplm/m/n/12 (\OML/zplm/m/it/12 e\OT1/ppl/m/n/12 , \OML/zplm/m/it/12 e[]p\OT1/zplm/m/n/12 )\OML/zplm/m/it/12 n$
+ []
+
+
+
+[7
+
+])
+
+[8] (./manuscript.toc
+
+[9
+
+])
+\tf@toc=\write3
+\openout3 = `manuscript.toc'.
+
+
+
+[10] (./manuscript.lof)
+\tf@lof=\write4
+\openout4 = `manuscript.lof'.
+
+
+
+[11
+
+])
+\openout2 = `chap1.aux'.
+
+ (./chap1.tex
+Chapter 1
+
+Overfull \hbox (2.27786pt too wide) in paragraph at lines 3--3
+[]\OT1/ppl/b/n/14.4 From the Dis-cov-ery of the Deuteron to Short-Range Nucleon-
+ []
+
+
+Overfull \hbox (5.79152pt too wide) in paragraph at lines 9--9
+[]\OT1/ppl/b/n/14.4 Motivation: The Deuteron Electro-Disintegration Ex-per-i-ment 
+ []
+
+)
+
+[1
+
+
+
+
+
+]
+\openout2 = `chap2.aux'.
+
+ (./chap2.tex
+Chapter 2
+)
+
+[2
+
+
+
+
+]
+\openout2 = `chap3.aux'.
+
+ (./chap3.tex
+Chapter 3
+)
+
+[3
+
+
+
+
+]
+\openout2 = `chap4.aux'.
+
+ (./chap4.tex
+Chapter 4
+)
+
+[4
+
+
+
+
+]
+
+[5]
+Overfull \vbox (63.11539pt too high) has occurred while \output is active []
+
+
+
+[6]
+\openout2 = `chap5.aux'.
+
+ (./chap5.tex
+Chapter 5
+)
+
+[7
+
+
+
+
+]
+
+[8]
+\openout2 = `chap6.aux'.
+
+ (./chap6.tex
+Chapter 6
+)
+
+[9
+
+
+
+
+]
+\openout2 = `epilogue.aux'.
+
+ (./epilogue.tex (./manuscript.bbl)
+Vita
+
+
+[10
+
+
+
+
+] (./vita.tex
+Underfull \hbox (badness 10000) in paragraph at lines 19--21
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 22--25
+
+ []
+
+)
+
+[11
+
+]) (./manuscript.aux (./prologue.aux) (./chap1.aux) (./chap2.aux) (./chap3.aux) (./chap4.aux) (./chap5.aux) (./chap6.aux) (./epilogue.aux))
+ ***********
+LaTeX2e <2024-06-01> patch level 2
+L3 programming layer <2024-09-10>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 1143 strings out of 473579
+ 20252 string characters out of 5728233
+ 409800 words of memory out of 5000000
+ 23991 multiletter control sequences out of 15000+600000
+ 581040 words of font info for 94 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 48i,6n,66p,1238b,208s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on manuscript.pdf (22 pages, 106210 bytes).
+PDF statistics:
+ 111 PDF objects out of 1000 (max. 8388607)
+ 72 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+

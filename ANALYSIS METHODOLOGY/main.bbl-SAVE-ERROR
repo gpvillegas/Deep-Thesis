@@ -1,0 +1,256 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{d2optim}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=d1e39b7deacba74a769497f6cdc1223b}{%
+           family={Yero},
+           familyi={Y\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{bibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorbibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authornamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{Optics Optimization for the D(e,e'p)n Experiment [E12-10-003]}
+      \field{year}{2020}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001033/001/d2_optim.pdf
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001033/001/d2_optim.pdf
+      \endverb
+    \endentry
+    \entry{CaFeCentroidAlignment}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=d1e39b7deacba74a769497f6cdc1223b}{%
+           family={Yero},
+           familyi={Y\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{bibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorbibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authornamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{5}
+      \field{title}{CaFe H(e,e'p) Centroid Kinematics Alignment}
+      \field{year}{2023}
+    \endentry
+    \entry{Chi2problem}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=d1e39b7deacba74a769497f6cdc1223b}{%
+           family={Yero},
+           familyi={Y\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{fullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{bibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorbibnamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authornamehash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhash}{d1e39b7deacba74a769497f6cdc1223b}
+      \strng{authorfullhashraw}{d1e39b7deacba74a769497f6cdc1223b}
+      \field{extraname}{3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{8}
+      \field{title}{Update of Spectrometer Kinematical Offsets and Uncertainties Determination Using H(e,e'p) Elastics}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001036/002/HC_SoftwareMeeting_Oct03_2019_pdf.pdf
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001036/002/HC_SoftwareMeeting_Oct03_2019_pdf.pdf
+      \endverb
+    \endentry
+    \entry{Bericic2017}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=e4a9ec51794430eccd5aebcef498fd9c}{%
+           family={Bericic},
+           familyi={B\bibinitperiod},
+           given={Jure},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{fullhash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{fullhashraw}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{bibnamehash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{authorbibnamehash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{authornamehash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{authorfullhash}{e4a9ec51794430eccd5aebcef498fd9c}
+      \strng{authorfullhashraw}{e4a9ec51794430eccd5aebcef498fd9c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{title}{Notes on HMS\_optics}
+      \field{year}{2017}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/DocDB/0008/000849/001/HMS_optics_notes.pdf
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/DocDB/0008/000849/001/HMS_optics_notes.pdf
+      \endverb
+    \endentry
+    \entry{shmsNote}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=178ae8b1e86615bc29e285fb1a42cc7e}{%
+           family={Szumila-Vance},
+           familyi={S\bibinithyphendelim V\bibinitperiod},
+           given={Holly},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{bibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorbibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authornamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \field{extraname}{1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{2}
+      \field{title}{Notes on the SHMS optics in the 2017-18 run period}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001007/001/shmsNote.pdf
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/DocDB/0010/001007/001/shmsNote.pdf
+      \endverb
+    \endentry
+    \entry{cafeshmsoptics}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=178ae8b1e86615bc29e285fb1a42cc7e}{%
+           family={Szumila-Vance},
+           familyi={S\bibinithyphendelim V\bibinitperiod},
+           given={Holly},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{bibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorbibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authornamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{title}{cafe shms optics optimization}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://hallcweb.jlab.org/doc-private/ShowDocument?docid=1198
+      \endverb
+      \verb{url}
+      \verb https://hallcweb.jlab.org/doc-private/ShowDocument?docid=1198
+      \endverb
+    \endentry
+    \entry{github:deltaOpt}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=178ae8b1e86615bc29e285fb1a42cc7e}{%
+           family={Szumila-Vance},
+           familyi={S\bibinithyphendelim V\bibinitperiod},
+           given={Holly},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{fullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{bibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorbibnamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authornamehash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhash}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \strng{authorfullhashraw}{178ae8b1e86615bc29e285fb1a42cc7e}
+      \field{extraname}{3}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{deltaOpt}
+      \verb{urlraw}
+      \verb https://github.com/hszumila/deltaOpt
+      \endverb
+      \verb{url}
+      \verb https://github.com/hszumila/deltaOpt
+      \endverb
+    \endentry
+    \entry{Jones25}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=58f85e98ce3d4daaec8f51b8dc5b1258}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={Mark\bibnamedelima K.},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{fullhash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{fullhashraw}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{bibnamehash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{authorbibnamehash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{authornamehash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{authorfullhash}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \strng{authorfullhashraw}{58f85e98ce3d4daaec8f51b8dc5b1258}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Private Communication}
+      \field{year}{2025}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

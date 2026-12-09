@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=0.9in,bottom=0.9in,left=0.9in,right=0.9in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{subcaption}
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
+
+\usepackage{enumitem}
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+\usepackage{multicol}
+
+%fonts I like
+%\usepackage{cmbright}
+\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$d(e,e'p)n$ }
+\newcommand{\heep}{$H(e,e'p)n$ }
+\newcommand{\eep}{$(e,e'p)$ }
+\newcommand{\norm}[1]{|\vec{#1}|}
+
+\lstset{style=mystyle}
+
+\setlength{\jot}{10pt} % Change 10pt to your preferred spacing
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=false,maxbibnames=10]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+\addbibresource{proposal-references.bib}
+\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+%--------------------------------
+% author affil
+\usepackage{authblk}
+
+%blank page
+\def\blankpage{%
+      \clearpage%
+      \thispagestyle{empty}%
+      \addtocounter{page}{-1}%
+      \null%
+      \clearpage}
+
+\pagestyle{myheadings}
+
+\title{THEORETICAL BACKGROUND}
+\author{Gema P. Villegas Minyety} 
+%\affil{Florida International University}
+\date{11 June 2025}
+
+\begin{document}
+%\input{title-page.tex}
+\maketitle
+%\tableofcontents
+%\newpage
+
+%INTRO
+\section{\deep Reaction Kinematics}\label{section:deep Reaction Kinematics}
+The deuteron electro-disintegration reaction at large missing momentum is sensitive to the short-range regime of the strong nuclear force and the tensor force [1]. It is also one the most direct ways to probe the deuteron wave function, where the NN interaction can be evaluated [1][2].
+
+% 1 J.W. Negele, & Erich W. Vogt. (2002). Advances in Nuclear Physics. Springer US.
+% 2 Frullani, S., & Mougey, J.Y. (1984). Single Particle Properties of Nuclei Through (e, e' p) Reactions. Advances in Nuclear Physics, 14, 1-283.
+% 3 Boffi, S., Giusti, C., & Pacati, F. D. (1993). Nuclear response in electromagnetic interactions with complex nuclei. Physics Reports, 226(1), 1–101. https://doi.org/10.1016/0370-1573(93)90132-W
+
+\deep in the context of the E13-10-003 experiment is defined as follows: an incoming electron with 4-momentum $k=(E_b,\vec{k})$ is incident on a deuterium target where it interacts with the stationary deuteron nucleus $P_D = (M_D,\vec{0})$. The electron exchanges a virtual photon with the nucleus and recoils with momentum $k'=(E',\vec{k'})$. The nucleus breaks up into a proton and a neutron which recoil with 4-momenta $p_f=(E_f,\vec{p_f})$ and $p_r=(E_r,\vec{p_r})$, respectively. In the E12-10-003 experiment, the electrons were detected at the SHMS, the recoil protons at the HMS, and the neutron kinematics were reconstructed from conservation laws. This description follows according to the One Photon Exchange Approximation, described in [1,2,3]. Fig. \ref{fig:deep_react2} shows a schematic of the \deep reaction in the context of the lab. The 4-momentum of the virtual photon is defined as in eqs. \ref{eq:q} and \ref{eq:q2}.
+\begin{equation}\label{eq:q}
+    q \equiv k - k' = (E_b-E',\vec{k}-\vec{k'}) = (\omega,\vec{q})
+\end{equation}
+\begin{equation}\label{eq:q2}
+    q^2 = q_\mu q^\nu = \omega^2 - \norm{q}^2 \approx -4E_bE'\sin^2\left(\tfrac{\theta_e}{2}\right)
+\end{equation}
+
+It is convenient to define the quantity $Q^2 \equiv -q^2 \geq 0$ which is also known as the virtuality. The Bjorken scaling variable can also be defined as $x_{Bj} = \tfrac{Q^2}{2M_p\omega}$.
+
+The energy and momentum of the neutron can be recovered from the conservation law statements, as in eqs. \ref{eq:pr} and \ref{eq:Er}. 
+
+\begin{align}
+    \label{eq:pr}
+    \vec{p_r} &= \vec{q} - \vec{p_f}\\
+    \label{eq:Er}
+    E_r &= \omega + M_D - E_f
+\end{align}
+
+The missing momentum, also from the conservation statement at the nuclear vertex, is defined as $\vec{p_m} \equiv -\vec{p_r} = \vec{p_f} - \vec{q}$.
+
+One can also define the \textbf{nuclear missing energy}, which corresponds to the binding energy of the deuteron, as follows:
+
+\begin{equation}\label{eq:Em}
+    E_{m} = \omega - T_p - T_n = M_p + M_n - M_D \approx 2.225 \text{ MeV}
+\end{equation}
+
+Where $T_p = E_f - M_p$ is the kinetic energy of the proton and $T_n = E_r - M_n$ is the kinetic energy of the neutron.
+
+Furthermore, the angles respect to $\vec{q}$ can be obtained by squaring the proton and neutron recoil final vectors, resulting in eqs. \ref{eq:theta_rq} and \ref{eq:theta_pq}.
+
+\begin{align}
+    \label{eq:theta_rq}
+    \cos{\theta_{rq}} &= \frac{\norm{q}^2 + \norm{p_r}^2 - \norm{p_f}^2}{2\norm{q}\norm{p_r}} \\ 
+    \label{eq:theta_pq}
+    \cos{\theta_{pq}} &= \frac{\norm{q}^2 + \norm{p_f}^2 - \norm{p_r}^2}{2\norm{q}\norm{p_f}} \\
+\end{align}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0.5cm 0.5cm 0.5cm 0.5cm,clip,width=1.0\textwidth]{plots/hallc_deep_kinematics2.pdf}
+    \caption{\deep reaction kinematics in the lab context.}
+    \label{fig:deep_react2} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0.5cm 0.1cm 0.5cm 0.1cm,clip,width=1.0\textwidth]{plots/deep_reaction_kinematics.pdf}
+    \caption{\deep reaction kinematics.}
+    \label{fig:deep_react} 
+\end{figure}
+
+A more detailed picture of the \deep reaction is shown in \ref{fig:deep_react}. Here one can define the coordinate system in the frame of $\vec{q}$ as follows:
+\begin{align}
+    \label{eq:z}
+    \hat{z} &= \hat{q}\\
+    \label{eq:x}
+    \hat{x} &= \text{in scattering plane } (\vec{k},\vec{k'},\vec{q})\\
+    \label{eq:ysct}
+    \hat{y}_{\text{sct}} &= \frac{\vec{k}\times\vec{k'}}{|\vec{k}\times\vec{k'}|}\\
+    \label{eq:yreact}
+    \hat{y}_{\text{react}} &= \frac{\vec{q}\times\vec{p_f}}{|\vec{q}\times\vec{p_f}|}
+\end{align}
+
+The z-axis is along $\vec{q}$. The scattering plane is defined by the plane where the vectors $\vec{k}$, $\vec{k'}$, and $\vec{q}$ reside and has a normal along \ref{eq:ysct}; the x-axis is also in the scattering. $\vec{p_f}$ is in the reaction plane, with normal along \ref{eq:yreact}. $\phi_{pq}$ is the angle between the normals of the scattering and reaction planes (\ref{eq:ysct}, \ref{eq:yreact}) and is defined by $\cos\phi_{pq}=\hat{y}_{\text{sct}}\cdot \hat{y}_{\text{react}}$. In this experiment, because the spectrometers are approximately on the same plane, the acceptable $\phi_{pq}$ angles are $0^\circ$ or $180^\circ$.
+
+% explanation about parallel/anti-parallel and perpendicular kinematics, with diagram
+
+
+\section{\deep Cross Section in Terms of Structure Functions}\label{section:deep Cross Section in Terms of Structure Functions}
+%\doublespacing
+
+The following sections will present a comprehensive derivation of the theory behind the deuteron electro-disintegration reaction. The first task is to show the foundation of basic spinless electron scattering following [quarks and leptons ch 4]. Then, one can write a general differential cross section in terms of an invariant amplitude, which contains the physics of the reaction, an incident flux, which describes the initial state of the particles, and a Lorentz invariant phase space factor, which contains the physical conditions of the experiment. Finally, the specifics of unpolarized deuteron electro-disintegration in the PWIA are unfolded.
+
+% Part 1: where the invariant amp[litude comes from
+\subsection{General Differential Cross Section}\label{section:General Differential Cross Section}
+\subsubsection{Lorentz Invariant Amplitude}
+ To derive the amplitude required for this reaction, as with any electron-hadron scattering, One starts from the Klein-Gordon equation, which any free \textit{spinless} electron satisfies:
+\begin{equation}
+    (\partial_\mu\partial^\mu+m^2)\phi =0
+\end{equation}
+Then, one considers the electron interacting with some electromagnetic potential $A^\mu$ by making the following transformations:
+\begin{align*}
+    \;\;p^\mu \rightarrow p^\mu +eA^\mu\quad  &i\partial^\mu \rightarrow i\partial^\mu + eA^\mu \quad \\    \text{Recall}\;\; p^\mu &\rightarrow i\partial^\mu\\
+% long derivation space
+    \left[(-i\partial_\mu-eA_\mu)(i\partial^\mu+eA^\mu) + m^2\right]\phi&=0\\
+    \left[\partial_\mu\partial^\mu - ie\partial_\mu A^\mu - ieA_\mu\partial^\mu - e^2A^2 + m^2\right]\phi&=0\\
+    \left[\partial_\mu\partial^\mu + m^2\right]\phi&=\left[ ie(\partial_\mu A^\mu +
+    A_\mu\partial^\mu) + e^2A^2\right]\phi\\
+    \text{Let}\;\; V&\equiv - ie(\partial_\mu A^\mu + A_\mu\partial^\mu) - e^2A^2\\
+    V\approx - ie(\partial_\mu A^\mu + A_\mu\partial^\mu)\,\,& \text{since}\,\,e=\sqrt{4\pi\alpha}\;,\alpha\approx\tfrac{1}{137} 
+% end long derivation
+\end{align*}
+
+This will give:
+\begin{equation}
+    (\partial_\mu\partial^\mu+m^2)\phi =-V\phi
+\end{equation}
+
+where $V=- ie(\partial_\mu A^\mu + A_\mu\partial^\mu)$ neglecting higher orders of $\alpha$.
+
+Then one can write the scattering amplitude associated with the spinless electron interacting with the QED potential $A^\mu$ as
+% add feynman diagram here
+\begin{align*}
+    T_{fi} &= -i\int \phi_f^*(x)V(x)\phi_i(x)\,d^4x\\
+    &= ie \int \phi_f^*(\partial_\mu A^\mu + A_\mu\partial^\mu)\phi_i \,d^4x\\
+    &= ie \int -i \partial_\mu\phi_f^*A^\mu\phi_i+i\phi_f^*A^\mu\partial_\mu\phi_i \,d^4x \;\;\text{integrate by parts}\\
+    &\text{Let}\; J_\mu^{fi}\equiv ie(\partial_\mu\phi_f^*\phi_i-\phi_f^*\partial_\mu\phi_i) \;\text{be the \textbf{electron current}}\\
+\end{align*}
+\begin{equation}
+    T_{fi}=-i\int J_\mu^{fi}A^\mu \;d^4x
+    \label{3}
+\end{equation}
+
+One can write the electron current in terms of momenta if one lets the free electron have 4-momentum $k^\mu$ and corresponding wave function $\phi_i=N_ie^{-ik_i\cdot x}$.
+\begin{equation}
+    J_\mu^{fi} = -eN_iN_f(k_i+k_f)_\mu\, e^{i(k_f-k_i)\cdot x}
+    \label{5}
+\end{equation}
+Now, consider this electron scattering off another particle (for now also consider a point-like particle), which is the source of the QED potential. Then by using Maxwell's relations one can equate the potential to the current.
+\begin{equation}
+    \square^2 A^\mu = J^\mu
+    \label{4}
+\end{equation}
+\begin{equation*}
+    \square^2 A^\mu = J_p^\mu \rightarrow -q^2A^\mu=J_p^\mu \quad \text{where}\;q=p_f-p_i
+\end{equation*}
+Then, using equations \ref{4} and \ref{5} one obtains the following expression:
+\begin{align}
+    A_\mu &= -\frac{1}{q^2}J_p^\mu\\
+    J_p^\mu &= -eN_i^pN_f^p(p_i+p_f)^\mu e^{i(p_f-p_i)x}\\
+    J_e^\mu &= -eN_i^eN_f^e(k_i+k_f)^\mu e^{i(k_f-k_i)x}
+\end{align}
+Returning to \ref{3}:
+\begin{equation}
+    T_{fi}=-i\int{J_\mu^e(x)\left(\frac{-1}{q^2}\right)J_p^\mu(x)\,d^4x}
+\end{equation}
+%feynman diagram of scattering reaction here
+Performing the integration one obtains:
+\begin{equation}\label{eq:Tfi}
+    T_{fi} = -i N^e_iN^e_fN^p_iN^p_f (2\pi)^4 \delta^4(k_f+p_f-k_i-p_i)\mathcal{M}
+\end{equation}
+Where one can define the \textit{invariant amplitude} $\mathcal{M}$ as:
+\begin{equation}
+    -i\mathcal{M} = \underbrace{ie(k_i+k_f)_\mu}_{\text{e vertex}} \underbrace{\left(\frac{-i\mathcal{g}_{\mu\nu}}{q^2}\right)}_{\text{photon propagator}}\underbrace{(p_i+p_f)_\nu}_{\text{p vertex}}
+\end{equation}
+
+\subsubsection{Transition Rate and Cross Section}
+The normalization constants $N$ in eq. \ref{eq:Tfi} can be found by normalizing to some probability density of particles proportional to the energy $E$ in a volume $V$, as in eq. \ref{eq:rho}
+\begin{equation}\label{eq:rho}
+    \rho = 2E|N|^2 \;\rightarrow\; N=\frac{1}{\sqrt{V}}
+\end{equation}
+
+Furthermore, one can talk about the transition rate $W_{fi}$, which encases the number of particles that undergo said reaction in a volume $V$ and time interval $T$. 
+\begin{equation}
+    W_{fi} = \frac{|T_{fi}|^2}{TV} = \frac{1}{V^4}\cdot (2\pi)^4 \delta^4(k_f + p_f -k_i -p_i) |\mathcal{M}|^2
+\end{equation}
+
+The cross section is then
+\begin{equation}
+    \text{Cross Section} = \frac{\text{Transition Rate}}{\text{Flux In}}\cdot \text{Number of Final States}
+\end{equation}
+
+More explicitly, in the case of the electron with momentum $k$ incident on another particle with momentum $p$, the cross section expression is as follows:
+\begin{equation}
+    d\sigma = \underbrace{\norm{v^e_i} \frac{2E}{V} \frac{2E_p}{V}}_{\text{Flux In}}\cdot\underbrace{\frac{1}{V^4} (2\pi)^4 \delta^4(k_f + p_f -k_i -p_i) |\mathcal{M}|^2}_{W_{fi}}\cdot \underbrace{\frac{V}{2E'}\frac{d^3k_f}{(2\pi)^3}\frac{V}{2E_{p,f}}\frac{d^3p_f}{(2\pi)^3}}_{\text{Available Final States}}
+\end{equation}
+
+Symbolically, this is
+\begin{equation}\label{eq:dsig}
+    d\sigma=\frac{|\mathcal{M}|^2}{F}dQ
+\end{equation}
+
+Where the differential cross section is proportional to the square of the Lorentz invariant amplitude $|\mathcal{M}|^2$, which contains the physics of the reaction, an in-flux factor $F$, and a Lorentz invariant phase space interval $dQ$, which contains the physical conditions which surround the studied reaction. [check this!]
+
+\subsubsection{The Leptonic Current}
+Considering again the scattering of an electron off of another point-like particle, now including their spins, leaves one with the amplitude in eq.
+\begin{equation}
+    -i\mathcal{M} = i e\cdot\bar{u}(k_f)\gamma^\mu u(k_i) \frac{1}{q^2} ie\cdot \bar{u}(p_f) \gamma_\mu u(p_i)
+\end{equation}
+Where $q=k_i-k_f$. For the purpose of scattering off of a nucleon, for now, consider only the electron part. To obtain the unpolarized cross section one needs the modulus square of $\mathcal{M}$.
+\begin{equation}
+    |\overline{\mathcal{M}}|^2 = \left(\frac{e^2}{q^2}\right)^2 \overline{\eta_{\mu\nu}}\overline{\mathcal{W}^{\mu\nu}}
+\end{equation}
+Where $\overline{\eta}_{\mu\nu}$ is the lepton tensor describing the electron vertex, and everything related to the nucleon is shoved into $\overline{\mathcal{W}^{\mu\nu}}$. The sum over spins can be conveniently carried over with a trace as follows.
+
+\begin{equation}\label{eq:etamunu}
+    \overline{\eta}_{\mu\nu} = \tfrac{1}{2} \sum_{\text{spins}} \overline{u}(k) \gamma_\mu u(k') \overline{u}(k') \gamma_\nu u(k) = \tfrac{1}{2} \mathcal{Tr}[(\gamma_\alpha k^\alpha + m)\gamma_\mu(\gamma_\beta k^\beta + m)\gamma_\nu]
+\end{equation} 
+
+Then, implementing the trace theorems from eqs. \ref{eq:th1} to \ref{eq:th5}, results in eq. \ref{eq:lep_tens}.
+
+\begin{align}
+    \label{eq:th1}
+    &\mathcal{Tr}[\mathbb{1}]=4\\
+    &\mathcal{Tr}[\text{Product of Odd Number of } \gamma_\mu] = 0\\
+    &\mathcal{Tr}[\gamma_\mu\gamma_\nu]=4\mathcal{g}_{\mu\nu}\\
+    &\mathcal{Tr}[\gamma_\alpha a^\alpha \gamma_\beta b^\beta] = 4a^\alpha b^\beta g_{\alpha\beta}\\
+    \label{eq:th5}
+    &\mathcal{Tr}[\gamma_\alpha\gamma_\mu\gamma_\beta\gamma_\nu] = 4(\mathcal{g}_{\alpha\mu}\mathcal{g}_{\beta\nu} + \mathcal{g}_{\alpha\nu}\mathcal{g}_{\mu\beta} - \mathcal{g}_{\alpha\beta}\mathcal{g}_{\mu\nu})
+\end{align}
+
+\begin{equation}\label{eq:lep_tens}
+    \overline{\eta}_{\mu\nu} = 2\left(k_\mu k'_\nu + k_\nu k'_\mu - \tfrac{Q^2}{2} \mathcal{g}_{\mu\nu}\right)
+\end{equation}
+
+
+\section{\deep Cross Section Derivation}\label{section:deep Cross Section Derivation}
+Starting from the definition of a differential cross section in terms of the product of a Feynman invariant amplitude times a phase space interval, divided by the incident flux factor, as in eq. \ref{eq:dsig}. Each term can be defined for the \deep reaction where an electron with 4-momentum $k = (E_b,0, 0, E_b)$ is incident on a stationary deuterium target $P_D = (M_D,0,0,0)$, and the recoil electron $k'=(E',\mathbf{k'})$ is detected in coincidence with the recoil proton $P_f=(E_f,\mathbf{P_f})$, and the remaining recoiling neutron is a spectator in the reaction with kinematics $P_m\equiv P_r=(E_r,\mathbf{P_r})$. These reaction kinematics are shown in fig. [].
+
+First, the incident flux factor is proportional to the incoming electron energy and momentum and the target mass. Working in the approximation where $E >> m_e$, so $E \approx \norm{k
+}$, then $F$ educes to eq. \ref{eq:F}.
+
+\begin{equation}\label{eq:F}
+    F = \frac{\norm{k}}{E}\cdot 2E \cdot 2M_D \approx 4EM_D 
+\end{equation}
+
+Subsequently, the invariant amplitude, eq. \ref{eq:M}, is proportional to the spin averaged leptonic tensor, which contains the electron part of the reaction and is completely known, and a hadronic tensor, which is measured. These tensors are further developed in the following section \ref{The Leptonic and Hadronic Tensors}. 
+
+\begin{equation}\label{eq:M}
+    \left|\overline{\mathcal{M}}\right|^2 = \left(\frac{e^2}{Q^2}\right)^2\cdot \overline{\eta}_{\mu\nu}\overline{\mathcal{W}}^{\mu\nu}
+\end{equation}
+
+And finally, the phase space interval, which contains the experimental conditions, can be described as in eq. \ref{eq:dQ}.
+\begin{equation}\label{eq:dQ}
+    dQ = (2\pi)^4 \delta^4(k+P_d-k'-P_f-P_r)\cdot\frac{d^3k'}{(2\pi)^32E'}\cdot\frac{d^3P_f}{(2\pi)^32E_f}\cdot\frac{d^3P_r}{(2\pi)^32E_r}
+\end{equation}
+Let $q\equiv k-k'=(\mathbf{q}=\mathbf{k}-\mathbf{k'}\,,q^0=E_b-E')$, so $\mathbf{P_r} = \mathbf{q} - \mathbf{P_f}$ from 3-momentum conservation. The 4-momentum conservation statement can be integrated over the recoil neutron 3-momenta and the recoil proton momenta, as follows:
+\begin{equation*}
+    \delta^4(k+P_d-k'-P_f-P_r)=\delta^0(q^0-E_f-E_r)\cdot\delta^3(\mathbf{q}-\mathbf{P_f}-\mathbf{P_r})
+\end{equation*}
+Noting that $d^3P_f=P^2_fdP_fd\Omega_f$, the integrations can be carried out as in eqs. \ref{eq:d3} and \ref{eq:d0}.
+\begin{equation}\label{eq:d3}
+    \int \delta^3(\mathbf{q}-\mathbf{P_f}-\mathbf{P_r}) d^3P_r = 1
+\end{equation}
+\begin{equation}\label{eq:d0}
+    \begin{split}
+     \int \delta^0\left(q^0-\underbrace{\sqrt{M_p^2+\mathbf{P_f}^2 }}_{E_f}- \underbrace{\sqrt{M_n^2 + |\mathbf{q}|^2-2|\mathbf{q}||\mathbf{P_f}|\cos{\theta_{pq}}+|\mathbf{P_f}|^2}}_{E_r}\right) \,\,dP_f =\\ \frac{1}{\left|\tfrac{dE_f}{dP_f}+\tfrac{dE_r}{dP_f}\right|} = \frac{1}{\tfrac{|\mathbf{P_f}|}{E_f}+\tfrac{|\mathbf{P_f}|-|\mathbf{q}|\cos{\theta_{pq}}}{E_r}}   
+    \end{split}
+\end{equation}
+
+Where the property $\int \delta(f(x)) dx = \tfrac{1}{|f'(x)|}$ has been used in \ref{eq:d0}. The final expression for the differential cross section in terms of $d\Omega_e d\Omega_p dE'$ is shown in eq. \ref{eq:dsigdomedompdEprime}.
+\begin{equation}\label{eq:dsigdomedompdEprime}
+    \frac{d\sigma}{d\Omega_ed\Omega_pdE'} = \frac{\alpha^2}{4M_DQ^4} \cdot \frac{E'}{E_b} \cdot \frac{\norm{P_f}^2}{\tfrac{|\mathbf{P_f}|}{E_f}+\tfrac{|\mathbf{P_f}|-|\mathbf{q}|\cos{\theta_{pq}}}{E_r}}\cdot\frac{1}{2(2\pi)^3E_r}\cdot\overline{\eta}_{\mu\nu}\overline{\mathcal{W}}^{\mu\nu}  
+\end{equation}
+Here recall that $e^2 = 4\pi\alpha$ and $\alpha=\tfrac{1}{137}$ is the fine structure constant.
+
+\subsection{The Leptonic and Hadronic Tensors}\label{The Leptonic and Hadronic Tensors}
+
+As part of the amplitude, the product of lepton and hadron tensors can be written as follows:
+\begin{equation*}
+    \begin{split}
+     \eta_{\mu\nu}\mathcal{W}^{\mu\nu} = &\eta_{00}\mathcal{W}^{00} - 2\eta_{01}\mathcal{W}^{0x} -2\eta_{0y}\mathcal{W}^{0y} -2\eta_{0q}\mathcal{W}^{0q}\\ & + 2\eta_{xy}\mathcal{W}^{xy} + 2\eta_{1q}\mathcal{W}^{1q} +2\eta_{2q}\mathcal{W}^{2q} \\ &+ \eta_{xx}\mathcal{W}^{xx} +\eta_{yy}\mathcal{W}^{yy} + \eta_{qq}\mathcal{W}^{qq}   
+    \end{split} 
+\end{equation*}
+
+Recall, that $\hat{z}=\hat{q}$, the x-axis lies in the scattering plane formed by $\mathbf{k},\mathbf{q}$, and the y-axis lies along $\hat{k}\times\hat{q}$. Enforcing conservation of current will allow further simplifications, so applying eqs. \ref{eq:eta_qa} and \ref{eq:eta_qq}, and noting that components which contain $k_y=k'_y=0$ will cancel out, the result reduces to eq. \ref{eq:lephadprod}. 
+\begin{equation}\label{eq:eta_qa}
+    \eta_{q\alpha} = \frac{q_0}{\norm{q}} \eta_{0\alpha}
+\end{equation}
+\begin{equation}\label{eq:eta_qq}
+    \eta_{qq} = \frac{q_0}{\norm{q}} \eta_{0q} = \frac{q_0^2}{\norm{q}^2} \eta_{00}
+\end{equation}
+
+\begin{equation}\label{eq:lephadprod}
+    \begin{split}
+        \eta_{\mu\nu}\mathcal{W}^{\mu\nu} =& \left(\frac{Q^4}{\norm{q}^4}\right)\eta_{00}\mathcal{W}^{00} - 2\left(\frac{Q^2}{\norm{q}^2}\right)\eta_{ox}\mathcal{W}^{0x} +\\ & \frac{1}{2}(\eta_{xx}+\eta_{yy})(\mathcal{W}^{xx}+\mathcal{W}^{yy}) +\frac{1}{2}(\eta_{xx}-\eta_{yy})(\mathcal{W}^{xx}-\mathcal{W}^{yy})
+    \end{split} 
+\end{equation}
+
+Each lepton tensor term can be found explicitly in terms of known quantities, using the definition in eq. \ref{eq:lep_tens}, as follows:
+\begin{align}
+    \label{eq:eta_00}
+    \eta_{00} &= 2\left(2k_0k'_0+\frac{q^2}{2}\right) = 4EE'\cos^2\left(\tfrac{\theta_e}{2}\right) \equiv \mathcal{S}\\
+     \eta_{0x} &=\; 2\left(k_0k'_x+k_xk'_0\right) = 2(E+E')k_x\nonumber\\ 
+     &=\; \mathcal{S}\sqrt{\tan^2\left(\tfrac{\theta_e}{2}\right)+\frac{Q^2}{\norm{q}^2}}  \\   
+     (\eta_{xx} + \eta_{yy}) &= 2\left(2k_xk'_x+\cancel{2k_yk'_y}+q^2\right)=4k^2_x + 2q^2\nonumber\\
+    &=\;2\mathcal{S}\left(\frac{Q^2}{2\norm{q}^2}-2\tan^2\left(\tfrac{\theta_e}{2}\right)\right)\\  
+    \label{eq:eta_xx_m_eta_yy} 
+    (\eta_{xx} - \eta_{yy}) &= 4k^2_x = \mathcal{S}\frac{Q^2}{\norm{q}^2}
+\end{align}
+
+And putting together eqs. \ref{eq:eta_00} to \ref{eq:eta_xx_m_eta_yy} into eq. \ref{eq:lephadprod}, performing the substitutions in eqs. \ref{eq:V_L} to \ref{eq:W_TT}, one obtains the expression in eq. \ref{eq:eta_munu_W_munu_final}.
+
+\begin{center}
+\begin{multicols}{2}
+\begin{equation}\label{eq:V_L}
+\mathcal{V}_L=\dfrac{Q^4}{\norm{q}^4}
+\end{equation} \\
+\begin{equation}
+\mathcal{V}_{TL}=\dfrac{Q^2}{\norm{q}^2}\sqrt{\tan^2\left(\tfrac{\theta_e}{2}\right)+\frac{Q^2}{\norm{q}^2}}
+\end{equation} \\
+\begin{equation}
+\mathcal{V}_T=\dfrac{Q^2}{2\norm{q}^2}+\tan^2\left(\tfrac{\theta_e}{2}\right)
+\end{equation} \\
+\begin{equation}
+\mathcal{V}_{TT}=\dfrac{Q^2}{2\norm{q}^2}
+\end{equation} \\
+\begin{equation}
+\mathcal{W}^L=\mathcal{W}^{00}
+\end{equation}\\
+\begin{equation}
+\mathcal{W}^{TL}=-2\mathcal{W}^{0x}
+\end{equation}\\
+\begin{equation}
+\mathcal{W}^T=\mathcal{W}^{xx} +\mathcal{W}^{yy}
+\end{equation}\\
+\begin{equation}\label{eq:W_TT}
+\mathcal{W}^{TT}=\mathcal{W}^{xx} -\mathcal{W}^{yy}
+\end{equation}\\
+\end{multicols}    
+\end{center}
+
+\begin{equation}\label{eq:eta_munu_W_munu_final}
+    \overline{\eta}_{\mu\nu}\overline{\mathcal{W}}^{\mu\nu} = \mathcal{S}\left[\mathcal{V}_L\mathcal{W}_L+\mathcal{V}_{TL}\mathcal{W}_{TL}+\mathcal{V}_T\mathcal{W}_T+\mathcal{V}_{TT}\mathcal{W}_{TT}\right]
+\end{equation}
+
+Having derived eq. \ref{eq:eta_munu_W_munu_final}, this allows one to express the deuteron electro-disintegration cross section in the following manner:
+\begin{equation}
+    \frac{d\sigma}{d\Omega_e d\Omega_p dE'} = \mathcal{K} \cdot \sigma_{Mott} \cdot  \left[\mathcal{V}_L\mathcal{W}_L+\mathcal{V}_{TL}\mathcal{W}_{TL}\cos\phi_{pq}+\mathcal{V}_T\mathcal{W}_T+\mathcal{V}_{TT}\mathcal{W}_{TT}\cos2\phi_{pq}\right]
+\end{equation}
+Where $\sigma_{Mott}$ is the cross section for the scattering of spin $\tfrac{1}{2}$ electrons off of a electrostatic potential, shown in \ref{eq:sig_mott}; $\mathcal{K}$ contains kinematic factors related to the integration of the cross section respect to the momentum of the recoil proton and neutron, shown in eq. \ref{eq:K}, and the $\phi_{pq}$ dependence of the structure functions is shown explicitly for the $TL$ and $TT$ components.
+\begin{equation}\label{eq:sig_mott}
+    \sigma_{Mott} = \frac{4\alpha^2E'^2\cos^2\left(\tfrac{\theta_e}{2}\right)}{Q^4} = \frac{\alpha^2 \cos^2\left(\tfrac{\theta_e}{2}\right)}{4E^2\sin^4\left(\tfrac{\theta_e}{2}\right)}
+\end{equation}
+\begin{equation}\label{eq:K}
+    \mathcal{K} = \frac{\norm{P_f}^2}{8M_D(2\pi)^3E_r\cdot\left(\tfrac{\norm{P_f}}{E_f}+\tfrac{\norm{P_f}-\norm{q}\cos\theta_{pq}}{E_r}\right)}
+\end{equation}
+
+\section{Theoretical Models}\label{section:Theoretical Models}
+\subsection{Plane Wave Impulse Approximation}\label{section:Plane Wave Impulse Approximation}
+\subsection{Final State Interactions}\label{section:Final State Interactions}
+\subsection{Meson Exchange Currents}\label{section:Meson Exchange Currents}
+\subsection{Isobar Configurations}\label{section:Isobar Configurations}
+
+{
+%\singlespacing
+%\printbibliography
+}
+
+
+\end{document}

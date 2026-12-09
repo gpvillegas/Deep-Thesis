@@ -1,0 +1,54 @@
+This is BibTeX, Version 0.99d (TeX Live 2024)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: manuscript.aux
+A level-1 auxiliary file: prologue.aux
+A level-1 auxiliary file: chap1.aux
+A level-1 auxiliary file: chap2.aux
+A level-1 auxiliary file: chap3.aux
+A level-1 auxiliary file: chap4.aux
+A level-1 auxiliary file: chap5.aux
+A level-1 auxiliary file: chap6.aux
+A level-1 auxiliary file: epilogue.aux
+The style file: alpha.bst
+Database file #1: automata.bib
+You've used 2 entries,
+            2543 wiz_defined-function locations,
+            577 strings with 4780 characters,
+and the built_in function-call counts, 768 in all, are:
+= -- 73
+> -- 38
+< -- 0
++ -- 12
+- -- 12
+* -- 54
+:= -- 139
+add.period$ -- 6
+call.type$ -- 2
+change.case$ -- 11
+chr.to.int$ -- 2
+cite$ -- 2
+duplicate$ -- 29
+empty$ -- 56
+format.name$ -- 14
+if$ -- 151
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 3
+newline$ -- 13
+num.names$ -- 6
+pop$ -- 12
+preamble$ -- 1
+purify$ -- 14
+quote$ -- 0
+skip$ -- 25
+stack$ -- 0
+substring$ -- 39
+swap$ -- 2
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 12
+warning$ -- 0
+while$ -- 8
+width$ -- 4
+write$ -- 27

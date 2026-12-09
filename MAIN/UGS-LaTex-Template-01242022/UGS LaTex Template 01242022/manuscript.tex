@@ -1,0 +1,72 @@
+\documentclass[cornellheadings,smallerheadings]{fiu}
+% My editorial settings
+% font I like
+\usepackage{mathpazo}
+
+% These declarations make latex try hard to avoid widows and orphans.
+% The FIU Graduate School is very picky about these, so you may wish to
+% increase these; the maximum value is 10000.
+\widowpenalty=8000
+\clubpenalty=8000
+
+% This would force all pages to have the same height.
+%\flushbottom
+
+% Input macros, if you have any.
+\input{macros}
+
+% You may wish to put some of the title words into an \mbox{} to prevent
+% latex from breaking them, for example on the signature page ii.
+\title{Study of Nucleon-Nucleon Potentials via Electro-Disintegration of the Deuteron at High Four Momentum Transfers ($Q^2$)}
+\author{Gema P. Villegas Minyety de Luna}
+\conferraldate{May}{2027}
+\defensedate{April 11, 2027}
+\advisor{J\"org Reinhold}
+\memberone{Misak Sargsian}
+\membertwo{Wei Wang}
+\memberthree{Carlos Yero Perez}
+\memberfour{Holly Szumila-Vance}
+\degreefield{PHYSICS}
+\college{College of Arts, Sciences \& Education}
+\collegedean{Dean Michael R. Heithaus}
+\gradschooldean{Andrés G. Gil}
+
+% Lets me print a subset of the chapters, while keeping the correct numbering.
+\includeonly{
+prologue,
+chap1,
+chap2,
+chap3,
+chap4,
+chap5,
+chap6,
+epilogue
+}
+
+\begin{document} 
+
+% Include all entries from the bibliography, including references that are
+% not explicitly cited in the currently included chapters.
+\nocite{*}
+
+\setcounter{page}{1}
+\pagenumbering{roman}
+\pagestyle{plain}
+
+\include{prologue}
+
+\normalspacing
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\pagestyle{cornell}
+
+\include{chap1}
+\include{chap2}
+\include{chap3}
+\include{chap4}
+\include{chap5}
+\include{chap6}
+\include{epilogue}
+
+\end{document}
+

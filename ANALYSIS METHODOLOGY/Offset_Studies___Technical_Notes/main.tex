@@ -1,0 +1,663 @@
+\section{Optics Studies and Offset Determination}\label{section:Optics Studies and Offset Determination}
+
+%INTRO
+
+% Consider choosing only 1 run to show for this figure
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/W_allheep-deut18.png}     
+        \caption{Invariant Mass (GeV)} 
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/Em_allheep-deut18.png}
+        \caption{Missing Energy (GeV)}
+    \end{subfigure}
+    \caption{Plots of invariant mass and missing energy from data and SIMC. The blue histograms are from data while the red outlined histograms are from SIMC. Shown is the $\delta = 0 \%$ setting. For this replay, the \texttt{deut18} optics matrix was used, with no offsets. The angles and central momentum settings were checked against the true values used during the experiment.}
+    \label{fig:W_Em_allheep}
+\end{figure}
+
+In the following sections, the procedures for determining the kinematic offsets for the deuteron experiment E10-12-003 will be explained. The problem is as follows, when comparisons are made between kinematic quantities like invariant mass and missing energy with the ones reproduced by the Monte Carlo SIMC the distributions are offset from each other, meaning that without manipulating any of the variables used to calculate these kinematic variables, the data and SIMC distribution means are offset from each other while the overall shape of the distributions are generally well reproduced. This can be observed in fig. \ref{fig:W_Em_allheep} for invariant mass and missing energy. Now, the question is what could be the cause for such an offset? The answer is complicated. 
+
+For these SIMC comparison studies hydrogen elastic runs are used, which could be coincidence or single-arm mode. For deuteron 2023 a SHMS delta scan was taken, at the central momentum settings of: -8\%, -4\%, 0\%, +4\%, +8\%, and +12\%, in coincidence and single-arm modes. The delta on the HMS, the proton arm, was always centered. The scan was done by changing the HMS central momentum and angle, and the SHMS angle, while keeping the SHMS central momentum constant. The original kinematics of the delta scans are listed in tab. \ref{tab:org_heep_coin}.
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        Run & $\delta$ & HMS & HMS & SHMS & SHMS  \\
+        & Setting [\%] & Angle [deg] & Momentum [GeV] & Angle [deg] & Momentum [GeV] \\
+        \hline\hline
+        20841 & -8 & 33.340 & 3.499 & 14.145 & 8.55\\
+        20846 & -4 & 35.750 & 3.145 & 12.940 & 8.55\\
+        20851 & 0 & 38.540 & 2.783 & 11.700 & 8.55\\
+        20858 & +4 & 41.795 & 2.417 & 10.430 & 8.55\\
+        20861 & +8 & 45.645 & 2.048 & 9.120 & 8.55\\
+        20840 & +12 & 50.500 & 1.664 & 7.700 & 8.55\\
+        20868 & +12 & 50.500 & 1.664 & 7.700 & 8.55\\
+        20869 & +12 & 50.500 & 1.664 & 7.700 & 8.55\\
+        \hline
+    \end{tabular}
+    \caption{Original \heep coincidence kinematic settings}
+    \label{tab:org_heep_coin}
+\end{table}
+
+The offsets will show up differently in different observables due to their particular dependencies on the measured variables. For these studies, invariant mass $W$ and missing energy $E_m$ were the kinematics chosen. Other relevant quantities that could be used are the four-momentum transfer squared $Q^2$ and Bjorken-x $x_{Bj}$. In this elastic reaction, assuming that beam energy offsets have accounted for, there are four central and two relative quantities that could be a source for the offsets. These are the electron momentum $k_f$, proton momentum $p_f$, electron central angle $\theta_e$, proton central angle $\theta_p$, and the relative angles \xptar and \yptar. These quantities are highly correlated which will be accounted for in the systematic studies. 
+
+There are different procedures on how to get offsets for each quantity and there are some reports on how to get these, for instance Carlos Yero's reports \cite{d2optim} and \cite{CaFeCentroidAlignment}. In a nutshell, these procedures rely on the assumption that the angle (proton or electron) is your best known quantity (or that the offset in angle is the smallest) and go on to calculate corrections on the central values of momentum, in-plane angle and out-of-plane angle, and then, relative angle offsets on \yptar and \xptar. These procedures are iterative, so the results improve as the procedures are repeated. Another procedure is to set up a $\chi^2$ minimization problem, where all offsets are calculated at the same time so as to minimize the difference between data and SIMC. This procedure can be set up in many different ways depending on which variable dependencies are emphasized. An example of how this can be set up is shown in \cite{Chi2problem}.
+
+Nevertheless, all of these procedures rely on good angle and delta reconstruction, which is the job of the \textbf{optics matrix}. So this offset study became a study on optics as well. The goal of the optics studies is to remove (or at least greatly reduce) correlations between the focal plane variables and delta, to ensure optimal angle and momentum reconstruction.
+
+\subsection{Hall C Event Reconstruction}\label{section:Hall C Event Reconstruction}
+
+The goal with event reconstruction in Hall C is to recover the position of a given event in the vertex coordinate system from the detected focal plane variables in the spectrometer coordinate system. J. Bericic has a very thorough explanation of Hall C's event reconstruction and optics optimization procedure in \cite{Bericic2017}. Also [Carlos thesis] details the event reconstruction geometry, as will be attempted to do here.
+
+\subsubsection{Coordinate Systems}
+\begin{figure}
+    \centering
+    \includegraphics[trim=13cm 6cm 15cm 5cm, clip,width=0.5\textwidth]{plots/coord_sys.pdf}
+    \caption{Coordinate systems used in Hall C. The spectrometer coordinate systems are defined equally for the HMS and the SHMS.}
+    \label{fig:ev_coord}
+\end{figure}
+
+In Hall C standard spectrometer experiments there are two main coordinate systems used to describe events at different locations within the hall. The \textbf{hall} or \textbf{vertex} coordinate system has the +Z axis along the beamline pointing downstream, the +X axis is parallel to the hall floor and points to the left of the beam line, and the +Y axis points towards the hall ceiling. Note that the BPMs follow a right-handed system with the +Z axis along the beamline, the +X axis pointing to the right of the beam, and the +Y axis pointing towards the ceiling. On the other hand, in the \textbf{spectrometer} or \textbf{transport} coordinate system, the +Z axis points along the central ray of the spectrometer, the +X axis is in the dispersive plane, pointing towards the track higher-momentum particles would take while traversing the dipole (or towards the hall floor), and the +Y axis is in the non-dispersive plane, pointing towards the left of the beam line. The spectrometer coordinate system is the same for both spectrometers, rotated to align the Z axis with the dipole bend. Three new coordinate systems, based on the transport system, can be defined by fixing the origin at different points of the spectrometer's Z axes to describe an event at different locations in the experimental hall. The three transport coordinate systems are the target system, fixed at the target center, the sieve system, with its origin at the sieve slit (or collimator) center at the entrance of the spectrometer, and the focal plane system, which has its origin in the focal plane located at an imaginary plane in the middle of the drift chambers. Fig. \ref{fig:ev_coord} summarizes all the coordinate systems in Hall C.
+
+\subsubsection{Event Reconstruction}
+\begin{figure}
+    \centering
+    \includegraphics[trim=11cm 0.5cm 15cm 0.2cm, clip,width=0.9\textwidth]{plots/event_reconstruction.pdf}
+    \caption{Event reconstruction geometry. A beam is incident on the target and two possible cases are identified. In case 1, the particle scatters to the left of the central ray of the spectrometer with an angle $Y'_{tar,1}$ and reconstructed point ``rec1''. In case 2, the particle scatters to the right of the spectrometer central ray with an angle $Y'_{tar,2}$ and reconstructed point ``rec2''. The goal of event reconstruction is to find the coordinates of the point ``vert'' in the vertex system, through the reconstructed coordinates in the target system. Refer to the text for a complete explanation of event reconstruction.}
+    \label{fig:ev_recon}
+\end{figure}
+
+The goal with event reconstruction in Hall C is to recover the position of a given event in the vertex coordinate system from the detected focal plane variables in the spectrometer coordinate system. First, the event is transported to the target by using eqs. \ref{eq:xptar} to \ref{eq:deltatar}.
+
+\begin{align}
+    \label{eq:xptar}
+    x'_{tar}&=\sum_{i\,j\,k\,l\,m} X'_{i\,j\,k\,l\,m} \cdot x_{fp}^i x'^{j}_{fp}y_{fp}^k y'^{l}_{fp} x_{tar}^m \\
+    \label{eq:yrectar}
+    y^{rec}_{tar}&=\sum_{i\,j\,k\,l\,m} Y_{i\,j\,k\,l\,m} \cdot x_{fp}^i x'^{j}_{fp}y_{fp}^k y'^{l}_{fp} x_{tar}^m \\
+    \label{eq:yptar}
+    y'_{tar}&=\sum_{i\,j\,k\,l\,m} Y'_{i\,j\,k\,l\,m} \cdot x_{fp}^i x'^{j}_{fp}y_{fp}^k y'^{l}_{fp} x_{tar}^m \\
+    \label{eq:deltatar}
+    \delta_{tar}&=\sum_{i\,j\,k\,l\,m} D_{i\,j\,k\,l\,m} \cdot x_{fp}^i x'^{j}_{fp}y_{fp}^k y'^{l}_{fp} x_{tar}^m
+\end{align}
+
+The angles \xptar and \yptar are the tangents of the angles relative to the spectrometer central axis. Assuming these angles are small, the tangents are just approximated as the angles themselves. \yptar lies in the $Z_{tar}$$Y_{tar}$ plane \ref{eq:dydz}, while \xptar lies in the $Z_{tar}$$X_{tar}$ plane \ref{eq:dxdz}.
+\begin{align}
+    \label{eq:dydz}
+    \tan{\phi} &= \frac{dy_s}{dz_s} \approx \phi \equiv Y'_{tar}\\
+    \label{eq:dxdz}
+    \tan{\theta} &= \frac{dx_s}{dz_s} \approx \theta \equiv X'_{tar}
+\end{align}
+
+Now, consider the situation depicted in fig. \ref{fig:ev_recon}. The electron beam is incident on the target at the point ``vert'' and there are two possible cases. In case 1, the electron scatters with an angle $Y'_{tar,1}$ respect to the spectrometer axis, and once it is detected at the spectrometer, the event is reconstructed back to the point ``rec1''. The superscripts ``vert'' describe the distances to the point ``vert'', and similarly, the superscripts ``rec'' describe the distances to the named point. For instance, $z_v^{vert}$ is the z coordinate of the ``vert'' point in the vertex (or v) coordinate system. Please do not be discouraged. $y^{rec}_{tar} \equiv L_{1,2}$ in fig. \ref{fig:ev_recon}, is related to the distances to the vertex point in the target system as follows:
+\begin{align}
+    \label{eq:L1}
+    L_1 &= y^{vert}_{tar} + z^{vert}_{tar}\cdot Y'_{tar}\\
+    \label{eq:L2}
+    L_2 &= y^{vert}_{tar} - z^{vert}_{tar}\cdot Y'_{tar}
+\end{align}
+
+The distances in the target coordinate system can be obtained from eqs. \ref{eq:x_vert_tar}, \ref{eq:y_vert_tar}, and \ref{eq:z_vert_tar}, where $y_{\,\text{beam}}$ denotes the y coordinate in the BPM coordinate system, and $\theta_{spec}$ is the known central angle of the spectrometer.
+\begin{align}
+    \label{eq:x_vert_tar}
+    x^{vert}_{tar} &= -y_{\,\text{beam}}\\
+    \label{eq:y_vert_tar}
+    y^{vert}_{tar} &= z^{vert}_v \sin{\theta_{spec}} + x^{vert}_v \cos{\theta_{spec}}\\
+    \label{eq:z_vert_tar}
+    z^{vert}_{tar} &= z^{vert}_v \cos{\theta_{spec}} - x^{vert}_v \sin{\theta_{spec}}
+\end{align}
+
+Then, by using eqs. \ref{eq:y_vert_tar} and \ref{eq:z_vert_tar} in eqs. \ref{eq:L1} and \ref{eq:L2} one can solve for the z coordinate in the vertex system of the vertex point, shown in eqs. \ref{eq:z_v_vert_1} and \ref{eq:z_v_vert_2}, where \yptar and $y^{rec}_{tar}$ are obtained from \ref{eq:yrectar} and \ref{eq:yptar}. The rest of the coordinates in the vertex system are 
+\begin{align}
+    &x^{vert}_v = -x_{\,\text{beam}}
+    &y^{vert}_v=y_{\,\text{beam}}
+\end{align}
+\begin{align*}
+    L_1 &= z^{vert}_v \sin{\theta_{spec}} + x^{vert}_v \cos{\theta_{spec}} + (z^{vert}_v \cos{\theta_{spec}} - x^{vert}_v \sin{\theta_{spec}}) \cdot Y'_{tar}\\
+    &= z^{vert}_v(\sin{\theta_{spec}} + Y'_{tar}\cos{\theta_{spec}}) + x^{vert}_v(\cos{\theta_{spec}} - Y'_{tar}\sin{\theta_{spec}})
+\end{align*}
+\begin{equation}\label{eq:z_v_vert_1}
+    z^{vert}_v = \frac{y^{rec}_{tar} - x^{vert}_v(\cos{\theta_{spec}} - Y'_{tar}\sin{\theta_{spec}})}{\sin{\theta_{spec}} + Y'_{tar}\cos{\theta_{spec}}}
+\end{equation}
+\begin{align*}
+    L_2 &= z^{vert}_v \sin{\theta_{spec}} + x^{vert}_v \cos{\theta_{spec}} - (z^{vert}_v \cos{\theta_{spec}} - x^{vert}_v \sin{\theta_{spec}}) \cdot Y'_{tar}\\
+    &= z^{vert}_v(\sin{\theta_{spec}} - Y'_{tar}\cos{\theta_{spec}}) + x^{vert}_v(\cos{\theta_{spec}} + Y'_{tar}\sin{\theta_{spec}})
+\end{align*}
+\begin{equation}\label{eq:z_v_vert_2}
+    z^{vert}_v = \frac{y^{rec}_{tar} - x^{vert}_v(\cos{\theta_{spec}} + Y'_{tar}\sin{\theta_{spec}})}{\sin{\theta_{spec}} - Y'_{tar}\cos{\theta_{spec}}}
+\end{equation}
+
+The reconstruction process uses an iterative method in which $x_{tar}$ is updated in each iteration. $x_{tar}$ is initialized as in eq. \ref{eq:x_vert_tar}. Then, one gets a new $x_{tar}$ after calculating $z^{vert}_v$ as follows:
+\begin{equation}
+    x^{new}_{tar} \equiv x^{rec}_{tar} = x^{vert}_{tar} \pm z^{vert}_{tar}\cdot X'_{tar}
+\end{equation}
+
+% [1] hms optics https://hallcweb.jlab.org/DocDB/0009/000998/002/hmsSat.pdf
+% [2] shms optics https://hallcweb.jlab.org/DocDB/0010/001007/001/shmsNote.pdf
+
+Subsequently, the reconstructed quantities are corrected for offsets as in eqs. \ref{eq:x_rec_tar_corr} to \ref{eq:yptar_corr}. These offsets or mispointings are found by surveys as done by H. Szumila-Vance in [1] and \cite{shmsNote}. 
+\begin{align}
+    \label{eq:x_rec_tar_corr}
+    x^{rec}_{tar} &= x^{rec,\,old}_{tar} + x_{\text{mispointing}}\\
+    \label{eq:xptar_corr}
+    x'_{tar} &= x'^{\,old}_{tar} + \phi_{\text{mispointing}}\\
+    \label{eq:y_rec_tar_corr}
+    y^{rec}_{tar} &= y^{rec,\,old}_{tar} + y_{\text{mispointing}}\\
+    \label{eq:yptar_corr}
+    y'_{tar} &= y'^{\,old}_{tar} + \theta_{\text{mispointing}}
+\end{align}
+
+Also note that the BPM positions are also corrected with information for the fast raster system. Then, after at least one iteration of the procedure the values should converge.
+
+\subsection{Optics Check}\label{section:Optics Check}
+In this section the optics performance of the spectrometers is evaluated. To check the performance of the optics reconstruction one needs a special set of runs called ``sieve" runs. These runs are taken on carbon multi-foil targets and using the sieve entrance slit (this slit has a checkered pattern) for the spectrometer in question. This instance of the deuteron experiment did not take these dedicated optics runs, but some were taken in the 2017 commissioning experiment. These were done on the carbon foil $\pm 10$ cm target and sieve slit. This optics check was done using a set of codes made by H. Szumila-Vance found in \cite{cafeshmsoptics}. The codes make cuts on 2D histograms of \xpfp vs \xfp, \ypfp vs \yfp, and $Y_{tar}$ vs $\delta$ in order to select events that come specifically from a particular foil and relates them to events coming from the sieve slit. The idea of angle optimization is to accurately recreate the sieve pattern which has true measured positions by relating the events coming from a particular foil to those going through a particular set of holes in the pattern and fitting to correct to the true positions. 
+
+The optics matrix used until this point, named \texttt{deut18}, originated from the previous 2017 instance of the deuteron experiment. It was evaluated and compared against a new angle optimized matrix which Szumila-Vance had optimized for the CaFe experiment, named \texttt{newfit\_cafe4}. The angle optimization of the latter was done at the same SHMS central momentum setting as for the deuteron experiment.
+
+% consider only giving examples for 1 variable?
+\iffalse
+\begin{figure}
+\centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \caption{\texttt{deut18}}
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_XpfpXfp-deut18.pdf}
+    \end{subfigure}      
+    \begin{subfigure}[b]{0.45\textwidth}
+    \centering
+    \caption{\texttt{newfit\_cafe4}}
+    \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_XpfpXfp-newfit_cafe4.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YpfpXfp-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YpfpXfp-newfit_cafe4.pdf}
+    \end{subfigure}
+        \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YfpXfp-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YfpXfp-newfit_cafe4.pdf}
+    \end{subfigure}
+\caption{2D histograms of \xfp vs. \xpfp, \ypfp and \yfp for (a) \texttt{deut18} on the left and (b) \texttt{newfit\_cafe4} on the right}
+\label{fig:xfp_xpfp_ypfp_yfp}
+\end{figure}
+\fi
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \caption{\texttt{deut18}}
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_XptarDelta-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \caption{\texttt{newfit\_cafe4}}
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_XptarDelta-newfit_cafe4.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YptarDelta-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YptarDelta-newfit_cafe4.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YtarDelta-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YtarDelta-newfit_cafe4.pdf}
+    \end{subfigure}
+        \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_ZtarDelta-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_ZtarDelta-newfit_cafe4.pdf}
+    \end{subfigure}
+    \caption{2D histograms of $\delta$ vs. \xptar, \yptar, \ytar, and $Z_{tar}$ for (a) \texttt{deut18} on the left and (b) \texttt{newfit\_cafe4} on the right}
+    \label{fig:delta_xptar_yptar_ytar}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \caption{\texttt{deut18}}
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YtarYptar-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \caption{\texttt{newfit\_cafe4}}
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_YtarYptar-newfit_cafe4.pdf}
+    \end{subfigure}
+    \iffalse
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_Ytar-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_Ytar-newfit_cafe4.pdf}
+    \end{subfigure}
+        \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_Ztar-deut18.pdf}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/optics_3283/optics_3283_Ztar-newfit_cafe4.pdf}
+    \end{subfigure}
+    \fi
+    \caption{The first row of plots are of \ytar vs \yptar the optics matrices in question, followed by simple histograms of \ytar and $Z_{tar}$}
+    \label{fig:ytar_yptar_ytar_ztar}
+\end{figure}
+
+The figures \ref{fig:delta_xptar_yptar_ytar}, and \ref{fig:ytar_yptar_ytar_ztar} show plots comparing the two optics matrices in question with the aim to evaluate the angle reconstruction capabilities of each. The conclusion is that the differences are minimal, but the \texttt{newfit\_cafe4} matrix has a slightly better angular reconstruction from what the \ytar vs. \yptar plots show. This might serve as a good starting point for the delta optimization and then the offset determination procedure. The angle optimization procedure is detailed in \cite{Bericic2017} and, more recently, \cite{shmsNote}.
+
+% add a little section about delta reconstruction on HMS and figure
+A simple evaluation of the HMS's optics matrix was done by looking at plots like in fig. \ref{fig:hpfcalcnorm-delta}. This 2D histogram evaluates the reconstruction capabilities of the HMS optics matrix, by comparing a quantity that uses the reconstructed angle to $\delta$ which are reconstructed by the matrix using eqs. \ref{eq:xptar}-\ref{eq:deltatar}. The figure shows no correlation between the variables, which demonstrates good reliable reconstruction of angle and momentum. Therefore, the HMS optics were deemed optimized.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/h_pfcalcnorm-delta_hdp.png}
+    \caption{The figure shows the difference of the HMS momentum $P^{calc}_{f}$ calculated using the HMS in-plane angle as in eq. \ref{eq:hpf_calc} normalized by the central momentum value minus 1, and the HMS $\delta$ distribution, as a function of that same $\delta$.}
+    \label{fig:hpfcalcnorm-delta}  
+\end{figure}
+
+\subsubsection{Delta Optimization}
+In order to use the new angle-optimized \texttt{newfit\_cafe4} matrix it had to be optimized for the range of delta relevant for the deuteron experiment. The procedure to optimize the delta terms of the optics matrix is the same as for the terms corresponding to \xptar, \ytar, and \yptar. The goal of the code is to find new matrix terms by solving a singular value decomposition (SVD) problem using unoptimized values as a starting point. The codes I used for this procedure are also from Szumila-Vance's repository \cite{github:deltaOpt}.
+
+Similarly to how one needs sieve runs to optimize the angular reconstruction, a delta scan is needed to optimize the delta reconstruction. I optimized delta over the settings measured during the latest deuteron experiment shown in tab. \ref{tab:org_heep_coin}.
+
+The delta optimization code first reads the current matrix elements and calculates the target variables using eqs. \ref{eq:xptar} to \ref{eq:deltatar}. Then, it calculates the current kinematics and cuts on $x_{Bj}$ in order to isolate the elastic events peak. Then it sets up the SVD problem by calculating a true delta and comparing it to the current value for each event.
+
+Finally, the terms were optimized up to third order. By doing the delta optimization and applying an electron momentum offset, which is the zeroth order term of the optics matrix, the original offset in the invariant mass was corrected. This electron momentum offset was found to be 0.9965.
+
+\subsection{Electron-Arm Side Offsets}\label{section:Electron-Arm Side Offsets}
+
+% make plots for only 1 run
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dkf_shms_allheep.png}
+        \caption{$\Delta k_f$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dpf_shms_allheep.png}
+        \caption{$\Delta P_f$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dthp_shms_allheep.png}
+        \caption{$\Delta \theta_p$}
+    \end{subfigure}
+    \caption{Offsets on the SHMS side. These files were replayed with the new third-order delta optimized optics matrix and an electron momentum offset of 0.9965. For all settings, the differences are within parameters, $\leq$ 1 MeV for momenta and $\leq$ 1 mrad for angles, except for delta setting -8\%.}
+    \label{fig:shms_offsets}
+\end{figure}
+
+Delta, or relative momentum $\delta = \tfrac{P_{meas}-P_0 }{P_0}\times100\%$, is how the momentum of a particle is measured in the spectrometers. In this procedure, the goal is to calibrate what is the reference central momentum. In order to do this, a delta-independent way to get the momentum is needed. That is the motivation for this procedure of determining central offsets. 
+
+The electron arm offset procedure is as follows. First, one calculates the electron momentum using the proton mass $M_p$, beam energy $E_b$, and electron scattering angle (angle respect to the beam line in lab coordinates) $\theta_e$, as shown in eq. \ref{eq:pkf_calc}. Of these quantities, it is assumed that the beam energy and scattering angle are well-known. Then, one can calculate the rest of the kinematic quantities using $k_f^{calc}$ and $\theta_e$ as shown in eqs. \ref{eq:ppf_calc} and \ref{eq:pthp_calc}.
+\begin{equation}
+    k_f^{calc} = \frac{M_pE_b}{M_p+2E_b\sin^2(\tfrac{\theta_e}{2})}
+    \label{eq:pkf_calc}
+\end{equation}
+\begin{align*}
+    P_{fx} &= k_f^{calc}\sin(\theta_e)\\
+    P_{fy} &= 0\\
+    P_{fz} &= E_b - k_f^{calc}\cos(\theta_e)
+\end{align*}
+\begin{equation}
+    P_f^{calc} = \sqrt{P_{fx}^2+P_{fy}^2+P_{fz}^2}
+    \label{eq:ppf_calc}
+\end{equation}
+\begin{equation}
+    \theta_p^{calc} = \arctan\left(\tfrac{P_{fx}}{P_{fz}}\right)
+    \label{eq:pthp_calc}
+\end{equation}
+
+$k_f^{calc}$ is derived as follows:
+\begin{align*}
+    E_b + M_p &= k_f + \sqrt{M_p^2 + P_f^2}\\
+    (E_b+M_p-k_f)^2 &= M_p^2 + k_f^2 + E_b^2 - 2E_bk_f\cos{(\theta_e)} \\
+    \cancel{E_b^2} + \cancel{M_p^2} + \cancel{k_f^2} + 2E_bM_p - 2M_pk_f -2E_bk_f &= \cancel{M_p^2} + \cancel{k_f^2} + \cancel{E_b^2} -2E_bk_f\cos{(\theta_e)}\\
+    E_bM_p - M_pk_f -E_bk_f &=  -E_bk_f\cos{(\theta_e)}\\
+    k_f(E_b\cos{(\theta_e)}-M_p-E_b) &= -E_bM_p\\
+    k_f(-2E_b\sin{^2\left(\tfrac{\theta_e}{2}\right)} -M_p) &= -E_bM_p\\
+    k_f &= \frac{E_bM_p}{2E_b\sin{^2\left(\tfrac{\theta_e}{2}\right)} +M_p}\\    
+\end{align*}
+
+Then, one can take the difference of the calculated quantities from the measured ones. The measured momenta depend on delta and thus can be compared to the ``theoretical" value of the momentum calculated from the angle measurement.
+\begin{equation}
+    k_f^{meas} = P_0^{shms}\left(1+\frac{\delta^{shms}}{100}\right)
+\end{equation}
+\begin{equation}
+    P_f^{meas} = P_0^{hms}\left(1+\frac{\delta^{hms}}{100}\right)
+\end{equation}
+
+From this one can construct the three differences $dk_f = k_f^{calc}-k_f^{meas}$, $dP_f=P_f^{calc}-P_f^{meas}$, and $d\theta_p = \theta_p^{calc}-\theta_p^{meas}$. 
+
+\iffalse
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c}
+       Variable  & HCANA name \\
+       \hline
+       e momentum  & \texttt{P.gtr.p}\\
+       p momentum & \texttt{H.gtr.p}\\
+       e scattering angle & \texttt{P.kin.primary.scat\_ang\_rad}\\
+       x angle & \texttt{H.kin.secondary.xangle}\\  
+    \end{tabular}
+    \caption{HCANA naming convention for variables used in this study}
+    \label{tab:HCANAnames}
+\end{table}
+\fi
+
+Then, this process is mirrored using SIMC variables, obtaining SIMC versions of $dk_f$, $dP_f$, and $d\theta_p$. Now, one can compare the differences by plotting them against each other and fitting to get the difference from data and SIMC. The results are plots like fig. \ref{fig:shms_offsets}.
+
+From these DATA-SIMC differences one can calculate offsets that can be applied to the data.
+For instance, an offset based on $dk_f$ can be applied as follows:
+\begin{equation}
+    k_f^{corr} = k_f^{central}\left( 1+\frac{\Delta k_f}{k_f^{central}}\right)
+\end{equation}
+where $k_f^{central}$ is the central momentum setting of the spectrometer, which for this experiment was $k_f^{central}=8.55$ GeV, and $\Delta k_f = dk_f^{data} - dk_f^{simc}$. 
+
+However, after the optics optimization, this procedure was done only as a check, since the electron momentum offset was already determined. And indeed, one can verify from fig. \ref{fig:shms_offsets} that the remaining differences are $<1$ MeV for the momenta and $<1$ mrad for the angles, therefore, no further correction was needed. There is an exception for delta setting -8\%. This was deemed due to poor angular reconstruction near -10\% which is the delta limit for SHMS, this can be verified by the 2D histograms that include delta shown above \ref{fig:delta_xptar_yptar_ytar}.
+
+\subsection{Proton-Arm Side Offsets}\label{section:Proton-Arm Side Offsets}
+
+An analogous analysis to the previous section can be done using only the HMS, or proton-arm quantities. Again, assuming the beam energy and proton arm angle are reliable, one can calculate the proton momentum using $M_p$, $E_b$, and $\theta_p$ (angle parallel to the hall floor, respect to the beam line), as shown in eq. \ref{eq:hpf_calc}. Then, one can obtain the remaining kinematics as in eqs. \ref{eq:hkf_calc} and \ref{eq:hthe_calc}.
+\begin{equation}
+    \label{eq:hpf_calc}
+    P_f^{calc} = \frac{2M_pE_b(E_b+M_p)\cos(\theta_p)}{M_p^2+2M_pE_b+E_b^2\sin^2(\theta_p)}
+\end{equation}
+\begin{align*}
+    k_{fx} &= P_f^{calc}\sin(\theta_p)\\
+    k_{fy} &= 0\\
+    k_{fz} &= E_b - P_f^{calc}\cos(\theta_p)
+\end{align*}
+\begin{equation}
+    \label{eq:hkf_calc}
+    k_f^{calc} = \sqrt{k_{fx}^2 + k_{fy}^2 + k_{fz}^2}
+\end{equation}
+\begin{equation}
+    \label{eq:hthe_calc}
+    \theta_e^{calc} = \arctan\left(\tfrac{k_{fx}}{k_{fz}}\right)
+\end{equation}
+
+One can derive $P_f^{calc}$ as follows. Considering both electron and proton side, one can write the conservation of momentum in the x and z directions as:
+\begin{align*}
+    P_f\sin(\theta_p) &= - k_f\sin(\theta_e) \qquad\qquad\quad\, \rightarrow \text{x-component}\\
+    E_b &= P_f\cos(\theta_p) + k_f\cos(\theta_e)\; \rightarrow \text{z-component}
+\end{align*}
+
+Add both equations and square them to get an expression for $k_f^2$.
+\begin{align*}
+    k_f^2\sin^2(\theta_e) +k_f^2\cos^2(\theta_e) &= P_f^2\sin^2(\theta_p) + (E_b-P_f\cos(\theta_p))^2    
+\end{align*}
+\begin{equation}
+    k_f^2=P_f^2 + E_b^2 -2E_bP_f\cos(\theta_p)
+    \label{eq:kf2}
+\end{equation}
+
+Then, bring back the statement of conservation of energy, and using eq. \ref{eq:kf2} above, $P_f^{calc}$ is obtained as follows:
+\begin{align*}
+    E_b+M_p &= k_f + \sqrt{M_p^2+P_f^2}\\
+    k_f^2 &= \left(E_b + M_p - \sqrt{M_p^2+P_f^2}\right)^2\\
+    P_f^2 + E_b^2 -2E_bP_f\cos(\theta_p) &= (E_b+M_p)^2 +M_p^2 +P_f^2 - 2(E_b+M_p)\sqrt{M_p^2+P_f^2}\\
+    \cancel{P_f^2} +\cancel{E_b^2} -2E_bP_f\cos(\theta_p) &= \cancel{E_b^2} + M_p^2 -2E_bM_p +M_p^2 +\cancel{P_f^2} - 2(E_b+M_p)\sqrt{M_p^2+P_f^2}\\
+    -E_bP_f\cos(\theta_p) &= M_p^2+E_bM_p-(E_b+M_p)\sqrt{M_p^2+P_f^2}\\
+    \left((E_b+M_p)\sqrt{M_p^2+P_f^2}\right)^2 &= \left(M_p(E_b+M_p)+E_bP_f\cos(\theta_p)\right)^2\\
+    \cancel{M_p^2(E_b+M_p)^2}+P_f^2(E_b+M_p)^2 &= \cancel{M_p^2(E_b+M_p)^2} + E_b^2P_f^2\cos^2(\theta_p) + 2M_p(E_b+M_p)E_bP_f\cos(\theta_p)\\
+    \cancel{E_b^2P_f^2}+M_p^2P_f^2 +2M_pE_bP_f^2&=  \cancel{E_b^2P_f^2} -E_b^2P_f^2\sin^2(\theta_p) + 2M_p(E_b+M_p)E_bP_f\cos(\theta_p)\\
+    \left(M_p^2 +2M_pE_b +E_b^2\sin^2(\theta_p) \right)P_f^2 &= 2M_p(E_b+M_p)E_bP_f\cos(\theta_p)\\
+    P_f &= \frac{2M_pE_b(E_b+M_p)\cos(\theta_p)}{M_p^2+2M_pE_b+E_b^2\sin^2(\theta_p)}    
+\end{align*}
+
+Then, the differences of the calculated minus the measured quantities, $dP_f$, $dk_f$, and $d\theta_e$ can be computed, where the measured quantities are taken from the data variables. And finally, after repeating this step with SIMC variables, one can compute the data minus SIMC differences to obtain, $\Delta P_f$,$\Delta k_f$, and $\Delta \theta_e$. In fig. \ref{fig:hms_offsets} the data-SIMC differences for this experiment are shown. The electron angle and momentum were within parameters, which is consistent with the previous findings.
+
+After the optics matrix delta optimization, the status of the invariant mass and missing energy were as shown in fig. \ref{fig:kins_afteroptim}. Since these quantities depend mostly on the momentum, it was decided that no further momentum offsets were needed. But there was a significant offset in proton momentum, evident by  $\Delta P_f$. This was corrected by applying a momentum dependent offset to the proton angle, in order to keep the invariant mass the same.
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dpf_hms_allheep.png}
+        \caption{$\Delta P_f$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dkf_hms_allheep.png}
+        \caption{$\Delta k_f$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/dthe_hms_allheep.png}
+        \caption{$\Delta \theta_e$}
+    \end{subfigure}
+    \caption{Offsets on the HMS side. These files were replayed with the new third-order delta optimized optics matrix and an electron momentum offset of 0.9965. Here there is an appreciable offset in proton momentum, while the electron momentum and angle agree with simulation within parameters.}
+    \label{fig:hms_offsets}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/W_allheep.png}
+        \caption{Invariant Mass (GeV)}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/Em_allheep.png}
+        \caption{Missing Energy (GeV)}
+    \end{subfigure}
+    \caption{Invariant mass and missing energy distributions after third-order delta optimization on the optics matrix. From the optimization the electron momentum offset was 0.9965. Here one can see how the invariant mass agrees with SIMC after the optimization. The missing energy offset is also mostly corrected.}
+    \label{fig:kins_afteroptim}
+\end{figure}
+
+\subsubsection{$dP_f$ Correction}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Offset_Studies___Technical_Notes/thp_offsets_linefit.png}
+    \caption{Linear fit of $\delta \theta_p$ for each hydrogen elastics delta setting as a function of the central momentum setting. The black data points denote the corresponding offsets to the experimental runs on deuterium.}
+    \label{fig:thp_offsets}
+\end{figure}
+
+Since no momentum correction was needed, based on the status of the reconstructed kinematic quantities, it was decided to apply an offset to the proton angle at the suggestion of \cite{Jones25}.
+
+In order to calculate this angle offset, it is assumed that  
+\[\theta_p^{true} = \theta_p^{meas} + \delta\theta_p\] 
+and so 
+\[\Delta P_f = dP_f^{data} - dP_f^{simc} = \frac{\partial P_f}{\partial \theta_p}\delta \theta_p \quad\rightarrow\quad \delta\theta_p = \left[\frac{\partial Pf}{\partial \theta_p}\right]^{-1} \Delta P_f\]
+
+By plotting the calculated offsets as a function of delta (or momentum) and fitting a line to it one can get the offsets at any delta setting. This fit can then be used to calculate the offsets for the deuteron runs, as shown in fig. \ref{fig:thp_offsets}. After applying these offsets, the corrected $dP_f$ plot is shown in fig. \ref{fig:hdpf_corrected}. The specific offsets applied to each delta setting are listed in tab. \ref{tab:dthp_heepcoin} and the corresponding offsets for the deuterium settings based on the fit are listed in tab. \ref{tab:dthp_deep}.
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        $\delta$ setting [\%] & central $P_f$ [GeV] & $\delta \theta_p$ [deg]\\
+        \hline
+        -8 & 3.499 & -0.064\\
+        -4 & 3.145 & -0.059\\
+        0 & 2.783 & -0.051\\
+        +4 & 2.417 & -0.046\\
+        +8 & 2.048 & -0.027\\
+        +12 & 1.664 & -0.027\\
+        \hline    
+    \end{tabular}
+    \caption{$\delta \theta_p$ offsets for each delta setting of the hydrogen elastics runs.}
+    \label{tab:dthp_heepcoin}
+\end{table}
+
+\begin{table}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        $P_m$ setting [MeV] & central $P_f$ [GeV] & $\delta \theta_p$ [deg]\\
+        \hline
+        120 & 3.0523 & -0.056\\
+        580 & 2.2622 & -0.038\\
+        800 & 2.1210 & -0.035\\
+        900 & 2.0474 & -0.034\\
+        \hline    
+    \end{tabular} 
+    \caption{$\delta \theta_p$ offsets for each momentum setting of the deuterium runs.}
+    \label{tab:dthp_deep}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=0.5\textwidth]{Offset_Studies___Technical_Notes/dpf_hms_allheep_corrected.png}
+    \caption{Corrected $dP_f$ distributions after applying proton angle offsets.}
+    \label{fig:hdpf_corrected}
+\end{figure}
+
+\subsection{Kinematics-Based Offsets}\label{section:Kinematics-Based Offsets}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[l]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/W_pm120.png}
+    \end{subfigure}
+    \begin{subfigure}[r]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Offset_Studies___Technical_Notes/Em_pm120.png}
+    \end{subfigure}
+    \caption{Invariant mass and missing energy for the deuteron setting $P_m=120$ MeV.}
+    \label{fig:W_Em_pm120}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/pmx_allheep.png}
+        \caption{$P_{mx}$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/pmy_allheep.png}
+        \caption{$P_{my}$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/pmz_allheep.png}
+        \caption{$P_{mz}$}
+    \end{subfigure}
+    \caption{Missing momentum components with in-plane central angle offset based on $\Delta P_f$ but no out-of-plane offset.}
+    \label{fig:missingmom_comp}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=0.45\textwidth]{Offset_Studies___Technical_Notes/pmy_corr.png}
+    \caption{Corrected $P_{my}$ distribution after applying an out-of-plane angle offset to the SHMS side of 0.00085.}
+    \label{fig:pmy_corrected}
+\end{figure}
+
+There is another procedure with which to approach offset determination that involves monitoring more closely the reconstructed kinematic variables, like invariant mass, missing energy, and missing momentum. This procedure was used as a diagnostic to test whether the offsets were working or not. Different kinematic quantities are sensitive to different inputs, so one can systematically isolate variables by process of elimination. 
+
+The starting point here is the invariant mass, which only depends on the electron momentum and angle, and assuming angular reconstruction is trustworthy, one can reasonably assume that any offset in the invariant mass will be caused by the electron momentum. As shown in fig. \ref{fig:kins_afteroptim}, after the delta optimization procedure, which also calculates the offset in electron momentum, the invariant mass agrees with SIMC and no further offsets are needed on the electron-arm side quantities. The invariant mass for the hydrogen elastic reaction can be written as eq. \ref{eq:invariantmass}, with the explicit dependencies on beam energy $E_b$, electron momentum magnitude $k_f$, and scattering angle $\theta_e$. In the equation, $M_p = (0,0,0,M_p)$ assuming the target is at rest, and $q = (q_x,q_y,q_z,E_b-k_f)$.
+
+\begin{equation}
+    \label{eq:invariantmass}
+    W = \sqrt{|Mp + q|^2} = \sqrt{Mp^2 + 2M_p(E_b-k_f) + 4E_bk_f\sin^2(\tfrac{\theta_e}{2})}
+\end{equation}
+
+The next kinematic quantity to examine is the missing energy, defined as eq. \ref{eq:missingenergy}. This quantity depends only on the magnitude of the momenta, therefore if the offset in the electron momentum is already taken care of, any remaining offset would be attributed to the proton momentum, or viceversa. In this case, as shown in fig. \ref{fig:kins_afteroptim}, the missing energy looks already corrected and any remaining proton momentum offset would be negligible or over-correcting. This assessment was also informed by the status of the missing energy in the deuteron low momentum setting $P_m = 120 MeV$, shown in fig. \ref{fig:W_Em_pm120}. 
+
+\begin{equation}
+    \label{eq:missingenergy}
+    E_m = Mp + Eb - k_f - \sqrt{M_p^2 + P_f^2}
+\end{equation}
+
+\subsubsection{Central Angle Offsets}
+
+The next step is to check for central angle offsets by looking at the missing momentum components, as in fig. \ref{fig:missingmom_comp}. The missing momentum components are in the lab coordinate system, in which the xz-plane is parallel to the hall floor with the z axis pointing downstream along the beamline and the x axis pointing to the left of the beam. Quantities in this plane are said to be \textbf{in-plane}. The y axis is perpendicular to this plane and points towards the hall ceiling; it defines the \textbf{out-of-plane} coordinates. Therefore, the in-plane angle offset is based on the data-SIMC difference in $P_{mx}$ while the out-of-plane offset is based on $P_{my}$. At this stage, there should not be any remaining offset on $P_{mz}$ as this direction carries most of the momentum magnitude and thus offsets to the momentum magnitude should have corrected it. One can devise an in-plane and out-of-plane offset as follows:
+\begin{equation}
+    \delta \theta_{ip} = \frac{P_{mx}^{data}-P_{mx}^{simc}}{P_0} \qquad \delta \phi_{oop} = \frac{P_{my}^{data}-P_{my}^{simc}}{P_0}
+\end{equation}
+
+Care should be taken when applying an in-plane angle offset to also apply the same offset in SIMC. Also note that from the missing momentum it is not clear to which arm one should apply the offsets, but there are experimental conditions that can inform this decision. For this experiment, since a momentum-dependent central angle offset was already calculated in order to correct the proton momentum and looking at the differences in $P_{mx}$ from fig. \ref{fig:missingmom_comp}, no further in-plane offset was deemed necessary. On the other hand, an out-of-plane offset was necessary in order to correct $P_{my}$. This offset was applied to the electron side. This lead to an offset of 0.00085 rad for all settings. The corrected $P_{my}$ is shown in fig. \ref{fig:pmy_corrected}.
+
+\subsubsection{Relative Angle Offsets}
+
+The relative angles, \yptar and \xptar, are two quantities that could contribute to offsets in angle. They differ from the central angle in that they are measured respect to the central axis of the spectrometer while the central angle is the angle at which the spectrometer lies respect to the beamline. \yptar is the in-plane relative angle, in the spectrometer coordinate system, while \xptar is the out-of-plane relative angle. In order to determine these offsets one looks directly at the \yptar and \xptar distributions and compare them to SIMC. For these quantities to be accurate one should take care to select for elastic events. Figs. \ref{fig:xptar_yptar_hms} and \ref{fig:xptar_yptar_shms} show these distributions for the deuteron experiment. It was determined that no offsets in any of the relative angles were needed.
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/hms_xptar_Wcut.png}
+        \caption{HMS \xptar}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/hms_yptar_Wcut.png}
+        \caption{HMS \yptar}
+    \end{subfigure}
+    \caption{\yptar and \xptar distributions for HMS.}
+    \label{fig:xptar_yptar_hms}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/shms_xptar_Wcut.png}
+        \caption{SHMS \xptar}
+    \end{subfigure}
+        \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[trim=37cm 11cm 0cm 0cm,clip,width=\textwidth]{Offset_Studies___Technical_Notes/shms_yptar_Wcut.png}
+        \caption{SHMS \yptar}
+    \end{subfigure}
+    \caption{\yptar and \xptar distributions for SHMS.}
+    \label{fig:xptar_yptar_shms}
+\end{figure}
+
+\begin{table}
+\begin{minipage}{\textwidth}
+\centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Offset Name & Value & Note \\
+        \hline
+        $\delta k_f$ & 0.35\% (0.9965) & \footnote{Applied as a multiplicative factor to the base value of 8.55 GeV}\\
+        $\delta P_f$ & - & \\
+        $\delta \theta_e$ & - & \\
+        $\delta \theta_p$ & p dependent & \footnote{see tables \ref{tab:dthp_heepcoin} and \ref{tab:dthp_deep}}\\
+        $\delta \phi_{oop}^{hms}$ & - & \\
+        $\delta \phi_{oop}^{shms}$ & 0.00085 rad & \\
+        $\delta$ \yptar$^{hms}$ & - & \\
+        $\delta$ \xptar$^{hms}$ & - & \\
+        $\delta$ \yptar$^{shms}$ & - & \\
+        $\delta$ \xptar$^{shms}$ & - & \\
+        \hline  
+    \end{tabular}
+    \label{tab:offsets_summary}
+\end{minipage}
+    \caption{Summary of all offsets used in the deuteron experiment}
+\end{table}
+
+
+
+

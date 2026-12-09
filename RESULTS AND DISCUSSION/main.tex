@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=0.9in,bottom=0.9in,left=0.9in,right=0.9in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{subcaption}
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
+
+\usepackage{enumitem}
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+\usepackage{multicol}
+
+%fonts I like
+%\usepackage{cmbright}
+\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$d(e,e'p)n$ }
+\newcommand{\heep}{$H(e,e'p)n$ }
+\newcommand{\eep}{$(e,e'p)$ }
+\newcommand{\norm}[1]{|\vec{#1}|}
+
+\lstset{style=mystyle}
+
+\setlength{\jot}{10pt} % Change 10pt to your preferred spacing
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=false,maxbibnames=10]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+\addbibresource{proposal-references.bib}
+\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+%--------------------------------
+% author affil
+\usepackage{authblk}
+
+%blank page
+\def\blankpage{%
+      \clearpage%
+      \thispagestyle{empty}%
+      \addtocounter{page}{-1}%
+      \null%
+      \clearpage}
+
+\pagestyle{myheadings}
+
+\title{RESULTS AND DISCUSSION}
+\author{Gema P. Villegas Minyety} 
+%\affil{Florida International University}
+\date{26 November 2026}
+
+\begin{document}
+%\input{title-page.tex}
+\maketitle
+%\tableofcontents
+%\newpage
+\section{Extraction of the Reduced Cross Section}\label{section:Extraction of the Reduced Cross Section}
+
+\section{\deep Momentum Distributions}\label{section:deep Momentum Distributions}
+
+\section{Conclusion}\label{section:Conclusion}
+
+{
+%\singlespacing
+%\printbibliography
+}
+
+
+\end{document}

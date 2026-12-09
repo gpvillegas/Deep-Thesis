@@ -1,0 +1,65 @@
+\contentsline {chapter}{\numberline {1.}INTRODUCTION}{1}{}%
+\contentsline {section}{\numberline {1.1}From the Discovery of the Deuteron to Short-Range Nucleon-Nucleon Potentials}{1}{}%
+\contentsline {section}{\numberline {1.2}Historical Deuteron Break-Up Experiments}{1}{}%
+\contentsline {section}{\numberline {1.3}Timeline of Deuteron Break-Up Experiments at High $Q^2$ at Jefferson Lab}{1}{}%
+\contentsline {section}{\numberline {1.4}Motivation: The Deuteron Electro-Disintegration Experiment}{1}{}%
+\contentsline {chapter}{\numberline {2.}THEORETICAL BACKGROUND}{2}{}%
+\contentsline {section}{\numberline {2.1}A Comprehensive Derivation of the $D(e,e'p)n$ Cross Section}{2}{}%
+\contentsline {subsection}{\numberline {2.1.1}Lorentz Invariant Amplitude}{2}{}%
+\contentsline {subsection}{\numberline {2.1.2}From Transition Rate to a General Cross Section}{2}{}%
+\contentsline {subsection}{\numberline {2.1.3}$D(e,e'p)n$ Cross Section in Terms of Structure Functions}{2}{}%
+\contentsline {section}{\numberline {2.2}$D(e,e'p)n$ Reaction Kinematics}{2}{}%
+\contentsline {section}{\numberline {2.3}Theoretical Models}{2}{}%
+\contentsline {subsection}{\numberline {2.3.1}Final State Interactions}{2}{}%
+\contentsline {subsection}{\numberline {2.3.2}Meson Exchange Currents}{2}{}%
+\contentsline {subsection}{\numberline {2.3.3}Isobar Configurations}{2}{}%
+\contentsline {chapter}{\numberline {3.}EXPERIMENTAL SETUP}{3}{}%
+\contentsline {section}{\numberline {3.1}Jefferson Lab and CEBAF}{3}{}%
+\contentsline {section}{\numberline {3.2}Hall C Beamline}{3}{}%
+\contentsline {section}{\numberline {3.3}Hall C Target}{3}{}%
+\contentsline {section}{\numberline {3.4}Hall C Spectrometer Package}{3}{}%
+\contentsline {subsection}{\numberline {3.4.1}Slit Systems}{3}{}%
+\contentsline {subsection}{\numberline {3.4.2}Magnets}{3}{}%
+\contentsline {subsection}{\numberline {3.4.3}Detectors}{3}{}%
+\contentsline {subsubsection}{Drift Chambers}{3}{}%
+\contentsline {subsubsection}{Hodoscopes}{3}{}%
+\contentsline {subsubsection}{\^Cerenkov Detectors}{3}{}%
+\contentsline {subsubsection}{Calorimeters}{3}{}%
+\contentsline {section}{\numberline {3.5}Data Acquisition and Trigger Logic}{3}{}%
+\contentsline {chapter}{\numberline {4.}ANALYSIS METHODOLOGY}{4}{}%
+\contentsline {section}{\numberline {4.1}Reference Time and Time Window Cuts}{6}{}%
+\contentsline {section}{\numberline {4.2}Detector Calibrations}{6}{}%
+\contentsline {subsection}{\numberline {4.2.1}Hodoscopes}{6}{}%
+\contentsline {subsection}{\numberline {4.2.2}Drift Chambers}{6}{}%
+\contentsline {subsection}{\numberline {4.2.3}Calorimeters}{6}{}%
+\contentsline {subsection}{\numberline {4.2.4}Gas \v {C}erenkovs}{6}{}%
+\contentsline {section}{\numberline {4.3}Optics Studies}{6}{}%
+\contentsline {subsection}{\numberline {4.3.1}Hall C Coordinate Systems}{6}{}%
+\contentsline {subsection}{\numberline {4.3.2}Hall C Event Reconstruction}{6}{}%
+\contentsline {subsection}{\numberline {4.3.3}Optics Checks}{6}{}%
+\contentsline {section}{\numberline {4.4}Offset Determination}{6}{}%
+\contentsline {subsection}{\numberline {4.4.1}Electron Arm Momentum Offset}{6}{}%
+\contentsline {subsection}{\numberline {4.4.2}Proton Arm Momentum Offset}{6}{}%
+\contentsline {subsection}{\numberline {4.4.3}Central Angle Offsets}{6}{}%
+\contentsline {subsection}{\numberline {4.4.4}Relative Angle Offsets}{6}{}%
+\contentsline {chapter}{\numberline {5.}CROSS SECTION EXTRACTION AND SYSTEMATICS}{7}{}%
+\contentsline {section}{\numberline {5.1}Experimental $D(e,e'p)n$ Cross Section}{8}{}%
+\contentsline {section}{\numberline {5.2}Data Normalization}{8}{}%
+\contentsline {subsection}{\numberline {5.2.1}Charge Normalization}{8}{}%
+\contentsline {subsection}{\numberline {5.2.2}Spectrometer Tracking Efficiencies}{8}{}%
+\contentsline {subsection}{\numberline {5.2.3}EDTM Total Live Time}{8}{}%
+\contentsline {subsection}{\numberline {5.2.4}Target Boiling Study}{8}{}%
+\contentsline {subsection}{\numberline {5.2.5}Proton Absorption Study}{8}{}%
+\contentsline {subsection}{\numberline {5.2.6}$H(e,e'p)$ Normalization}{8}{}%
+\contentsline {subsection}{\numberline {5.2.7}Radiative Correction}{8}{}%
+\contentsline {subsection}{\numberline {5.2.8}Vertex Kinematics Correction}{8}{}%
+\contentsline {section}{\numberline {5.3}Systematic Effects Studies}{8}{}%
+\contentsline {subsection}{\numberline {5.3.1}Cuts Systematic Effects Checks}{8}{}%
+\contentsline {subsection}{\numberline {5.3.2}Uncertainty due to Normalization Factors}{8}{}%
+\contentsline {subsection}{\numberline {5.3.3}Uncertainty due to Kinematics}{8}{}%
+\contentsline {chapter}{\numberline {6.}RESULTS AND DISCUSSION}{9}{}%
+\contentsline {section}{\numberline {6.1}Extraction of the Reduced Cross Section}{9}{}%
+\contentsline {section}{\numberline {6.2}$D(e,e'p)n$ Momentum Distributions}{9}{}%
+\contentsline {section}{\numberline {6.3}Conclusion}{9}{}%
+\contentsline {chapter}{BIBLIOGRAPHY}{10}{}%
+\contentsline {chapter}{VITA}{11}{}%

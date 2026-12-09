@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.0in,right=1.0in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float} %for H on figures
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage{tabularx} %control whole table width
+\usepackage{enumitem}
+\usepackage{pifont} % more bullet styles
+\usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
+
+%\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+
+%fonts I like
+\usepackage{cmbright}
+%\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$D(e,e'p)n$ }
+\newcommand{\heep}{$H(e,e'p)$ }
+\newcommand{\eep}{$(e,e'p)$ }
+
+\lstset{style=mystyle}
+
+\setlength{\jot}{10pt} % Change 10pt to your preferred spacing
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+%\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=true,maxbibnames=10]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+%\addbibresource{boiling.bib}
+%\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+\usepackage[style=phys,articletitle=true,biblabel=brackets,chaptertitle=true,pageranges=false,doi=true,url=true,maxbibnames=4,backref=true]{biblatex}
+\addbibresource{Offset_Studies___Technical_Notes/offset_bib.bib}
+
+\renewbibmacro*{pageref}{%
+  \iflistundef{pageref}
+    {}
+    {\printtext[brackets]{%
+       \hypersetup{linkcolor=red}%
+       \printlist[pageref][-\value{listtotal}]{pageref}}}}
+
+\newcommand{\xfp}{$X_{fp}$\,}
+\newcommand{\yfp}{$Y_{fp}$\,}
+\newcommand{\xpfp}{$X'_{fp}$\,}
+\newcommand{\ypfp}{$Y'_{fp}$\,}
+\newcommand{\xtar}{$X_{tar}$\,}
+\newcommand{\ytar}{$Y_{tar}$\,}
+\newcommand{\xptar}{$X'_{tar}$\,}
+\newcommand{\yptar}{$Y'_{tar}$\,}
+
+\title{ANALYSIS METHODOLOGY}
+\author{Gema Villegas}
+\date{November 2026}
+
+\begin{document}
+ 
+\maketitle
+
+\section{Reference Time and Time Window Cuts}\label{section:Reference Time and Time Window Cuts}
+
+Setting the reference time and time window cuts is the first step in Hall C experiment analysis. The \textit{reference time} is a copy of the pre-trigger which determines the starting point from where the analysis software HCANA\footnote{HCANA is the Hall C analysis software which converts the raw experimental data into ROOT files with all the quantities needed for experimental analysis.} will read an event. The reference time is subtracted from all ADC/TDC spectra so that only the signal most likely related to the physics event remains. The \textit{time window} cuts are placed on the ADC-TDC time difference distributions on a PMT basis per detector. When the data of an experimental run is being analyzed with HCANA or \textit{replayed} there might be multiple hits from different sources. The software will pick the first hit within the pre-determined time window to set the reference time. The goal of placing a cut on the reference time spectrum is so that the first hit after the cut is the one most likely to be associated with the physics event. By extension, this gets rid of a large amount of the background signals. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/T.coin.pDCREF1_tdcTimeRaw_20840.pdf}     
+    \includegraphics[width=0.45\textwidth]{plots/T.coin.hDCREF1_tdcMultiplicity.pdf}
+    \caption{Reference time TDC spectrum from one of the SHMS drift chamber planes (pDCREF1) on the left, and the corresponding multiplicity histogram on the right. On the left, the blue histogram is the raw TDC signal, while for the red signal a \texttt{multiplicity = 1} cut has been placed. The black line denotes the place of the reference time cut.}
+    \label{fig:pDCREF1}
+\end{figure}
+
+To highlight the importance of setting the correct time windows and reference times, consider the following example. The deuteron experiment's main trigger was the combination of the HMS 3/4 + SHMS 3/4 pre-trigger, named the coincidence (\texttt{coin}) trigger. One can calculate the probability that two hits (one trigger + one background) will be registered in the same event within the time window by taking the ratio of the number of events with \texttt{multiplicity = 2} ($M(2)$) over the total number of scaler events from the trigger in question ($N_{trig}$). Using the run 20841 for this example, one can calculate this probability as in eq. \ref{eq:p2_data}.  
+\begin{equation}\label{eq:p2_data}
+    P(2) = \frac{M(2)}{N_{trig}} = \frac{68188}{346602} = 0.197 \sim 20\%
+\end{equation}
+
+As a check, one can perform a theoretical calculation using a variation of the Poisson formula. The original Poisson formula implies that most of the hits in the time window are from random independent events, arriving at a constant rate. In this experiment, the trigger signals when data is read (there is no data with zero hits), and most events are from a single trigger/hit. This means that multiple hit events are trigger + Poisson background. That probability is defined by the trigger efficiency ($\epsilon$) and a background Poisson distribution, as in eq. \ref{eq:p2_poisson}. In this equation, $\mu_{bg}$ is the Poisson mean from the background distribution which can be calculated using eq. \ref{eq:mu_bg}, where $h_{bg} \sim 800$ hits is the height of the flat part of the distribution in the reference time raw TDC spectrum (see fig. \ref{fig:pDCREF1}), $T = 1750$ ns is the time window examined for this example, and $\Delta t_{bin} = 17.5$ ns/bin is the bin width of the histogram shown in fig. \ref{fig:pDCREF1}. Plugging these numbers gives 18\% which is s little lower than the measured value of 20\%. This could be explained if the experimental data is slightly inflated due to correlated hits, signal pile up, and other effects.  
+\begin{equation}\label{eq:p2_poisson}
+    P(2) = \epsilon\,\mu_{bg}\,e^{-\mu_{bg}} + (1-\epsilon)\mu_{bg}^2\,e^{-\mu_{bg}}/2! = 0.1801 \sim 18\%
+\end{equation}
+\begin{equation}\label{eq:mu_bg}
+    \mu_{bg} = \frac{h_{bg} \cdot T}{\Delta t_{bin} \cdot N_{trig}}
+\end{equation}
+
+Nevertheless, the results are close enough that a conclusion can be made for this example. If the reference time cut and time window cuts are not set up properly it is very likely that \~18-20\% of the events will have the wrong reference time, since the first hit in the time window could be the one from background. This exercise can be repeated for three hits, as in eqs. \ref{eq:p3_data} and \ref{eq:p3_poisson}, where it can be seen that about 2-3\% of events would have the wrong reference time.
+\begin{align}
+    \label{eq:p3_data}
+    P_{data}(3) &= \frac{M(3)}{N_{trig}} = \frac{8876}{346602} = 0.026 \sim 3\%\\
+    \label{eq:p3_poisson}
+    P_{trig+bg}(3) &= \epsilon\,\mu_{bg}^2\,e^{-\mu_{bg}}/2! + (1-\epsilon)\mu_{bg}^3\,e^{-\mu_{bg}}/3! = 0.021 \sim 2\%
+\end{align}
+
+% carlos analysis tutorial https://hallcweb.jlab.org/elogs/Deuteron+Analysis/230403_161655/general_analysis_notes_Jul17_2019.pdf
+
+The reference time cut is placed on the TDC spectra; an extensive list of all reference times for both the HMS and SHMS can be found in [1]. An example is shown in fig. \ref{fig:pDCREF1} where the black line denotes where the cut has been placed. And evidenced by the multiplicity cut, after the cut is where all events with one hit reside, cutting a big portion of the multiple hit cases and uncorrelated background.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\textwidth,height=0.4\textwidth]{plots/Gema_pHodo_1xGoodNeg.pdf}
+    \caption{SHMS hodoscope ``negative'' side of the plane``1x''. Each plot shows the TDC-ADC time difference per PMT and the existing cut as an illustration. The blue histogram is the raw signal, while the red histogram as a \texttt{multiplicity = 1} cut. The vertical blue lines show where the cut has been placed. The SHMS has a total of 4 planes with $\approx$ 30-40 PMTs, one at each side of the scintillator paddles. This process is mirrored on the HMS.}
+    \label{fig:twin}  
+\end{figure}
+
+The time window cuts are placed on the TDC-ADC differences per PMT per detector, except for the drift chambers, where a cut on the raw drift times is placed instead. The idea is that a real physics events will have little to no difference between the ADC and TDC signals, due to detector resolution this shows as a Gaussian distribution around zero. A sample of this is shown in fig. \ref{fig:twin}. This step cuts out a great portion of the background from out of time signals.
+
+\input{Offset_Studies___Technical_Notes/main.tex}
+
+\section{Event Selection}\label{section:Event Selection}
+
+To select for the event specific to the reaction of interest, \deep or \heep, a series of event selection cuts are placed on the data and SIMC. Some are cuts on the acceptance, like cuts on the spectrometer's $\delta$ distributions, and on the collimator shape. Other cuts are reaction specific, like cutting on the missing energy, which corresponds to the binding energy of the deuteron for \deep events, and around zero for \heep events. Also, for \deep events, the cut on $Q^2$ selects for the highest momentum transfer events and is the focus of this analysis. Then, the other cuts aim to cut down on the background events, like particle identification on the SHMS, the coincidence time spectrum, EDTM TDC Spectrum, current, and $Z_{tar}$ HMS-SHMS difference.
+
+\subsection{Momentum Acceptance Cuts}\label{section:Momentum Acceptance Cuts}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{plots/hms_delta_cut.pdf}
+    \includegraphics[width=0.35\textwidth]{plots/shms_delta_cut.pdf}
+    \caption{On the left, the HMS $\delta$ Cut = [-8,8] \%. On the right, SHMS $\delta$ Cut = [-10,22] \%.}
+    \label{fig:delta_cut}  
+\end{figure}
+
+% Mark Jones, private communication
+
+The momentum acceptance cuts are in part determined by the specifications delineated during the commissioning period of the spectrometer. These limits were further refined by the optics studies, by examining the reconstruction capabilities of the optics matrices. The most restricting of the cuts is placed on the HMS, which was determined to be [-8,8] \% as suggested by [1], and also evidenced by the optics studies from section \ref{section:Optics Check}. Therefore, the SHMS momentum acceptance was allowed to be less restrictive, so it spans the whole spectrometer capacity of [-10,22] \%. As shown in fig. \ref{fig:delta_cut}, on the right, most of the events fall in between -5\% and 0\%, thus event reconstruction falls within a good section of the optics matrix capabilities.
+
+\subsection{SHMS Particle Identification Cut}\label{section:SHMS Particle Identification Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/shms_calPID_cut.pdf}
+    \caption{SHMS Calorimeter Normalized Energy Deposited Cut = [0.7,1.3]. This cut selects for electrons.}
+    \label{fig:shms_calPID_cut}  
+\end{figure}
+
+The goal of the particle identification cut is to cleanly select electrons in the SHMS. The cut is done on the normalized deposited energy spectrum of the calorimeter. There very light particles, like electrons, moving at ultra-relativistic speeds will have $E_{dep} \approx P$ which is the case for the 8.55 GeV electrons in this experiment. This will show as a Gaussian peak at 1 as shown in fig. \ref{fig:shms_calPID_cut}. Since the SHMS spectrum was very clean, the cut range is [0.7,1.3]. 
+
+\subsection{Missing Energy Cut}\label{section:Missing Energy Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/Em_cut.pdf}
+    \caption{Missing Energy Cut = [-0.05,0.05] GeV}
+    \label{fig:Em_cut}  
+\end{figure}
+
+The cut on the missing energy depends on the reaction studied. For \deep, the cut in done on the nuclear binding energy defined as in eq. \ref{eq:Em}, named \texttt{emiss\_nuc} by the analysis software. For \heep, the cut is done on the similar quantity called \texttt{emiss}, defined as $E_{\text{miss}} = \omega + M_{tar} - E_f$, where $M_{tar}=M_p$ is the mass of the target. This quantity corresponds to the total energy of the recoil neutron in \deep. 
+
+\subsection{Four Momentum Transfer Squared Cut}\label{section:Four Momentum Transfer Squared Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/Q2_cut.pdf}
+    \caption{$Q^2$ Cut = [4,5] GeV$^2$}
+    \label{fig:Q2_cut}  
+\end{figure}
+
+%[1] werner long paper https://arxiv.org/pdf/2603.17081
+%[2] carlos deep paper
+%[3] carlos thesis
+
+This cut is analysis dependent, its purpose is to select the highest momentum transfers which will aid in the suppression of MEC and IC as detailed in sec. The cut is placed at [4,5] (GeV/c)$^2$. Other analyses have been done as high as 3.5 (GeV/c)$^2$ [1], and around 4 (GeV/c)$^2$ [2][3] as well. An analysis of this data at 3.5 (GeV/c)$^2$ is being done by Pramila Pokhrel from the Catholic University of America.
+
+\subsection{No-EDTM Events Cut}\label{section:No-EDTM Events Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/noEDTM_cut.pdf}
+    \caption{No EDTM Events Cut: EDTM Raw TDC Spectrum = 0}
+    \label{fig:noEDTM_cut}  
+\end{figure}
+
+The goal of this cut is to trim any EDTM events by placing a cut on the EDTM raw TDC spectrum. Hits on the TDC spectrum would signify dead time is being measure and this should be excluded from the analysis.
+
+\subsection{Collimator Cut}\label{section:Collimator Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{plots/hms_collimator_cut.pdf}
+    \includegraphics[width=0.48\textwidth]{plots/hms_collimator_simc_cut.pdf}
+    \caption{HMS Collimator Cut: graphical cut around HMS collimator dimensions, hexagonal shape.}
+    \label{fig:hms_collimator_cut}  
+\end{figure}
+
+Another acceptance cut is done on the shape of the collimator. This shape is naturally recreated by the reconstructed collimator coordinates, so any events that come from outside the collimator or the edges are excluded. Both the HMS and the SHMS have hexagonal shaped collimators, their dimensions are listed in sec. Similar to the $\delta$ cut, the HMS and SHMS collimator quantities are correlated. Therefore, it is enough to place the cut on only the HMS, as shown in fig. \ref{fig:hms_collimator_cut}.
+
+\subsection{Current Cut}\label{section:Current Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/current_cut.pdf}
+    \caption{BCM1 Current Cut $\geq$ 5 $\mu$A}
+    \label{fig:current_cut}  
+\end{figure}
+
+The current measurement used for this experiment was from BCM1. The goal of the current cut is to cut out events taken during periods when the beam was off. The current measurement comes from scalers which have a different data stream than the event data. The scalers were read every 2 seconds or every 1000 events. The cut on the scaler variable identifies intervals in which the current was $<5\,\,\mu$A (standard cut) or outside the determined cut limits, and excludes the corresponding events on the data loop that fall within those scaler event readings. The target density study required a more restrictive current cut of $\pm3\,\,\mu$A around the average current, to select events that correspond to periods of stable current. All other studies, and cross section extraction, only required that the beam was on, so a cut above 5 $\mu$A was selected.   
+
+\subsection{$Z_{tar}$ Difference Cut}\label{section:Ztar Difference Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/ztar_cut.pdf}
+    \caption{$Z_{tar}$ Difference Cut: $Z^{\text{HMS}}_{tar} - Z^{SHMS}_{tar}$ $\pm$ 2 cm around the mean.}
+    \label{fig:ztar_cut}  
+\end{figure}
+
+% check why there is an offset between SIMC and data ztar?
+
+Events originating from the same reaction vertex point will have the same reconstructed $Z_{tar}$ from both spectrometers, with some spread due to resolution constraints. This cut aims to select those events, cutting out uncorrelated background sources. The cut is placed $\pm2$ cm around the mean of the distribution. 
+
+\subsection{Coincidence Time Cut}\label{section:Coincidence Time Cut}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/coinTime_cut.pdf}
+    \caption{Corrected Coincidence Time Cut = [2,2] ns}
+    \label{fig:coinTime_cut}  
+\end{figure}
+
+The coincidence time is constructed using the difference between the trigger's raw TDC spectra minus the difference between the calculated time the detected particles will take to the spectrometers. For this experiment, the coincidence time used was the electron-proton coincidence time in the SHMS-HMS respectively, as shown in eq. \ref{eq:epcointime}. $T^{\texttt{[spec]}}_{\texttt{3/4\_TDC,FP}}$ is the raw 3/4 trigger TDC time spectrum translated to the measured time at the focal plane, $T^{coin}_{(e/p)}$ shown in \ref{eq:ecoinpcoin}, are the calculated times the electron/proton took on its path to the focal plane, using the SHMS/HMS central path length and the tracking information, and the calculated particles' $\beta=v/c$. Coincidences originating from the calculated (e, p) events will have a difference of 0 from the trigger's TDC spectra difference. In reality, experimental conditions and small discrepancies in the calculation of the spectrometer's path lengths will introduce an offset stable across runs. This offset was corrected by fitting a Gaussian to the raw (e, p) coincidence time peak and translating the mean to 0. Then, the cut was done $\pm2$ ns around the corrected peak.
+\begin{equation}\label{eq:epcointime}
+    T^{\text{coin}}_{(e,p)} = (T^{SHMS}_{\texttt{3/4\_TDC,FP}}-T^{HMS}_{\texttt{3/4\_TDC,FP}}) - (T^{coin}_e - T^{coin}_p)
+\end{equation}
+\begin{align}\label{eq:ecoinpcoin}
+    T^{coin}_e &= \frac{L^{SHMS,\text{path}}_e}{c\cdot\beta_e} \\
+    T^{coin}_p &= \frac{L^{HMS,\text{path}}_p}{c\cdot\beta_p}
+\end{align}
+\newpage
+\printbibliography
+
+\end{document}

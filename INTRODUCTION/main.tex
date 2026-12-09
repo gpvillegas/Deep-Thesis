@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+
+% Language setting
+\usepackage[english]{babel}
+
+% Set page size and margins
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.0in,right=1.0in,marginparwidth=1.75cm]{geometry}
+
+%figure packages
+\usepackage{wrapfig}
+\usepackage{subcaption}
+
+% Useful packages
+\usepackage{chronology}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{xfrac}
+\usepackage{multirow}
+\usepackage{tabularx} %control whole table width
+\usepackage{enumitem}
+\usepackage{pifont} % more bullet styles
+
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{amsfonts}
+\usepackage{setspace}
+\usepackage{cancel}
+
+%fonts I like
+%\usepackage{cmbright}
+\usepackage[math]{kurier}
+%\usepackage{mathpazo}
+
+%for drawing flowcharts
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\newcommand{\gv}[1]{\color{purple}{#1}}
+\newcommand{\deep}{$D(e,e'p)n$ }
+\newcommand{\heep}{$H(e,e'p)n$ }
+\newcommand{\eep}{$(e,e'p)$ }
+\newcommand{\norm}[1]{|\vec{#1}|}
+
+\lstset{style=mystyle}
+
+%--------------------------------
+% bibliography settings
+%\usepackage{natbib}
+%\bibliographystyle{aip}
+%\setcitestyle{numbers,square}
+\usepackage[style=phys,biblabel=brackets,pageranges=false,doi=false,url=true,maxbibnames=10]{biblatex}
+%\usepackage[backend=biber,style=phys]{biblatex}
+%\addbibresource{boiling.bib}
+\DeclareFieldFormat{titlecase}{#1}
+
+%\usepackage[backend=biber,style=alphabetic,sorting=ynt]{biblatex}
+%\addbibresource{sample.bib}
+
+\title{Introduction}
+\author{Gema Villegas}
+\date{August 2026}
+
+\begin{document}
+ 
+\maketitle
+\section{From the Discovery of the Deuteron to Short-Range Nucleon-Nucleon Potentials}\label{section:From the Discovery of the Deuteron to Short-Range Nucleon-Nucleon Potentials}
+
+% Discovery of deuterium 1931
+% https://doi.org/10.1103/PhysRev.39.164
+
+% Discovery of neutron 1932
+% https://doi.org/10.1098/rspa.1932.0112
+
+% Emergence of OBE potentials
+% Yukawa potential
+% https://doi.org/10.1143/PTPS.1.1
+% Bethe and Pierls
+% https://doi.org/10.1098/rspa.1935.0010
+
+% Experimental discovery of the pion
+% https://doi.org/10.1126/science.107.2776.270
+
+% Discovery of the deuteron quadrupole moment
+% https://link.aps.org/doi/10.1103/PhysRev.55.318
+
+% Early coincidence experiments, prob Hofstader 
+
+% Studying nuclear force in different ranges
+% https://doi.org/10.1143/ptp/6.4.581
+% https://doi.org/10.1143/PTPS.3.13
+% https://doi.org/10.1143/PTPS.3.1
+
+% Emergence of OBEP description
+% https://doi.org/10.1143/PTP.26.680
+
+% Multiple meson exchange potentials for intermediate range
+
+% potentials which incdluded 2pi exchanges
+% Stony-Brook http://www.sciencedirect.com/science/article/pii/0375947475906661
+% Paris https://link.aps.org/doi/10.1103/PhysRevD.8.800
+% https://link.aps.org/doi/10.1103/PhysRevC.21.861
+% https://link.aps.org/doi/10.1103/PhysRevD.12.1495
+% Argonne https://link.aps.org/doi/10.1103/PhysRevC.29.1207
+% https://link.aps.org/doi/10.1103/PhysRevC.51.38
+% Bonn http://www.sciencedirect.com/science/article/pii/S0370157387800029
+% CD-Bonn https://link.aps.org/doi/10.1103/PhysRevC.63.024001
+
+
+\section{Historical Deuteron Break-Up Experiments}\label{section:Historical Deuteron Break-Up Experiments}
+
+\begin{center}
+\begin{chronology}[5]{1960}{2003}{0.95\textwidth}[\linewidth]
+    \event{1962}{Stanford}
+    \event{1965}{Orsay}
+    \event[1976]{1977}{Kharkov}
+    \event{1981}{Saclay}
+    \event{1984}{Saclay}
+    \event{1986}{Bonn}
+    \event{1996}{NIKHEF}
+    \event{1998}{MAMI}
+    \event{1999}{JLab}    
+\end{chronology}
+\end{center}
+
+
+% 1960s
+% 1962 Stanford M.Croissiaux PR 127,2
+The first deuteron break-up experiement can be attributed to the experiment of M. Croissiaux [1] using the Stanford Mark III linear accelerator on a deuterium target, published in 1962. They measured electron-proton coincidences from deuterium at a beam energy of 500 MeV/c, and other conditions matching theoretical calculations of the inelastic cross section. Their goal was to show that the bound proton form factors were not much different than that of the free proton. They also highlight the experimental difficulties of the coincidence experiment, like a high rate of accidentals.    
+%[1] https://journals.aps.org/pr/pdf/10.1103/PhysRev.127.613
+
+% 1965 Orsay P.Bounin Nuc. Phys. 70,2 
+P. Bounin and M. Croissiaux [1] were then able to get the first momentum distributions by measuring the \deep reduced cross section up to recoil momentum of 94 MeV/c. The extracted momentum distribution can be seen in fig. \ref{fig:PB}. This experiment was done in the linear accelerator at Orsay using a 350 MeV electron beam. They found good agreement with the theory using different potentials though the there is very little difference between the models in this low recoil momentum region.
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0cm 13cm 1.5cm 5cm,clip,width=0.7\textwidth]{plots/PB_1965_mom_dist.pdf}
+    \caption{Momentum distributions from P. Bounin and M. Croissiaux [1].}
+    \label{fig:PB} 
+\end{figure}
+
+%[1] https://www.sciencedirect.com/science/article/abs/pii/0029558265905365?via%3Dihub
+
+% 1970s
+% 1976-1978 Kharkov Y.P. Antoufiev Sov. J. Nucl. Phys. 22, 121 and 
+
+% [1] V.L. Agranovich Sov. J. Nucl. Phys 25, 537 1977
+
+In a series of experiments at the Kharkov Physicotechnical Institute, in 1977 momentum distributions up to 300 MeV/c were published in [1] and compared with PWIA models as well as the measurements from P. Bounin mentioned above. They had a beam energy of 1.180 GeV/c and momentum transfer squared of (0.1558 GeV/c). They also had radiative corrections amounting to 26\% and errors around 20\%. Their results can be seen in fig. \ref{fig:VLA}.
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=11cm 1.0cm 1.5cm 19cm,clip,width=0.6\textwidth]{plots/VLA_1977_mom_dist.pdf}
+    \caption{Momentum distributions from V.L. Agranovich et al [1].}
+    \label{fig:VLA} 
+\end{figure}
+
+% 1980s
+% 1981 Saclay M. Bernheim Nucl. Phys A365, 349
+The Saclay Linear Accelerator at an energy of 500 MeV/c was used to measure the deuteron momentum distributions up to 340 MeV/c [1], see fig. \ref{fig:MB}. They had two kinematic settings at energy transfers of $\omega = 105$ MeV/c and $\omega = 147$ MeV/c. With these 2 settings they were able to extend the previous data in a region where the D-wave of the deuteron wave function is dominant. To fully explore this region (up to higher recoil momenta) they express that improvements to the apparatus and higher energies were needed. A comparison was made with PWIA models finding some disagreement with the data. The use of a non-relativistic description of the deuteron wave function and the dominance of MEC and IC in the higher $p_r$ setting played a role in the deviations from the PWIA models.
+
+% [1] https://www.sciencedirect.com/science/article/abs/pii/0375947481903961
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=2.2cm 10.2cm 0cm 1.1cm,clip,width=0.7\textwidth]{plots/2026-10-23 M Bernheim 368.pdf}
+    \caption{Momentum distributions from M. Bernheim et al. [1].}
+    \label{fig:MB} 
+\end{figure}
+
+% 1984 S. Turck-Chieze Phys. Lett. 142B, 145
+% [1] https://www.sciencedirect.com/science/article/abs/pii/0370269384912504
+
+In 1984, momentum distributions up to 540 MeV/c were published by S. Turck-Chieze et al. [1] The experiment was done using the Saclay accelerator as a continuation of the 1981 experiment mentioned above at a higher $Q^2 = 0.065$. Higher beam energy and experimental improvements alowed for a better extraction of the cross section for recoil momenta up to $<$ 540 MeV/c and neutron recoil angles between $30^\circ < \theta_{rq} < 140^\circ$. Fig. \ref{fig:STC} shows the final results of this experiment. They compare their results to various models using the Born approximation (BA). They remark that the BA is not enough to reproduce the data. FSI is a very significant contribution at these kinematics reducing the cross section up to 60\%. This is followed by MEC and IC effects which enhance it by 25\% and 65\% respectively.
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=0cm 3.5cm 2.5cm 15.7cm,clip,width=1.0\textwidth]{plots/STC_1984_mom_dist.pdf}
+    \caption{Momentum/Angular distributions from S. Turck-Chieze et al. [1].}
+    \label{fig:STC} 
+\end{figure}
+
+% 1986 H.Breuker Nucl. Phys. A455, 641
+H. Breuker et al. [1] performed a \deep experiment using the Bonn electron synchrotron. Their goal was to measure the reaction in the $\Delta$ resonance region. They extracted cross sections as a function of invariant mass $W^2 = M_D^2 - Q^2 + 2M_D\omega$ and the data shows an enhancement of the cross section at the N$\Delta$ resonance value $W\approx2.17$ GeV/c. The contributions from MEC and IC had more impact when comparing the data to theoretical models than different potentials used. This experiment did not measure momentum distributions. 
+
+%[1] https://www.sciencedirect.com/science/article/abs/pii/037594749290660C
+% 1990s
+% 1996 NIKHEF W-J. Kasdorp et al. Phys. Lett. B 393, 42-45
+W-J. Kasdorp et al. [1] remark the importance of a relativistic treatment of this reaction for four-momentum transfers as low as 0.2 GeV$^2$/c. They measured the \deep cross section for recoil momenta between 160 MeV/c and 220 MeV/c, shown in fig. \ref{fig:WJK}.
+
+% [1] https://www.sciencedirect.com/science/article/pii/S0370269397864982
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=9.5cm 13.6cm 0cm 3cm,clip,width=0.6\textwidth]{plots/WJK_1997_xsec.pdf}
+    \caption{\deep 5-fold differential cross section as a function of missing (recoil) momentum $P_m$ from W-J. Kasdorp et al. [1].}
+    \label{fig:WJK} 
+\end{figure}
+
+% 1995 MAMI W. U. Boeglin Cze. J. Phys. v.45/ 1998 K.I. Blomqvist Phys. Lett. B v.424 i.1-2
+
+% [1] https://link.springer.com/article/10.1007/BF01698011
+% [2] https://www.sciencedirect.com/science/article/pii/S0370269398001518
+%[3] https://doi.org/10.1142/S0218301315300039
+
+Using the Mainz microtron (MAMI), W. U. Boeglin et al. [1][2] measured \deep cross sections up to very high recoil momenta ($\sim 1$ GeV/c) for momentum transfers between 600 MeV/c and 700 MeV/c, see fig. \ref{fig:MAMI}. Nevertheless, they were only able to access the PWIA up to 350 MeV/c above which dynamical $\Delta$ excitations have to be added to the model to better resemble the data. It was evident that long range processes had to be accounted for if the PWIA was to be accessed at very high recoil momenta.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{plots/MAMI_1995_xsec.png}
+    \caption{\deep 5-fold differential cross section as a function of missing (recoil) momentum $P_r$ from W. U. Boeglin et al. [1][2][3].}
+    \label{fig:MAMI} 
+\end{figure}
+
+% early 2000s
+% 2002 - JLAB P.E. Ulmer PRL v.89, n.6
+In 2002, P.E. Ulmer et al. [1] published their reduced cross section results from the \deep experiment E94-004 performed in Hall A of Jefferson Lab using the high resolution spectrometer pair (HRS). The data was taken in the fall of 1999. This was the first measurement of the momentum distribution at high momentum transfer square $Q^2 \approx1$ (GeV/c)$^2$ and in quasi-elastic kinematics $x_{Bj}\approx1$. They were able to achieve recoil momenta up to 550 MeV/c. They compared their results with a relativistic ``full'' calculation which included all known effects: FSI, MEC, and IC. This calculation matched the data better at higher recoil momenta $>300$ MeV/c. All the models used the plane wave Born approximation rather than the PWIA, in which the proton detected is the spectator in the reaction, rather than the neutron. These models failed to describe the shape of the distribution. The results from this work is shown in fig. \ref{fig:PEU}.
+%[1] https://doi.org/10.1103/PhysRevLett.89.062301
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=11cm 11.5cm 0cm 0cm,clip,width=0.7\textwidth]{plots/PEU_2002_mom_dist.pdf}
+    \caption{\deep reduced cross section from P. E. Ulmer et al. [1].}
+    \label{fig:PEU} 
+\end{figure}
+
+\begin{table}
+    \centering
+    %\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        Laboratory & $E_b$ (GeV/c) & $Q^2$ (GeV/c)$^2$ & $p_r$ (GeV/c) & Reference  \\
+        \hline
+        Stanford & 0.500 & 0.266 & -- &  (1962) \\
+        \hline
+        Orsay & 0.350 & (0.097 - 0.175) & $<$ 94 & (1965) \\
+        \hline
+        Kharkov &  &  &  &  (1976) \\
+        \hline
+        Kharkov & 1.180  & 0.1558 & $<$ 300 &  (1977) \\
+        \hline
+        Saclay & 0.500 & (0.04 - 0.05) & $<$ 0.340 & (1981) \\
+        \hline
+        Saclay & 0.560 & 0.065 & $<$ 0.540 & (1984) \\
+        \hline
+        Bonn & 1.464, 1.569 & 0.23 & -- & (1986) \\
+        \hline
+        MAMI & 0.855 & (0.128 - 0.338) & (0.017 - 0.950) & (1998) \\
+        \hline
+        JLab & 3.110 & 0.665 & $<$ 0.550 & (2002) \\
+        \hline
+    \end{tabular}
+    \caption{Summary of the historical \deep experiments. This list is not exhaustive, these are a few representative experiments for each decade.}
+    \label{tab:summ_old_exp}
+\end{table}
+
+\section{Timeline of Deuteron Break-Up Experiments at High $Q^2$ at Jefferson Lab}\label{section:Timeline of Deuteron Break-Up Experiments at High Q2 at Jefferson Lab}
+
+\begin{center}
+\begin{chronology}[4]{2000}{2024}{\textwidth}[\linewidth]
+\eventpoint{2002}{\parbox[t]{3cm}{
+            \textbf{Hall B/CLAS: E6} \\ 
+            \textbf{Hall C: E01-020}
+        }}
+\event{2006}{H. Ibrahim}
+\event{2007}{L. Coman \& CLAS}
+\event{2014}{H. Khanal}
+\eventpoint{2018}{\textbf{Hall C: E12-10-003}}
+\event{2020}{C. Yero}
+\eventpoint{2023}{\textbf{This experiment}}
+\eventspan{2000}{2016}{\texttt{\textcolor{RoyalBlue}{6 GEV}}}[RoyalBlue][.3][.3][]
+\eventspan{2016}{2025}{\texttt{\textcolor{Maroon}{12 GEV}}}[Maroon][.3][.3][]
+\end{chronology}    
+\end{center}
+
+% [1] https://doi.org/10.25777/qzpd-5q54
+% [2] https://doi.org/10.25148/etd.fi14060882 
+% [3] https://doi.org/10.48550/arXiv.2603.17081
+% [4] Modern studies of the Deuteron https://doi.org/10.1142/S0218301315300039
+% [5] CLAS data https://arxiv.org/abs/nucl-ex/0701013
+% [6] HK Thesis https://doi.org/10.25148/etd.fi14071125
+% [7] CY Thesis https://digitalscholarship.fiu.edu/record/13149?ln=en&v=pdf
+% [8] CY paper https://doi.org/10.1103/PhysRevLett.125.262501
+ 
+\begin{description}
+\item[\textbf{Hassan Ibrahim}:] [1] the first \deep experiment analyzed at high recoil momenta. The experiment (E01-020 in Hall A) had four $Q^2$ settings up to 3.5 $GeV^2$, at which the high missing momentum analysis was performed. Their goal was a systematic study of \deep at a variety of kinematics (parallel, antiparallel, and perpendicular) and response functions. Parallel kinematics refer to the case when the detected proton is in the direction of $\vec{q}$ ($\theta_{pq}=0^\circ$), then, $\vec{p_r}$ will be parallel to $\vec{q}$ if $q>p_f$ ($\theta_{rq}=0^\circ$) and antiparallel if $q<p_f$ ($\theta_{rq}=180^\circ$). Perpendicular kinematics refer to the cases when the detected proton recoils at small angles from $\vec{q}$ ($\theta_{pq}\sim\text{small}$), and $\norm{q}\approx \norm{p_f}$, such that $\vec{p_r}$ is approximately orthogonal to $\vec{q}$ ($\theta_{rq}\approx 90^\circ$). A drawing of these kinematic conventions is shown in fig. \ref{fig:kin_conv}. They chose each kinematic convention for a different motivation. Parallel kinematics below the quasi-elastic peak emphasized MEC and IC contributions. Antiparallel kinematics above the quasi-elastic peak to probe the short-range structure of the deuteron while minimizing FSI/MEC/IC. And at perpendicular kinematics, they could test relativistic models of the transverse-longitudinal $R_{LT}$ response function. They were able to calculate the \deep\, cross section for missing momenta up to $\approx$ 500 MeV which was dominated by FSI and thus hindering their ability to observe the plane wave process. Fig. \ref{fig:HI} shows their results compared to a PWBA model by J. M. Laget with FSI.   
+\item[\textbf{Luminita Coman}:] [2] From the same Hall A experiment explained above (E01-020), they presented angular distributions of the cross section at low and high missing momenta, and were the first to demonstrate that FSI strongly depend on the recoil angle at high recoil momenta. They compared their results to a PWIA model and other calculations that included FSI. The general features of the distributions were reproduced by the calcualtions done within the generalized eikonal approximation (GEA), which takes into account the motion of the bound nucleons. It predicts the FSI peak at $\theta_{rq}=70^\circ$ as opposed to the traditional Glauber theory, which places it at $\theta_{rq}=90^\circ$. The cross section ratio to the PWIA calculation is enhanced by $\sim 2.5$ times for $p_r=400$ MeV/c and $\sim3$ times for $p_r=500$ MeV/c. These results are shown in \ref{fig:halla_hallb_ang_dist} (I) from a later paper [4]. A more recent analysis was published showing the breadth of data they were able to obtain for a wide range in recoil momenta, up to 550 MeV/c, and full recoil angle coverage ($5^\circ - 175^\circ$) [3].
+\item[\textbf{CLAS Collaboration}:] [5] a separate Hall B \deep\, experiment from the CLAS collaboration obtained \deep cross sections with full kinematic coverage, for $Q^2$ between 1.5 and 5.5 $GeV^2$ and missing momenta up to 2 GeV. For momenta greater than 100 MeV, the cross section was dominated by FSI, and $\Delta$ production (IC). W. Boeglin in [4] calculated the angular distribution of the cross section ratio from this data, as shown in figure \ref{fig:halla_hallb_ang_dist} (II).
+\item[\textbf{Hari Khanal}:] the lower $Q^2$ settings of the Hall A experiment were analyzed by H. Khanal in [6]. They report angular distributions for $Q^2$ of 0.8 (GeV/c)$^2$ and 2.1 (GeV/c)$^2$ for missing momenta up to 600 MeV/c. The angular distributions showed strong evidence for a range of angles at which FSI are reduced. The low $Q^2$ angular distributions had broader distributions, showing more defined peaks only for the highest momentum setting of 500 MeV/c. For the higher $Q^2$ setting, the peaks are well defined for the 400 MeV/c missing momentum setting as well.
+\item[\textbf{Carlos Yero}:] [7] results from the previous experiment informed the range of recoil angles and other kinematics chosen with the goal to suppress FSI and other SRC effects. This experiment was done in Hall C (E12-10-003) and was the first attempt at extracting only the PWIA, showing unexpected results beyond 700 MeV/c. However, it was limited by statistics for the very high missing momentum bins, around 1 GeV/c. Results from this experiment are shown in fig. \ref{fig:CY}. The different models used to compare against the data are labeled by their authors and then the NN Potential used for the deuteron wave function. See more details about these models in section [].
+\end{description}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=10cm 12cm 10cm 12cm,clip,width=1.0\textwidth]{plots/deep_kin_conventions.pdf}
+    \caption{\deep kinematics. (a) Parallel, (b) Anti-parallel, and (c) Perpendicular.}
+    \label{fig:kin_conv} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=5cm 13cm 4cm 6cm,clip,width=0.45\textwidth]{plots/HI_2006_xsec.png}
+    \includegraphics[trim=5cm 13cm 4cm 6cm,clip,width=0.45\textwidth]{plots/HI_2006_xsec_ratio.png}
+    \caption{Momentum distributions from H. Ibrahim [1].}
+    \label{fig:HI} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=3cm 13cm 3cm 2cm,clip,width=1.0\textwidth]{plots/hallA_hallb_angl_dist.pdf}
+    \caption{Ratios of the experimental \deep cross section to a PWIA calculation. (I) Hall A data from experiment E01-020 for recoil momenta of (a) 200 MeV/c, (b) 400 MeV/c, and (c) 500 MeV/c. The theoretical models are as follows: (i) The solid purple curves are from [a1][a2][a3] which use the CD-Bonn potential, (ii) the short dashed green curves and the dashed-double-dot curves black curves are from [b1] which use the Paris potential, the latter includes MEC and IC effects, (iii) the dashed pink lines are from [c1] which uses the Gross equation to describe the deuteron ground state. The insets show a zoomed in region for $35^\circ < \theta_{rq} < 45^\circ$. (II) Hall B data from the CLAS collaboration. The ratio is shown for different $Q^2$ bins, for integrated recoil momenta between 200 MeV/c $\leq p_r \leq$ 300 MeV/c (blue), and between 400 MeV/c $\leq p_r \leq$ 600 MeV/c (green). The solid curves are models from [d1] and the dashed curves are from [e1]}
+    \label{fig:halla_hallb_ang_dist} 
+\end{figure}
+% [a1] https://doi.org/10.1142/S0218301301000617
+% [a2] https://doi.org/10.1063/1.3647152
+% [a3] https://doi.org/10.1103/PhysRevC.56.1124
+% [b1] https://doi.org/10.1016/j.physletb.2005.01.046
+% [c1] https://doi.org/10.1103/PhysRevC.78.014007
+% [d1(b1)] https://doi.org/10.1016/j.physletb.2005.01.046
+% [e1(a2)] https://doi.org/10.1063/1.3647152
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/PRL_plot2.pdf}
+    \caption{Ratio of the experimental \deep cross section to a PWIA calculation from the experiment E12-10-003 from [7][8]. The Ratio is shown for specific angle bins: (a) 35$^\circ$, (b) 45$^\circ$, and (c) 75$^\circ$. Insets show a zoomed in region for momenta between 0 MeV/c and 650 MeV/c.}
+    \label{fig:CY} 
+\end{figure}
+
+\section{Motivation: The Deuteron Electro-Disintegration Experiment}\label{section:Motivation}
+
+% SRCs
+
+% 
+
+\newpage
+%\printbibliography
+
+\end{document}
