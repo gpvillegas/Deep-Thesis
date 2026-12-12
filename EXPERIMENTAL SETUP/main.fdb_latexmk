@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1797104364.9794 -1
-  "main.bcf" 1797104364.86086 107706 1d4784cebeb017501f54a00a0346d5b1 "pdflatex"
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1797115869.27455 -1
+  "main.bcf" 1797115869.16203 107706 1d4784cebeb017501f54a00a0346d5b1 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797104360.62091 "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" "main.pdf" "main" 1797104364.97967 0
-  "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" 1797104355.9193 50495 11f463efd5ddd429cb6996aca1cdcdf8 ""
+["pdflatex"] 1797115864.28093 "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" "main.pdf" "main" 1797115869.27481 0
+  "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" 1797115864.08895 51736 0b612467dc792352cb6db0e13d8565f5 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1136768653 1408 5937f58aa508ea2cea4901c07d10f5fe ""
@@ -231,13 +231,14 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1728927226 5474851 4ed67577533af4c9bcc5e8bed469707c ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1728927263 3325958 b41a1188177f3e27d0b5ef080a39a5ed ""
   "/usr/local/texlive/2024/texmf.cnf" 1728927222.2306 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "main.aux" 1797104364.85586 16186 78dfee2876795463387e8f72e4fd1b90 "pdflatex"
+  "main.aux" 1797115869.15803 16805 94dd3bb511c0bcf5e1f04e72962a5c2c "pdflatex"
   "main.bbl" 1795015413.36557 0 d41d8cd98f00b204e9800998ecf8427e "biber main"
-  "main.out" 1797104364.85786 2729 857344047854e3f3b5c38f30411e6500 "pdflatex"
-  "main.run.xml" 1797104364.86212 2349 6e63c9895a77192ba738dd7289e44603 "pdflatex"
-  "main.tex" 1797104355.9193 50495 11f463efd5ddd429cb6996aca1cdcdf8 ""
+  "main.out" 1797115869.16003 2729 857344047854e3f3b5c38f30411e6500 "pdflatex"
+  "main.run.xml" 1797115869.16429 2349 6e63c9895a77192ba738dd7289e44603 "pdflatex"
+  "main.tex" 1797115864.08895 51736 0b612467dc792352cb6db0e13d8565f5 ""
   "plots/BPM_diagram.pdf" 1794409359.33734 100935 18f704f102193e4178f31ae6664633bf ""
   "plots/HMS_detector_rendering_yerothesis.png" 1793928559.74918 1941830 c2f247eef99016a075b55ec53491a8c6 ""
+  "plots/IMG_1666.pdf" 1797114943.82002 1096574 c35266c991be7b470765bc8ff19173b4 ""
   "plots/IMG_1803(1)-1.pdf" 1793892333.90032 1447071 4f1d6339531749908ac02efeae3bd4a0 ""
   "plots/IMG_1803(1)-2.pdf" 1793892333.88864 1745320 1e72885909bd4208cf9a382ca696c02d ""
   "plots/IMG_1815-1.pdf" 1794261469.73362 947499 5b2a8a611a272a836d0149677363e2e2 ""
@@ -250,12 +251,14 @@
   "plots/hallc_beamlime_downstream.png" 1794412194.25656 156744 5dc8f21de237869ae7872521be0cfc78 ""
   "plots/hallc_beamline_components.png" 1794342298.2743 428338 ee709d0c055b65bc3cc24d4bbc9ce4f5 ""
   "plots/harp.png" 1794426729.44915 303904 ebc708d6ed92768a413b83450fad45ed ""
+  "plots/hms_magnets.png" 1797115452.02486 436706 6aaba44b7893be045c57159761c940f4 ""
   "plots/hodo_schematic.png" 1793905652.342 606135 efd7cc71e5e6184ecef11678055a2295 ""
   "plots/jlab_12gev.png" 1794234825.86708 190181 98c3c74334fcec56d594d9cf1080922f ""
   "plots/raster.pdf" 1794439175.12643 496691 869d0367c5ac1c377c887d0e6148963e ""
   "plots/scat_chamb-1.pdf" 1794842964.13772 933505 80d5ab54073cd5b77a27c48ad795e733 ""
   "plots/scattering_chamber_photo.png" 1794841349.41875 878607 dc444bf6b860875621cdba5ef1f8fc28 ""
   "plots/shms_back_photo.pdf" 1793899959.03619 19404385 62e31d83a0eb6dcf0af36f2a89f2304d ""
+  "plots/shms_magnets.png" 1797115463.26905 905670 bcc1d2c0413ae75e60a66ac48f08e7d7 ""
   "plots/shms_stack_photo.pdf" 1793901372.60669 18103577 584a6816e107a04e81f9567eb4bbaad8 ""
   "plots/slits.png" 1797103604.98081 431881 d69f70cc1e339a17c6ce81fa260f7c49 ""
   "plots/target-ladder.pdf" 1794857141.44336 239596 09248c6ed3178d871394baada5321e4c ""

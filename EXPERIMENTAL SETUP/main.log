@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  12 DEC 2026 14:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  12 DEC 2026 17:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1133,214 +1133,236 @@ Package pdftex.def Info: plots/jlab_12gev.png  used on input line 123.
 
 
 [3 <./plots/jlab_12gev.png>]
+<plots/IMG_1666.pdf, id=106, 845.1575pt x 597.23125pt>
+File: plots/IMG_1666.pdf Graphic file (type pdf)
+<use plots/IMG_1666.pdf>
+Package pdftex.def Info: plots/IMG_1666.pdf  used on input line 156.
+(pdftex.def)             Requested size: 303.53267pt x 214.49275pt.
+
 
 [4]
-<plots/hallc_beamline_components.png, id=110, 2563.5775pt x 1320.935pt>
+<plots/hallc_beamline_components.png, id=114, 2563.5775pt x 1320.935pt>
 File: plots/hallc_beamline_components.png Graphic file (type png)
 <use plots/hallc_beamline_components.png>
-Package pdftex.def Info: plots/hallc_beamline_components.png  used on input line 160.
+Package pdftex.def Info: plots/hallc_beamline_components.png  used on input line 167.
 (pdftex.def)             Requested size: 433.62001pt x 223.42725pt.
-<plots/hallc_beamlime_downstream.png, id=111, 2828.5675pt x 1035.87pt>
+<plots/hallc_beamlime_downstream.png, id=115, 2828.5675pt x 1035.87pt>
 File: plots/hallc_beamlime_downstream.png Graphic file (type png)
 <use plots/hallc_beamlime_downstream.png>
-Package pdftex.def Info: plots/hallc_beamlime_downstream.png  used on input line 167.
+Package pdftex.def Info: plots/hallc_beamlime_downstream.png  used on input line 174.
 (pdftex.def)             Requested size: 433.62001pt x 158.7879pt.
 LaTeX Font Info:    Font shape `OT1/cmbr/b/n' in size <12> not available
-(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 178.
+(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 185.
 
 
-[5 <./plots/hallc_beamline_components.png>]
-<plots/BPM_diagram.pdf, id=124, 1927.2pt x 1084.05pt>
+[5 <./plots/IMG_1666.pdf>]
+
+[6 <./plots/hallc_beamline_components.png> <./plots/hallc_beamlime_downstream.png>]
+<plots/BPM_diagram.pdf, id=135, 1927.2pt x 1084.05pt>
 File: plots/BPM_diagram.pdf Graphic file (type pdf)
 <use plots/BPM_diagram.pdf>
-Package pdftex.def Info: plots/BPM_diagram.pdf  used on input line 183.
+Package pdftex.def Info: plots/BPM_diagram.pdf  used on input line 190.
 (pdftex.def)             Requested size: 303.53267pt x 194.64505pt.
 
 
-[6 <./plots/hallc_beamlime_downstream.png>]
-
 [7 <./plots/BPM_diagram.pdf>]
-<plots/harp.png, id=149, 1997.4625pt x 1290.8225pt>
+<plots/harp.png, id=154, 1997.4625pt x 1290.8225pt>
 File: plots/harp.png Graphic file (type png)
 <use plots/harp.png>
-Package pdftex.def Info: plots/harp.png  used on input line 200.
+Package pdftex.def Info: plots/harp.png  used on input line 207.
 (pdftex.def)             Requested size: 303.53267pt x 196.13615pt.
-<plots/raster.pdf, id=152, 569.12625pt x 347.2975pt>
+
+
+[8]
+<plots/raster.pdf, id=163, 569.12625pt x 347.2975pt>
 File: plots/raster.pdf Graphic file (type pdf)
 <use plots/raster.pdf>
-Package pdftex.def Info: plots/raster.pdf  used on input line 212.
+Package pdftex.def Info: plots/raster.pdf  used on input line 219.
 (pdftex.def)             Requested size: 433.62001pt x 264.62186pt.
-<plots/hallc_arc.png, id=153, 2366.8425pt x 1756.5625pt>
+<plots/hallc_arc.png, id=164, 2366.8425pt x 1756.5625pt>
 File: plots/hallc_arc.png Graphic file (type png)
 <use plots/hallc_arc.png>
-Package pdftex.def Info: plots/hallc_arc.png  used on input line 223.
+Package pdftex.def Info: plots/hallc_arc.png  used on input line 230.
 (pdftex.def)             Requested size: 433.62001pt x 321.79623pt.
 
 
-[8 <./plots/harp.png>]
+[9 <./plots/harp.png>]
 
-[9 <./plots/raster.pdf, page is rotated 90 degrees>]
+[10 <./plots/raster.pdf, page is rotated 90 degrees>]
 
-[10 <./plots/hallc_arc.png>]
-
-[11]
+[11 <./plots/hallc_arc.png>]
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.95pt on input line 258.
+(Font)              scaled to size 10.95pt on input line 265.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 8.0pt on input line 258.
+(Font)              scaled to size 8.0pt on input line 265.
 LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 6.0pt on input line 258.
+(Font)              scaled to size 6.0pt on input line 265.
 LaTeX Font Info:    Font shape `OT1/cmbr/b/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 261.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 10.0pt on input line 272.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 7.0pt on input line 272.
-LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
-(Font)              scaled to size 5.0pt on input line 272.
-<plots/scat_chamb-1.pdf, id=234, 1927.2pt x 1084.05pt>
-File: plots/scat_chamb-1.pdf Graphic file (type pdf)
-<use plots/scat_chamb-1.pdf>
-Package pdftex.def Info: plots/scat_chamb-1.pdf  used on input line 295.
-(pdftex.def)             Requested size: 433.62001pt x 201.6265pt.
+(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 268.
 
 
 [12]
-<plots/scattering_chamber_photo.png, id=243, 750.805pt x 812.03375pt>
+LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
+(Font)              scaled to size 10.0pt on input line 279.
+LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
+(Font)              scaled to size 7.0pt on input line 279.
+LaTeX Font Info:    Font shape `U/dutchcal/m/n' will be
+(Font)              scaled to size 5.0pt on input line 279.
+<plots/scat_chamb-1.pdf, id=246, 1927.2pt x 1084.05pt>
+File: plots/scat_chamb-1.pdf Graphic file (type pdf)
+<use plots/scat_chamb-1.pdf>
+Package pdftex.def Info: plots/scat_chamb-1.pdf  used on input line 302.
+(pdftex.def)             Requested size: 433.62001pt x 201.6265pt.
+<plots/scattering_chamber_photo.png, id=248, 750.805pt x 812.03375pt>
 File: plots/scattering_chamber_photo.png Graphic file (type png)
 <use plots/scattering_chamber_photo.png>
-Package pdftex.def Info: plots/scattering_chamber_photo.png  used on input line 302.
+Package pdftex.def Info: plots/scattering_chamber_photo.png  used on input line 309.
 (pdftex.def)             Requested size: 216.81pt x 234.49251pt.
 
 
-[13 <./plots/scat_chamb-1.pdf>]
+[13]
 
-[14 <./plots/scattering_chamber_photo.png>]
-<plots/target-ladder.pdf, id=380, 1927.2pt x 1084.05pt>
-File: plots/target-ladder.pdf Graphic file (type pdf)
-<use plots/target-ladder.pdf>
-Package pdftex.def Info: plots/target-ladder.pdf  used on input line 320.
-(pdftex.def)             Requested size: 433.62001pt x 226.0637pt.
-<plots/target_gui.png, id=382, 722.7pt x 431.36156pt>
-File: plots/target_gui.png Graphic file (type png)
-<use plots/target_gui.png>
-Package pdftex.def Info: plots/target_gui.png  used on input line 327.
-(pdftex.def)             Requested size: 433.62001pt x 258.81892pt.
-<plots/HMS_detector_rendering_yerothesis.png, id=383, 2107.875pt x 1565.85pt>
-File: plots/HMS_detector_rendering_yerothesis.png Graphic file (type png)
-<use plots/HMS_detector_rendering_yerothesis.png>
-Package pdftex.def Info: plots/HMS_detector_rendering_yerothesis.png  used on input line 338.
-(pdftex.def)             Requested size: 303.53267pt x 225.47745pt.
-
+[14 <./plots/scattering_chamber_photo.png> <./plots/scat_chamb-1.pdf>]
 
 [15]
+<plots/target-ladder.pdf, id=390, 1927.2pt x 1084.05pt>
+File: plots/target-ladder.pdf Graphic file (type pdf)
+<use plots/target-ladder.pdf>
+Package pdftex.def Info: plots/target-ladder.pdf  used on input line 327.
+(pdftex.def)             Requested size: 433.62001pt x 226.0637pt.
+<plots/target_gui.png, id=392, 722.7pt x 431.36156pt>
+File: plots/target_gui.png Graphic file (type png)
+<use plots/target_gui.png>
+Package pdftex.def Info: plots/target_gui.png  used on input line 334.
+(pdftex.def)             Requested size: 433.62001pt x 258.81892pt.
 
-[16 <./plots/target_gui.png> <./plots/target-ladder.pdf>]
-<plots/SHMS_detector_rendering_yerothesis.png, id=425, 2567.5925pt x 1401.235pt>
+
+[16 <./plots/target-ladder.pdf>]
+<plots/HMS_detector_rendering_yerothesis.png, id=429, 2107.875pt x 1565.85pt>
+File: plots/HMS_detector_rendering_yerothesis.png Graphic file (type png)
+<use plots/HMS_detector_rendering_yerothesis.png>
+Package pdftex.def Info: plots/HMS_detector_rendering_yerothesis.png  used on input line 345.
+(pdftex.def)             Requested size: 303.53267pt x 225.47745pt.
+<plots/SHMS_detector_rendering_yerothesis.png, id=430, 2567.5925pt x 1401.235pt>
 File: plots/SHMS_detector_rendering_yerothesis.png Graphic file (type png)
 <use plots/SHMS_detector_rendering_yerothesis.png>
-Package pdftex.def Info: plots/SHMS_detector_rendering_yerothesis.png  used on input line 345.
+Package pdftex.def Info: plots/SHMS_detector_rendering_yerothesis.png  used on input line 352.
 (pdftex.def)             Requested size: 303.53267pt x 165.63936pt.
 
 
-[17 <./plots/HMS_detector_rendering_yerothesis.png> <./plots/SHMS_detector_rendering_yerothesis.png>]
-<plots/IMG_1815-1.pdf, id=437, 794.97pt x 614.295pt>
+[17 <./plots/target_gui.png>]
+
+[18 <./plots/HMS_detector_rendering_yerothesis.png> <./plots/SHMS_detector_rendering_yerothesis.png>]
+<plots/IMG_1815-1.pdf, id=447, 794.97pt x 614.295pt>
 File: plots/IMG_1815-1.pdf Graphic file (type pdf)
 <use plots/IMG_1815-1.pdf>
-Package pdftex.def Info: plots/IMG_1815-1.pdf  used on input line 354.
+Package pdftex.def Info: plots/IMG_1815-1.pdf  used on input line 361.
 (pdftex.def)             Requested size: 151.76964pt x 117.27028pt.
-<plots/IMG_1815-2.pdf, id=438, 794.97pt x 614.295pt>
+<plots/IMG_1815-2.pdf, id=448, 794.97pt x 614.295pt>
 File: plots/IMG_1815-2.pdf Graphic file (type pdf)
 <use plots/IMG_1815-2.pdf>
-Package pdftex.def Info: plots/IMG_1815-2.pdf  used on input line 355.
+Package pdftex.def Info: plots/IMG_1815-2.pdf  used on input line 362.
 (pdftex.def)             Requested size: 151.76964pt x 117.27028pt.
 
 
-[18 <./plots/IMG_1815-1.pdf> <./plots/IMG_1815-2.pdf>]
-<plots/shms_stack_photo.pdf, id=448, 1927.2pt x 1084.05pt>
+[19 <./plots/IMG_1815-1.pdf> <./plots/IMG_1815-2.pdf>]
+<plots/shms_stack_photo.pdf, id=459, 1927.2pt x 1084.05pt>
 File: plots/shms_stack_photo.pdf Graphic file (type pdf)
 <use plots/shms_stack_photo.pdf>
-Package pdftex.def Info: plots/shms_stack_photo.pdf  used on input line 415.
+Package pdftex.def Info: plots/shms_stack_photo.pdf  used on input line 422.
 (pdftex.def)             Requested size: 303.53267pt x 235.36543pt.
-<plots/shms_back_photo.pdf, id=450, 1927.2pt x 1084.05pt>
+<plots/shms_back_photo.pdf, id=461, 1927.2pt x 1084.05pt>
 File: plots/shms_back_photo.pdf Graphic file (type pdf)
 <use plots/shms_back_photo.pdf>
-Package pdftex.def Info: plots/shms_back_photo.pdf  used on input line 423.
+Package pdftex.def Info: plots/shms_back_photo.pdf  used on input line 430.
 (pdftex.def)             Requested size: 130.08733pt x 232.8009pt.
-<plots/slits.png, id=452, 2081.7775pt x 1724.4425pt>
+<plots/slits.png, id=463, 2081.7775pt x 1724.4425pt>
 File: plots/slits.png Graphic file (type png)
 <use plots/slits.png>
-Package pdftex.def Info: plots/slits.png  used on input line 439.
+Package pdftex.def Info: plots/slits.png  used on input line 446.
 (pdftex.def)             Requested size: 433.62001pt x 359.17026pt.
 
 
-LaTeX Warning: Reference `tab:slits' on page 19 undefined on input line 444.
+LaTeX Warning: Reference `tab:slit' on page 20 undefined on input line 451.
 
 
-Overfull \hbox (3.47638pt too wide) in paragraph at lines 466--466
+
+[20 <./plots/shms_stack_photo.pdf>]
+Overfull \hbox (3.47638pt too wide) in paragraph at lines 474--474
  []|\OT1/cmbr/m/n/10 12.25$\OMS/cmbrs/m/n/10 ^^B$\OT1/cmbr/m/n/10 11.05$\OMS/cmbrs/m/n/10 ^^B$\OT1/cmbr/m/n/10 1.25| 
  []
 
 
 
-[19 <./plots/shms_stack_photo.pdf>]
+[21 <./plots/shms_back_photo.pdf>]
 
-[20 <./plots/shms_back_photo.pdf>]
+[22 <./plots/slits.png>]
+<plots/hms_magnets.png, id=598, 2362.8275pt x 1250.6725pt>
+File: plots/hms_magnets.png Graphic file (type png)
+<use plots/hms_magnets.png>
+Package pdftex.def Info: plots/hms_magnets.png  used on input line 486.
+(pdftex.def)             Requested size: 390.25536pt x 206.56198pt.
+<plots/shms_magnets.png, id=599, 2565.585pt x 1182.4175pt>
+File: plots/shms_magnets.png Graphic file (type png)
+<use plots/shms_magnets.png>
+Package pdftex.def Info: plots/shms_magnets.png  used on input line 487.
+(pdftex.def)             Requested size: 390.25536pt x 179.84479pt.
 
-[21 <./plots/slits.png>]
+
+[23 <./plots/hms_magnets.png> <./plots/shms_magnets.png>]
 
 LaTeX Font Warning: Font shape `OT1/cmbr/b/it' undefined
-(Font)              using `OT1/cmbr/b/n' instead on input line 478.
+(Font)              using `OT1/cmbr/b/n' instead on input line 497.
 
-<plots/SHMS_drift_chamber.png, id=587, 564.1075pt x 617.30624pt>
+<plots/SHMS_drift_chamber.png, id=607, 564.1075pt x 617.30624pt>
 File: plots/SHMS_drift_chamber.png Graphic file (type png)
 <use plots/SHMS_drift_chamber.png>
-Package pdftex.def Info: plots/SHMS_drift_chamber.png  used on input line 485.
+Package pdftex.def Info: plots/SHMS_drift_chamber.png  used on input line 504.
 (pdftex.def)             Requested size: 195.12767pt x 213.52661pt.
-<plots/IMG_1803(1)-1.pdf, id=588, 614.295pt x 794.97pt>
+<plots/IMG_1803(1)-1.pdf, id=608, 614.295pt x 794.97pt>
 File: plots/IMG_1803(1)-1.pdf Graphic file (type pdf)
 <use plots/IMG_1803(1)-1.pdf>
-Package pdftex.def Info: plots/IMG_1803(1)-1.pdf  used on input line 492.
+Package pdftex.def Info: plots/IMG_1803(1)-1.pdf  used on input line 511.
 (pdftex.def)             Requested size: 195.12767pt x 252.51541pt.
-<plots/IMG_1803(1)-2.pdf, id=589, 614.295pt x 794.97pt>
+<plots/IMG_1803(1)-2.pdf, id=609, 614.295pt x 794.97pt>
 File: plots/IMG_1803(1)-2.pdf Graphic file (type pdf)
 <use plots/IMG_1803(1)-2.pdf>
-Package pdftex.def Info: plots/IMG_1803(1)-2.pdf  used on input line 493.
+Package pdftex.def Info: plots/IMG_1803(1)-2.pdf  used on input line 512.
 (pdftex.def)             Requested size: 195.12767pt x 252.51541pt.
 
 
-[22 <./plots/SHMS_drift_chamber.png>]
-<plots/drift_chamber_view1.pdf, id=597, 1927.2pt x 1084.05pt>
+[24 <./plots/SHMS_drift_chamber.png>]
+<plots/drift_chamber_view1.pdf, id=617, 1927.2pt x 1084.05pt>
 File: plots/drift_chamber_view1.pdf Graphic file (type pdf)
 <use plots/drift_chamber_view1.pdf>
-Package pdftex.def Info: plots/drift_chamber_view1.pdf  used on input line 502.
+Package pdftex.def Info: plots/drift_chamber_view1.pdf  used on input line 521.
 (pdftex.def)             Requested size: 433.62001pt x 241.0588pt.
-<plots/drift_chamber_view2.pdf, id=599, 1927.2pt x 1084.05pt>
+<plots/drift_chamber_view2.pdf, id=619, 1927.2pt x 1084.05pt>
 File: plots/drift_chamber_view2.pdf Graphic file (type pdf)
 <use plots/drift_chamber_view2.pdf>
-Package pdftex.def Info: plots/drift_chamber_view2.pdf  used on input line 503.
+Package pdftex.def Info: plots/drift_chamber_view2.pdf  used on input line 522.
 (pdftex.def)             Requested size: 303.53267pt x 168.73795pt.
 
 
-[23 <./plots/IMG_1803(1)-1.pdf> <./plots/IMG_1803(1)-2.pdf>]
+[25 <./plots/IMG_1803(1)-1.pdf> <./plots/IMG_1803(1)-2.pdf>]
+
+[26 <./plots/drift_chamber_view1.pdf> <./plots/drift_chamber_view2.pdf>]
 LaTeX Font Info:    Font shape `OT1/cmbr/b/it' in size <10.95> not available
-(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 510.
-<plots/hodo_schematic.png, id=611, 2041.6275pt x 1654.18pt>
+(Font)              Font shape `OT1/cmbr/bx/n' tried instead on input line 529.
+<plots/hodo_schematic.png, id=705, 2041.6275pt x 1654.18pt>
 File: plots/hodo_schematic.png Graphic file (type png)
 <use plots/hodo_schematic.png>
-Package pdftex.def Info: plots/hodo_schematic.png  used on input line 518.
+Package pdftex.def Info: plots/hodo_schematic.png  used on input line 537.
 (pdftex.def)             Requested size: 216.81pt x 175.65018pt.
 
 
-[24]
+[27 <./plots/hodo_schematic.png>]
 
-[25 <./plots/drift_chamber_view1.pdf> <./plots/drift_chamber_view2.pdf>]
+[28]
 
-[26 <./plots/hodo_schematic.png>]
+[29]
 
-[27]
-
-[28] (./main.aux)
+[30] (./main.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-09-10>
@@ -1362,18 +1384,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35392 strings out of 473579
- 679162 string characters out of 5728233
- 1519365 words of memory out of 5000000
- 57669 multiletter control sequences out of 15000+600000
+ 35419 strings out of 473579
+ 679830 string characters out of 5728233
+ 1519562 words of memory out of 5000000
+ 57692 multiletter control sequences out of 15000+600000
  575144 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  117i,13n,121p,1917b,1781s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr17.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrmi8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (28 pages, 55315957 bytes).
+Output written on main.pdf (30 pages, 57799798 bytes).
 PDF statistics:
- 782 PDF objects out of 1000 (max. 8388607)
- 361 compressed objects within 4 object streams
- 78 named destinations out of 1000 (max. 500000)
- 319 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 803 PDF objects out of 1000 (max. 8388607)
+ 374 compressed objects within 4 object streams
+ 82 named destinations out of 1000 (max. 500000)
+ 334 words of extra memory for PDF output out of 10000 (max. 10000000)
 
