@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber main"] 1795888100.10088 "main.bcf" "main.bbl" "main" 1795888138.36165 0
+["biber main"] 1795888100.10088 "main.bcf" "main.bbl" "main" 1797098821.46689 0
   "Offset_Studies___Technical_Notes/offset_bib.bib" 1787676706.11481 2676 75cd098faf8ff3962fbfbcc3d6124fad ""
-  "main.bcf" 1795888138.24996 108899 a21af2841545f45167a982ad142dedea "pdflatex"
+  "main.bcf" 1797098821.35173 108899 a21af2841545f45167a982ad142dedea "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795888133.21576 "/home/gvill/deuteron/Deep Thesis/ANALYSIS METHODOLOGY/main.tex" "main.pdf" "main" 1795888138.36192 0
-  "/home/gvill/deuteron/Deep Thesis/ANALYSIS METHODOLOGY/main.tex" 1795888133.07779 19682 c3336d3e7fd50a247ebd945eb65dce01 ""
+["pdflatex"] 1797098815.40303 "/home/gvill/deuteron/Deep Thesis/ANALYSIS METHODOLOGY/main.tex" "main.pdf" "main" 1797098821.46717 0
+  "/home/gvill/deuteron/Deep Thesis/ANALYSIS METHODOLOGY/main.tex" 1797098809.66588 19750 bea602e5ec1effab88f3eb62f00ba00b ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1136768653 1408 5937f58aa508ea2cea4901c07d10f5fe ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -268,11 +268,11 @@
   "Offset_Studies___Technical_Notes/shms_xptar_Wcut.png" 1787676706.13637 125258 ee5f8d431841c4f6a0edfb24a3c4a5fc ""
   "Offset_Studies___Technical_Notes/shms_yptar_Wcut.png" 1787676706.13741 130997 f2b935ba7fc23f0488f46c77153ec83c ""
   "Offset_Studies___Technical_Notes/thp_offsets_linefit.png" 1787676706.13827 30089 e2580499db4a496f0d18158f0d67fa4b ""
-  "main.aux" 1795888138.24396 24464 6ba356f64c72e00a3f742e55ca3f9496 "pdflatex"
+  "main.aux" 1797098821.34673 24464 16edfb312061555003fc96a17c9f4e1e "pdflatex"
   "main.bbl" 1795888101.01818 10354 0c7d0707ef1e31eb4e0a29fa409d286d "biber main"
-  "main.out" 1795888138.24696 3996 4c9919969e310f76bcc1387357fa3f68 "pdflatex"
-  "main.run.xml" 1795888138.25071 2463 cfd36300eb112325afaa11fd937c6689 "pdflatex"
-  "main.tex" 1795888133.07779 19682 c3336d3e7fd50a247ebd945eb65dce01 ""
+  "main.out" 1797098821.34973 3996 4c9919969e310f76bcc1387357fa3f68 "pdflatex"
+  "main.run.xml" 1797098821.35358 2463 cfd36300eb112325afaa11fd937c6689 "pdflatex"
+  "main.tex" 1797098809.66588 19750 bea602e5ec1effab88f3eb62f00ba00b ""
   "plots/Em_cut.pdf" 1795711378.1979 102019 86875efe24222cbdfd072a8b688dfe6d ""
   "plots/Gema_pHodo_1xGoodNeg.pdf" 1795548477.66992 35542 3be51c02f1e9b0218abd903b685d949d ""
   "plots/Q2_cut.pdf" 1795643889.44455 104984 3b6b4a45e78e0109393dcb0c3068e3a2 ""

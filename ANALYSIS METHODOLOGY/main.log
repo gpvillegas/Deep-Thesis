@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  28 NOV 2026 12:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  12 DEC 2026 13:06
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1502,7 +1502,7 @@ pdfTeX warning (dest): name{Hfootnote.2} has been referenced but does not exist,
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr17.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrmi8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsl10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsl8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hftl10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/latxfont/line10.pfb>
-Output written on main.pdf (29 pages, 7483396 bytes).
+Output written on main.pdf (29 pages, 7483470 bytes).
 PDF statistics:
  2468 PDF objects out of 2487 (max. 8388607)
  784 compressed objects within 8 object streams

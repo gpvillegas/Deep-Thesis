@@ -1,8 +1,8 @@
 \subsection{Target Boiling Study}
 
-The electron beam traversing through the cryogenic target causes localized density fluctuations across the length of the target. This effect is minimized by rastering the beam over a determined area, better distributing the heat over a larger area, minimizing hot spots and boiling in the target. The raster size used for this experiment was 2x2 mm$^2$. But, even with the beam raster there is some localized boiling  expected especially at really high currents on the liquid targets. The goal of this study is to quantify and correct for the loss in yield due to target boiling.
+The electron beam traversing through the cryogenic target causes localized density fluctuations across the length of the target. This effect is minimized by rastering the beam over a larger area, better distributing the heat, and minimizing hot spots and localized boiling in the target. The raster size used for this experiment was $2\times2$ mm$^2$. But, even with the beam raster on there is some localized boiling expected especially at really high currents on the liquid targets. The goal of this study is to quantify and correct for the loss in yield due to target boiling.
 
-In order to study this effect, a set of runs was taken on the SHMS using the SHMS EL-REAL trigger on a carbon-12 and liquid deuterium targets. The $^{12}C$ runs serve as control to show the yields when no boiling is present, as this is a solid target. Table \ref{tab:lumi_runs} shows a summary of the luminosity scan runs. These runs were taken at a SHMS central momentum of -4 GeV/c and 20$^\circ$ angle. 
+In order to study this effect, a set of runs was taken on the SHMS using the SHMS EL-REAL trigger on a carbon-12 and liquid deuterium targets. The $^{12}C$ runs serve as a control to show the yields when no boiling is present, as this is a solid target. Table \ref{tab:lumi_runs} shows a summary of the luminosity scan runs. These runs were taken at a SHMS central momentum of -4 GeV/c and 20$^\circ$ angle. 
 
 \begin{table}[h]
     \centering
@@ -37,11 +37,11 @@ In order to study this effect, a set of runs was taken on the SHMS using the SHM
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{Target_Boiling_Study/figures/C12_run_21063.png}
-    \caption{BCM scaler current readings for all BCMs available in this experiment. For this run 21063, the nominal current was 70 $\mu$A. BCM1, BCM4A, and BCM4C have consistent current readings while BCM4B has a wrong reading around 25 $\mu$A. The black discontinuous lines show the corresponding current cut limits which for target boiling studies is more restrictive than for regular analysis in order to isolate periods of stable current.}
+    \caption{BCM scaler current readings for all BCMs available in this experiment. For this run 21063, the nominal current was 70 $\mu$A. BCM1, BCM4A, and BCM4C have consistent current readings while BCM4B has a wrong reading around 25 $\mu$A. The black discontinuous lines show the corresponding current cut limits which for target boiling studies is more restrictive than for the standard analysis in order to isolate the periods of stable current.}
     \label{fig:bcm_scalers_21063}
 \end{figure}
 
-In order to quantify the yield loss due to target boiling, we determine a charge normalized yield as a function of current. First, to ensure we are only looking a data during stable periods of the beam I apply a beam current cut, which can vary slightly depending on the beam current monitor chosen. The BCMs available to us during the experiment were BCM1, BCM4A, BCM4B, and BCM4C. Previous studies showed that BCM4A saturates above 70 $\mu$A \cite{cyero-boiling}, but we did not take any data above this limit. Thus, I compared the charge measurements of each BCM and saw that BCM1, BCM4A, and BCM4C were consistent with each other, while BCM4B seems to have had problems as it did not register current readings above $\approx 25 \mu$A throughout the experiment. Fig \ref{fig:bcm_scalers_21063} shows the scaler currents of different BCMs with their respective cuts. Note that the cuts for this target density study were more restrictive than the current cuts for regular analysis, which only require a current signal above 5 $\mu$A to not exclude possible coincidences during the ramp up periods. The current chosen for the rest of the study was BCM4A, but the analyzes with BCM1 and BCM4C were also consistent.
+In order to quantify the yield loss due to target boiling, one determines a charge normalized yield as a function of current. First, to ensure one is only looking a data during stable periods of the beam, a beam current cut is applied, which can vary slightly depending on the beam current monitor chosen. The BCMs available during the experiment were BCM1, BCM4A, BCM4B, and BCM4C. Previous studies showed that BCM4A saturates above 70 $\mu$A \cite{cyero-boiling}, but this experiment did not take any data above this limit. Thus, comparing the charge measurements of each BCM showed that BCM1, BCM4A, and BCM4C were consistent with each other, while BCM4B seemed to have had problems as it did not register current readings above $\approx 25 \mu$A throughout the experiment. Fig \ref{fig:bcm_scalers_21063} shows the scaler currents of different BCMs with their respective cuts. Note that the cuts for this target density study were more restrictive than the current cuts for regular analysis, which only require a current signal above 5 $\mu$A to not exclude possible coincidences during the ramp up periods. The current chosen for the rest of the study was BCM4A, but the analyses with BCM1 and BCM4C were also consistent.
 
 Then, the three yields determined were as follows:
 \begin{itemize}
@@ -64,7 +64,7 @@ Then, the three yields determined were as follows:
     \end{equation}
 \end{itemize}
 
-To ensure we get a clean sample of electrons, we apply cuts on the no-tracking and tracking yields. The no-tracking yield has cuts on the energy deposited in the calorimeter (calculated without using tracking), and the NGC NPE. The tracking yield has cuts on the calorimeter E/P (calculated with tracking), and SHMS $\delta$ acceptance. Both yields also have a cut to eliminate EDTM events. An example of the histograms used to get the no-tracking and tracking yields is shown in fig. \ref{fig:yields}. 
+To ensure one gets a clean sample of electrons, several cuts are applied on the no-tracking and tracking yields. The no-tracking yield has cuts on the energy deposited in the calorimeter (calculated without using tracking), and the NGC NPE. The tracking yield has cuts on the calorimeter E/P (calculated with tracking), and SHMS $\delta$ acceptance. Both yields also have a cut to eliminate EDTM events. An example of the histograms used to get the no-tracking and tracking yields is shown in fig. \ref{fig:yields}. 
 \begin{figure}
     \centering
     \includegraphics[width=0.45\textwidth]{Target_Boiling_Study/figures/notrkYield_petottracknorm_21063.png}
@@ -73,7 +73,7 @@ To ensure we get a clean sample of electrons, we apply cuts on the no-tracking a
     \label{fig:yields}
 \end{figure}
 % Normalized yields 
-Then, we can compute the normalized yields as shown in equations \ref{eqn:yscl}, \ref{eqn:yntrk}, and \ref{eqn:ytrk}, and we get plots as shown in fig. \ref{fig:norm_yields} for $^{12}C$ and $LD_2$. We fit a line through the normalized yields after dividing the data by the yield at the lowest current $Y_0$, as shown in equation \ref{eqn:linefit}. The slope of this line $m_0 = \frac{m}{Y_0}$ gives the yield loss per $\mu A$ and is what we use to calculate the correction factor. 
+Then, one can compute the normalized yields as shown in equations \ref{eqn:yscl}, \ref{eqn:yntrk}, and \ref{eqn:ytrk}, resulting in the plots shown in fig. \ref{fig:norm_yields} for $^{12}C$ and $LD_2$. By fitting a line through the normalized yields after dividing the data by the yield at the lowest current $Y_0$, as shown in equation \ref{eqn:linefit}. The slope of this line $m_0 = \frac{m}{Y_0}$ gives the yield loss per $\mu A$ and is what is used to calculate the correction factor. 
 
 \begin{equation}
     \frac{Y_{norm}}{Y_0} = \frac{m}{Y_0}I_{avg} + 1
@@ -89,7 +89,7 @@ Then, we can compute the normalized yields as shown in equations \ref{eqn:yscl},
 \end{figure}
 
 % Fractional Normalized yields
-Fig. \ref{fig:fracnorm_yield} shows the final plot of this study and the tabulated slopes are shown in table \ref{tab:results}. The slope for the $^{12}C$ target is 0.000571\%/$\mu A$ resulting in an insignificant yield loss of 0.0571\% per 100 $\mu A$. The slope for the LD$_2$ target is 0.0485\%/$\mu A$ or 4.85\% per 100 $\mu A$. These are typical values for this study.  
+Fig. \ref{fig:fracnorm_yield} shows the final plot of this study and the tabulated slopes are shown in table \ref{tab:results}. The slope for the $^{12}C$ target is 0.000571\%/$\mu A$ resulting in a negligible yield loss of 0.0571\% per 100 $\mu A$. The slope for the LD$_2$ target is 0.0485\%/$\mu A$ or 4.85\% per 100 $\mu A$. These are typical values for this study.
 
 %Correction factor
 The correction factor applied on a run by run basis is then calculated from the slopes obtained in table \ref{tab:results}, as follows:

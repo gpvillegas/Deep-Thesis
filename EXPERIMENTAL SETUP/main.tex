@@ -432,7 +432,41 @@ The spectrometers are composed of the following systems, which are further expla
 \subsection{Spectrometer Pre-Hut Elements}\label{section:Spectrometer Pre-Hut Elements}
 
 \subsubsection{Slit Systems}
-Each spectrometer is equipped with an octagonal-shaped collimator slit, which defines the acceptance, and a sieve slit for optical studies. For the HMS, the entrance slits are installed before the first quadrupole (Q1) magnet. For the SHMS, these are located in between its horizontal bender (HB) magnet and Q1 magnet.
+Each spectrometer is equipped with an octagonal-shaped collimator slit, which defines the acceptance, and a sieve slit for optical studies.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/slits.png}
+    \caption{Spectrometer slits design and dimensions.}
+    \label{fig:slits} 
+\end{figure}
+
+The HMS slit system consists of a vacuum box mounted in front of the first quadrupole magnet (Q1), with a movable slit mechanism containing two collimators and a sieve slit at the bottom. The dimensions and specifications of each slit type are listed in tab. \ref{tab:slit}. Further descriptions of the slit dimensions are shown in fig. \ref{fig:slits}. The slits are made of DENSIMET$^\text{\textregistered}$ (17 g/cm$^3$, 90\% W, 10\% Cu/Ni). The collimators are octagonal shaped while the sieve is made of a rectangular grid of holes with two blocked holes towards the middle to easily identify directions based on the pattern. The SHMS slit system is also a vacuum box mounted in between the horizontal bender (HB) and first quadrupole (Q1) magnets. It contains a collimator and two sieve slits, with designs shown in fig. \ref{fig:slits} and specifications listed in tab. \ref{tab:slits}. They are made of Mi-Tech\texttrademark Tungsten HD-17 (17 g/cm$^3$, 90\% W, 6\% Ni, 4\% Cu). A second sieve was favored in order to better study the optics of the spectrometers. 
+\begin{table}
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \cline{2-5}
+        \multicolumn{1}{c|}{}& \multicolumn{2}{|c|}{HMS} &\multicolumn{2}{|c|}{SHMS} \\
+        \hline
+        Slit Name & Large/Pion Collimator & Sieve & Collimator & Centered/Shifted Sieve \\
+        \hline    
+        Dimensions (L$\times$W$\times$T) [in]& 11.75$\times$8.25$\times$2.5 & 10.0$\times$8.25$\times$1.25 & 12.25$\times$11.05$\times$2.5 & 12.25$\times$11.05$\times$1.25\\    
+        \hline    
+        Material & \multicolumn{2}{|c|}{DENSIMET$^\text{\textregistered}$} & \multicolumn{2}{|c|}{Mi-Tech\texttrademark Tungsten HD-17}\\
+        \hline
+        d$\Omega$ [msr] & 6.74 & -- & 4.0 & -- \\
+        \hline
+        Horizontal Aperture [mr] & $\pm$27.5 & -- & $\pm$24 & -- \\
+        \hline
+        Vertical Aperture [mr] & $\pm$70 & -- & 40 & -- \\
+        \hline
+        Shape & Octagonal & Holes & Octagonal & Holes\\
+        \hline
+        \end{tabularx}
+    \caption{Slit specifications}
+    \label{tab:slit}
+\end{table}
 
 \subsubsection{Magnets}
 After the entrance slits, a series of superconducting magnets guide the particles to the detector hut. The HMS has three quadrupole magnets (Q1, Q2, and Q3) for focusing the stream of particles, and a upward-bending dipole (D) to vertically disperse particles according to momentum. The SHMS has an identical magnet package (Q1, Q2, Q3, and D) with the addition of a horizontal bending (HB) dipole located between the target chamber and the entrance slit. The HB magnet bends particles that match the SHMS central momentum by $3^\circ$ away from the beamline and into the entrance slit. The central momentum of the magnets can be programmed by selection of the coil currents.

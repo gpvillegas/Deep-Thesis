@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1795714470.26516 -1
-  "main.bcf" 1795714470.14141 107706 1d4784cebeb017501f54a00a0346d5b1 "pdflatex"
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1797104364.9794 -1
+  "main.bcf" 1797104364.86086 107706 1d4784cebeb017501f54a00a0346d5b1 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795714466.27472 "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" "main.pdf" "main" 1795714470.26542 0
-  "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" 1795714461.99527 48224 b0da709e73a6ac60f2c6fdebb572eb9f ""
+["pdflatex"] 1797104360.62091 "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" "main.pdf" "main" 1797104364.97967 0
+  "/home/gvill/deuteron/Deep Thesis/EXPERIMENTAL SETUP/main.tex" 1797104355.9193 50495 11f463efd5ddd429cb6996aca1cdcdf8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1136768653 1408 5937f58aa508ea2cea4901c07d10f5fe ""
@@ -28,10 +28,12 @@
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/cmbrsy10.tfm" 1136768653 1124 00df9b89c9eb5dfe10f722aab27b3560 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/cmbrsy8.tfm" 1136768653 1120 90e1ff57236ed6769cdb8e6d58469358 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr10.tfm" 1136768653 1476 1d92fe70b3c834a471e5789b0cf798ef ""
+  "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr8.tfm" 1136768653 1472 8a3e093305f49d7f67d3dcb39632ddb8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/dutchcal/dutchcal-r.tfm" 1312757873 1220 4c924a529eed21f3f06063fac4990a96 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/dutchcal/rdutchcalr.tfm" 1312757873 788 cc57e533b334fddbbfda99bf60deb3fd ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr10.pfb" 1215737283 93900 a2f71b17e4843e705710af210010eac4 ""
+  "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr8.pfb" 1215737283 93763 147b5ddee129c9f70f569c1abfc1fa24 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb" 1312757873 16376 3cc3bcaf9cfea44b57c6a6e8f2fdb4ca ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr10.pfb" 1136849748 25127 0f921359adc22e3a8c6368d4f349f585 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbr17.pfb" 1136849748 29717 7eae3d614cd1357c57ce1187d436cac8 ""
@@ -229,11 +231,11 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1728927226 5474851 4ed67577533af4c9bcc5e8bed469707c ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1728927263 3325958 b41a1188177f3e27d0b5ef080a39a5ed ""
   "/usr/local/texlive/2024/texmf.cnf" 1728927222.2306 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "main.aux" 1795714470.13641 15721 cf56b161fc3997b1d308bc38ba2d507c "pdflatex"
+  "main.aux" 1797104364.85586 16186 78dfee2876795463387e8f72e4fd1b90 "pdflatex"
   "main.bbl" 1795015413.36557 0 d41d8cd98f00b204e9800998ecf8427e "biber main"
-  "main.out" 1795714470.13841 2729 857344047854e3f3b5c38f30411e6500 "pdflatex"
-  "main.run.xml" 1795714470.14265 2349 6e63c9895a77192ba738dd7289e44603 "pdflatex"
-  "main.tex" 1795714461.99527 48224 b0da709e73a6ac60f2c6fdebb572eb9f ""
+  "main.out" 1797104364.85786 2729 857344047854e3f3b5c38f30411e6500 "pdflatex"
+  "main.run.xml" 1797104364.86212 2349 6e63c9895a77192ba738dd7289e44603 "pdflatex"
+  "main.tex" 1797104355.9193 50495 11f463efd5ddd429cb6996aca1cdcdf8 ""
   "plots/BPM_diagram.pdf" 1794409359.33734 100935 18f704f102193e4178f31ae6664633bf ""
   "plots/HMS_detector_rendering_yerothesis.png" 1793928559.74918 1941830 c2f247eef99016a075b55ec53491a8c6 ""
   "plots/IMG_1803(1)-1.pdf" 1793892333.90032 1447071 4f1d6339531749908ac02efeae3bd4a0 ""
@@ -255,6 +257,7 @@
   "plots/scattering_chamber_photo.png" 1794841349.41875 878607 dc444bf6b860875621cdba5ef1f8fc28 ""
   "plots/shms_back_photo.pdf" 1793899959.03619 19404385 62e31d83a0eb6dcf0af36f2a89f2304d ""
   "plots/shms_stack_photo.pdf" 1793901372.60669 18103577 584a6816e107a04e81f9567eb4bbaad8 ""
+  "plots/slits.png" 1797103604.98081 431881 d69f70cc1e339a17c6ce81fa260f7c49 ""
   "plots/target-ladder.pdf" 1794857141.44336 239596 09248c6ed3178d871394baada5321e4c ""
   "plots/target_gui.png" 1794846142.57844 166859 99d9e06034c4913c69e871b13eb29204 ""
   (generated)

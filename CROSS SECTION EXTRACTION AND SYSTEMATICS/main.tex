@@ -270,6 +270,7 @@ This gives a more holistic view of the quality of the experiment as it is runnin
 \subsection{\heep Normalization}\label{section:heep Normalization}
 % https://doi.org/10.1016/j.physletb.2017.11.023
 
+
 \subsection{Radiative Correction}\label{section:Radiative Correction}
 % Introduction of what RC corrects (bremsstrahlung radiation before or after reaction)
 \begin{figure}
@@ -415,13 +416,14 @@ The data cross section can be calculated using the standard event selection cuts
     R_{\mathrm{Barlow}} \equiv \frac{\Delta}{\delta_\Delta}
 \end{equation}
 
-The test will pass if $R_{\mathrm{Barlow}} < 2$, and fail if $R_{\mathrm{Barlow}} > 4$, as suggested by [1]. For $2 < R_{\mathrm{Barlow}} < 4$, the test is ambiguous and further tests should be performed, or a judgement must be made about the test. For this experiment, the Barlow ratio was calculated for the cuts shown in tab. \ref{tab:barlow_cuts} with the ranges specified. Note that not all event selection cuts were tested. The cuts on the spectrometer's $\delta$ is defined by the range where the optics are well known which then defines the acceptance, therefore, it is excluded from the test since it cannot be varied. Moreover, the cut on $Q^2$ defines the specific subject of study for this experiment. Additionally, the Barlow test was performed on the difference between PWIA and FSI models on radiative and vertex corrections, and difference between wave-function models (specifically the JML and MS CD-Bonn models) on the radiative correction.
+The test will pass if $R_{\mathrm{Barlow}} < 2$, and fail if $R_{\mathrm{Barlow}} > 4$, as suggested by [1]. For $2 < R_{\mathrm{Barlow}} < 4$, the test is ambiguous and further tests should be performed, or a judgement must be made about the test. For this experiment, the Barlow ratio was calculated for the cuts shown in tab. \ref{tab:barlow_cuts} with the ranges specified. Only the cut on $Q^2$, from the event selection cuts, was not tested since it defines the specific subject of study for this experiment. The cuts on the spectrometer's $\delta$ are determined by keeping the largest window where the optics are well reconstructed (to keep as many events as possible), yet they were put through the Barlow test to verify their impact on the analysis. Additionally, the test was performed on the difference between PWIA and FSI models on radiative and vertex corrections, and the difference between wave-function models (specifically the JML and MS CD-Bonn models) on the radiative correction.
 
 \begin{table}
     \centering
     \begin{tabular}{|c|c|c|c|c|c|}
         \hline
         Cut Name & Nom. Range & Var. 1 & Var. 2 & Var. 3 & Var. 4  \\
+        \hline
         \hline
         BCM1 Current & ON & OFF & -- & -- & -- \\
         \hline
@@ -437,14 +439,18 @@ The test will pass if $R_{\mathrm{Barlow}} < 2$, and fail if $R_{\mathrm{Barlow}
         \hline
         Z-Target Difference (cm) & $\pm 2$ & $\pm 2.5$ & $\pm 1.5$ & $\pm 1$ & -- \\
         \hline
+        HMS Delta (\%) & $\pm 8$ & $\pm9$ & $\pm 7$ & -- & -- \\
+        \hline
+        SHMS Delta (\%) & (-10,22) & (-8,8) & (-7,7) & (-6,6) & -- \\
+        \hline
     \end{tabular}
-    \caption{Summary of the event-selection cuts and variations used in the Barlow checks. See [], for details on what each cut does, and how the cuts were placed. Some quantities have very clean histograms and thus to examine their impact they were turned OFF completely, rather than choosing a different range. For others, both ON/OFF and range techniques were used.}
+    \caption{Summary of the event-selection cuts and variations used in the Barlow checks. See \ref{section:Event Selection}, for details on what each cut does, and how the cuts were placed. Some quantities have very clean histograms and thus to examine their impact they were turned OFF completely, rather than choosing a different range. For others, both ON/OFF and range techniques were used.}
     \label{tab:barlow_cuts}
 \end{table}
 
-The results for the 35$^\circ$ and 45$^\circ$ recoil angle bins, for one variation of each cut examined, are shown in the figs. \ref{fig:RB_1} to \ref{fig:RB_6}. Several observations can be made from these figures. Some cuts, like BCM1 current cut and the no EDTM cut, have very little to no points. This is because the difference between the errors is zero, which would make the ratio undefined. The test still passes in these cases as one can judge that the difference in the cross sections is minimal. Another observation is that for the cuts that were tested with the ON/OFF method, like the current, coincidence time, and calorimeter PID cuts, this produced a seemingly biased result in the ratio, where they are all positive. This effect goes away when the cuts are tested by ranges instead, as shown in the top row of figs. \ref{fig:RB_2} and \ref{fig:RB_5}. As the ratio remains below $R_{\mathrm{Barlow}}=2$ the tests pass. All other cuts produce randomly distributed ratios for each missing momentum bin, with most data points below 2 and all points below 4. The few points above or below $\pm4$ could be explained by relatively small variations in the errors resulting in larger ratios.
+The results for the 35$^\circ$ and 45$^\circ$ recoil angle bins, for one variation of each cut examined, are shown in the figs. \ref{fig:RB_1} to \ref{fig:RB_9}. Several observations can be made from these figures. Some cuts, like BCM1 current cut and the no EDTM cut, have very little to no points. This is because the difference between the errors is zero, which would make the ratio undefined. The test still passes in these cases as one can judge that the difference in the cross sections is minimal. Another observation is that for the cuts that were tested with the ON/OFF method, like the current, coincidence time, and calorimeter PID cuts, this produced a seemingly biased result in the ratio, where they are all positive. This effect goes away when the cuts are tested by ranges instead, as shown in the top row of figs. \ref{fig:RB_2} and \ref{fig:RB_5}. As the ratio remains below $R_{\mathrm{Barlow}}=2$ the tests pass. All other cuts produce randomly distributed ratios for each missing momentum bin, with most data points below 2 and all points below 4. The few points above or below $\pm4$ could be explained by relatively small variations in the errors resulting in larger ratios. The test on the $\delta$ acceptance were also successful as shown in fig. \ref{fig:RB_9}. The biggest impact was observed in the lowest missing momentum setting for the HMS acceptance, since this distribution was heavily skewed towards the negative $\delta$ region. The higher missing momentum settings illuminated the whole range somewhat evenly.
 
-Similarly, the results of the Barlow ratio test for the FSI/PWIA and JML/MS CD-Bonn differences are shown in figs. \ref{fig:RB_7} and \ref{fig:RB_8}, respectively. The first quantity tested for these differences is the radiative correction factor, meaning that in one method it was constructed using the FSI JML model and in the other using the PWIA JML model, shown in the top row of fig. \ref{fig:RB_7}. In the second test, in one method the radiative correction factor was calculated with the FSI JML model and in the other with the FSI MS CDB model, shown in fig. \ref{fig:RB_8}. In conclusion, for the radiative corrections, the tests pass as the ratios remain below 2 though an interesting trend can be observed at higher missing momenta. This can be easily explained by the fact that this is the region, above 1 GeV, where the models differ the most. But ultimately, this difference does not make a big impact on the cross section. On the other hand, the vertex corrections were also tested using the FSI/PWIA difference, shown in the bottom row of fig. \ref{fig:RB_7}. Similar results to the radiative corrections were found. The test passed and a similar trend was found for higher missing momenta.
+Similarly, the results of the Barlow ratio test for the FSI/PWIA and JML/MS CD-Bonn differences are shown in figs. \ref{fig:RB_7} and \ref{fig:RB_8}, respectively. The first quantity tested for these differences is the radiative correction factor, meaning that in one method it was constructed using the FSI JML model and in the other using the PWIA JML model, shown in the top row of fig. \ref{fig:RB_7}. In the second test, in one method the radiative correction factor was calculated with the FSI JML model and in the other with the FSI MS CDB model, shown in fig. \ref{fig:RB_8}. In conclusion, for the radiative corrections, the tests pass as the ratios remain below 2 though an interesting trend can be observed at higher missing momenta. This can be easily explained by the fact that this is the region, above 1 GeV, where the models differ the most. But ultimately, this difference does not make a big impact on the cross section. On the other hand, the vertex corrections were also tested using the FSI/PWIA difference, shown in the bottom row of fig. \ref{fig:RB_7}. Similar results to the radiative corrections were found. The test passed, and a similar trend was found for higher missing momenta.
 
 % 1 arXiv:hep-ex/0207026
 
@@ -495,6 +501,14 @@ Similarly, the results of the Barlow ratio test for the FSI/PWIA and JML/MS CD-B
 
 \begin{figure}
     \centering
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_hms_delta_A_35_45.pdf}
+    \includegraphics[width=1.0\textwidth]{plots/R_Barlow_shms_delta_A_35_45.pdf}
+    \caption{Test for the spectrometer's $\delta$ acceptance cut. The top row was testing the range (-9,9) on the HMS $\delta$, while the bottom row tested the range (-8,8) on the SHMS $\delta$.}
+    \label{fig:RB_9} 
+\end{figure}
+
+\begin{figure}
+    \centering
     \includegraphics[width=1.0\textwidth]{plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf}
     \includegraphics[width=1.0\textwidth]{plots/R_Barlow_BC_35_45_FSI_PWIA.pdf}
     \caption{Test for the FSI/PWIA impact on the cross section. In the top row of figures the radiative corrections were calculated with FSI and PWIA JML models, while in the bottom row of figures the vertex corrections were calculated with FSI and PWIA JML models.}
@@ -507,6 +521,7 @@ Similarly, the results of the Barlow ratio test for the FSI/PWIA and JML/MS CD-B
     \caption{Test for the JML and MS CDB model impact on the cross section. In the first method, the radiative corrections were calculated using SIMC with the JML model loaded, while in the second method the MS CDB model was loaded.}
     \label{fig:RB_8} 
 \end{figure}
+
 
 \subsection{Uncertainty due to Normalization Factors} \label{section:Uncertainty due to Normalization Factors}
 The corrected and normalized experimental cross section can be written as:
@@ -698,6 +713,8 @@ The target wall uncertainty arises from the electron interacting with the alumin
 
 \subsection{Uncertainty due to Spectrometer Acceptance}\label{section:Uncertainty due to Spectrometer Acceptance}
 
+% How many MC events to simulate so the stats error is acceptable,
+% Here write about how the number of accepted MC events is much larger than the experiment events, x500 for the lowest events ~10k --> ~4%, x50 for the runs with the highest 3 of events ~100k --> ~14%, x25 for pm120 --> 20% is this good enough? should i rerun simc
 
 \newpage
 \printbibliography

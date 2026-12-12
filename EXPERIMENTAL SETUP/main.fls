@@ -535,6 +535,16 @@ INPUT ./plots/shms_back_photo.pdf
 INPUT ./plots/shms_back_photo.pdf
 INPUT ./plots/shms_back_photo.pdf
 INPUT ./plots/shms_back_photo.pdf
+INPUT ./plots/slits.png
+INPUT ./plots/slits.png
+INPUT ./plots/slits.png
+INPUT ./plots/slits.png
+INPUT ./plots/slits.png
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr10.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cmbright/tbmr8.tfm
 INPUT ./plots/SHMS_drift_chamber.png
 INPUT ./plots/SHMS_drift_chamber.png
 INPUT ./plots/SHMS_drift_chamber.png
@@ -581,4 +591,5 @@ INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrmi8.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy10.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/hfbright/hfbrsy8.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr10.pfb
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfbmr8.pfb
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb
