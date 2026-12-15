@@ -208,7 +208,7 @@ For a given run, the events that should have made a track ($N_{\text{should}}$) 
     \item {$N_{\texttt{GoodScinHit}}$}: have scintillator hit in a predetermined region of the hodoscopes that has been deemed a ``good'' region.
     \item $\beta_{\texttt{NoTrack}}$: have a beta $(v/c)$, calculated without tracking variables, between 0.5 and 1.5.
     \item $E_\texttt{{totNorm}}$: have a calorimeter signal corresponding to electrons or hadrons. For electrons the energy deposited over the momentum $E_{dep}/P$ would be 1, but as this quantity is calculated without tracking and is less accurate, a generous cut of greater than 0.6 was placed on the SHMS. For hadrons, anything much less than 1 is expected, so the cut was placed at anything less than 0.6 on the HMS side.
-    \item $N_{\texttt{NGCER/CER,npeSum}}$: have a signal from the \v{c}erenkov detector corresponding to the detected particle. For the SHMS, the NGCER cut is set for events greater than 1.5. For the HMS, the cut is placed for events less than 0.5.   
+    \item $N_{\texttt{NGCER/CER,npeSum}}$: have a signal from the cherenkov detector corresponding to the detected particle. For the SHMS, the NGCER cut is set for events greater than 1.5. For the HMS, the cut is placed for events less than 0.5.   
 \end{itemize}
 
 Additionally, the events that did make a track ($N_{\text{did}}$) are defined by all the criteria mentioned above with the additional restriction that it must have at least one track signal in the drift chamber ($N_{\texttt{DC,nTrack}}$). For the deuteron experiment, the average SHMS and HMS tracking efficiencies were 98\%. This is shown in fig. \ref{fig:trkeff}.

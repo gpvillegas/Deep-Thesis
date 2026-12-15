@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1796938103.03581 -1
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1797185214.53066 -1
   "ch5.bib" 1794239389.95971 4501 779deaf1d413ce507a942cf988877a35 ""
-  "main.bcf" 1796938102.91346 109468 2b801fe47891a791aca5389d4f5cb3a7 "pdflatex"
+  "main.bcf" 1797185214.34283 109468 2b801fe47891a791aca5389d4f5cb3a7 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796938100.98506 "/home/gvill/deuteron/Deep Thesis/CROSS SECTION EXTRACTION AND SYSTEMATICS/main.tex" "main.pdf" "main" 1796938103.03608 0
-  "/home/gvill/deuteron/Deep Thesis/CROSS SECTION EXTRACTION AND SYSTEMATICS/main.tex" 1796936932.40477 60125 004482240c6adc653625017488589fd3 ""
+["pdflatex"] 1797185211.43918 "/home/gvill/deuteron/Deep Thesis/CROSS SECTION EXTRACTION AND SYSTEMATICS/main.tex" "main.pdf" "main" 1797185214.53105 0
+  "/home/gvill/deuteron/Deep Thesis/CROSS SECTION EXTRACTION AND SYSTEMATICS/main.tex" 1797185211.05778 60123 5af9228a70534291758bdb788d8d6054 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/kurier/ex-kurier.enc" 1276043553 3131 f9750a640e516fde8067358ed3647085 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/kurier/mi-kurier.enc" 1276043553 2215 aa30799865e21fcf7c8aadc8837d120e ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/kurier/rm-kurier.enc" 1276043553 1963 dbd4524d2a9b5734320b2244aafd6295 ""
@@ -253,11 +253,11 @@
   "Target_Boiling_Study/figures/notrkYield_petottracknorm_21063.png" 1782852684 42615 32da4d5a184addcd5057574a520e1bdc ""
   "Target_Boiling_Study/figures/trkYield_pdelta_21063.png" 1782852682 41542 5f52a32b329574adbccaef3f2b3e5577 ""
   "Target_Boiling_Study/main.tex" 1796936932.31991 8629 ac235ad16dd22b39c329020a492820c9 ""
-  "main.aux" 1796938102.90846 34188 76b81b43dccedc58722e747ddb9fee2f "pdflatex"
+  "main.aux" 1797185214.33483 34188 76b81b43dccedc58722e747ddb9fee2f "pdflatex"
   "main.bbl" 1796831582.17119 35023 38cb0cab0a37888b81a6f28314278168 "biber main"
-  "main.out" 1796938102.91146 3727 c3c4c6d11ce01666507d2b72552f6629 "pdflatex"
-  "main.run.xml" 1796938102.91493 2423 f5f15f2d8f9287f4dd0dcbae6032ecc0 "pdflatex"
-  "main.tex" 1796936932.40477 60125 004482240c6adc653625017488589fd3 ""
+  "main.out" 1797185214.33883 3727 c3c4c6d11ce01666507d2b72552f6629 "pdflatex"
+  "main.run.xml" 1797185214.34509 2423 f5f15f2d8f9287f4dd0dcbae6032ecc0 "pdflatex"
+  "main.tex" 1797185211.05778 60123 5af9228a70534291758bdb788d8d6054 ""
   "plots/BCM1_error_model.pdf" 1790870697.09201 17726 214f0ecf43fa5b05738747b7c00d4ff1 ""
   "plots/BCfactor_allpm_35.pdf" 1790870502.57865 29638 ae8155fddcab7c30afb6dec83138075e ""
   "plots/BCfactor_allpm_45.pdf" 1790870502.58434 29576 4c9d001fe8cbfafec9d7d01ce890f432 ""

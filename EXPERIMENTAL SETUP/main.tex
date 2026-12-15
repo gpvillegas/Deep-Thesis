@@ -477,7 +477,9 @@ The HMS slit system consists of a vacuum box mounted in front of the first quadr
 \end{table}
 
 \subsubsection{Magnets}
-After the entrance slits, a series of superconducting magnets guide the particles to the detector hut. The HMS has three quadrupole magnets named Q1, Q2, and Q3 for focusing the stream of particles, and an upward-bending dipole (D) to vertically disperse particles according to momentum. Q1 and Q3 focus the beam in the vertical direction while Q2 focuses the beam horizontally. The dipole bends the particles 25$^\circ$ vertically into the detector hut. The HMS has a momentum acceptance range from 0.5-7.5 GeV/c after being recommissioned for the 12 GeV era.
+After the entrance slits, a series of superconducting magnets guide the particles to the detector hut. The magnets are continuously cooled to maintain superconductivity by a 4 Kelvin supply of liquid helium. Their currents can be set remotely from the Counting Room to focus particles of a specific central momentum. 
+
+The HMS has three quadrupole magnets named Q1, Q2, and Q3 for focusing the stream of particles, and an upward-bending dipole (D) to vertically disperse particles according to momentum. Q1 and Q3 focus the beam in the vertical direction while Q2 focuses the beam horizontally. The dipole bends the particles 25$^\circ$ vertically into the detector hut. The HMS has a momentum acceptance range from 0.5-7.5 GeV/c after being recommissioned for the 12 GeV era.
 
 The SHMS has an identical magnet package of Q1, Q2, Q3, and D with the addition of a horizontal bending (HB) dipole located between the target chamber and the entrance slit. The HB magnet bends particles that match the SHMS central momentum by $3^\circ$ away from the beamline and into the entrance slit. The central momentum of the magnets can be programmed by selection of the coil currents. The dipole has an 18.4$^\circ$ upward bend. The SHMS accepts particle momenta from 1-11 GeV/c. Fig. \ref{fig:magnets} shows a rendering of the HMS and SHMS magnets with some specifications.
 
@@ -568,13 +570,55 @@ In the SHMS, the S1X, S1Y, and S2X planes contain plastic scintillators, while t
 \paragraph{Calibration\/}
 
 \subsubsection{Threshold Cherenkov Detectors}
-The main function of the Cherenkov (ChER) detectors is to identify high momentum charged particles. The detection mechanism relies on the Cherenkov effect, in which a particle that can traverse a transparent medium faster than a photon, will produce a conical shock-wave of radiation due to the electromagnetic disturbance in that medium. The medium's refractive index can be set up as a threshold to trigger Cherenkov radiation based on particles of a particular mass and momentum. Note that due to the expected low coincidence rates and background in the \deep experiment, additional particle identification was not needed at the trigger level. 
+The main function of the Cherenkov (CER) detectors is to identify high momentum charged particles. The detection mechanism relies on the Cherenkov effect, in which a particle that can traverse a transparent medium faster than a photon, will produce a conical shock-wave of radiation due to the electromagnetic disturbance in that medium. The medium's refractive index can be set up as a threshold to trigger Cherenkov radiation based on particles of a particular mass and momentum. Cherenkov radiation produces a conical shockwave in the direction of the particle's path, with the wavefront's angle determined by eq. \ref{eq:cer}, where $\beta = v/c = p/\sqrt{m^2 + p^2}$ and $n$ is the medium index of refraction. For a particle of mass $m$ traveling at speed $v$ to emit Cherenkov radiation, it is required that $v>c/n$ or one can set up $n>1/\beta$. For the gas Cherenkov detectors, the gas pressure is proportional to (n-1), so depending on the gas used and the pressure it is kept at, particles of a particular mass will emit Cherenkov light. Note that due to the expected low coincidence rates and background in the \deep experiment, additional particle identification was not needed at the trigger level. They were used for additional particle identification in the determination of the spectrometers' tracking efficiencies. 
+\begin{equation}\label{eq:cer}
+    \cos{\theta_{\text{CER}}} = \frac{1}{\beta n}
+\end{equation}
+\begin{figure}
+    \centering
+    \includegraphics[trim=10cm 7cm 10cm 6cm,clip,width=0.9\textwidth]{plots/cer_effect.pdf}
+    \caption{Depiction of the Cherenkov effect}
+    \label{fig:cer_effect} 
+\end{figure}
 
 
 \paragraph{Design\/}
 % Wenliang li thesis https://uregina.scholaris.ca/items/635ec693-2d63-492c-bfc0-678454821fcb
 
-Both the HMS and SHMS have heavy gas-based Cherenkovs. Additionally, the SHMS has a noble gas-based and an aerogel-based Cherenkovs. 
+\subparagraph{Heavy Gas Cherenkov (HGC)}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/hgc_shematic.png}
+    \caption{SHMS heavy gas Cherenkov detector schematic. From [SHMS NIM paper]}
+    \label{fig:cer_shcematic} 
+\end{figure}
+
+The HMS has a heavy gas Cherenkov (HGC) detector which consists of a large cylindrical tank of inner diameter = 1.50 m and length = 1.52 m with two mirrors which redirect the light signals into two large PMTs. Two 0.102 cm thick aluminum windows cover the ends of the tank. It is located in the detector stack in between the first and second set of hodoscope planes, as depicted in fig. \ref{fig:hms_schematic}. The detector can be set up as an e/$\pi$ or p/$\pi$ discriminator. For e/$\pi$ separation the tank is filled with either $C_4F_8O$, $C_4F_{10}$, or $N_2$ gas, and for p/$\pi$ separation it is filled with Freon-12. 
+
+The SHMS HGC has a similar cylindrical tank design with 1.65 m inner diameter and 1.14 m in length, and 0.102 cm thick entrance and exit windows. It is located between the first set of hodoscope planes and the aerogel Cherenkov detector, as shown in fig. \ref{fig:shms_schematic}. The detector was designed for $\pi$/Kaon separation over 3-11 GeV/c momentum range. To achieve this it uses $C_4F_{10}$ or $C_4F_8O$  gas at 1 atm, though it requires a lower pressure $\sim$0.3 atm for optimal separation at the highest momenta. It also has capabilities of e/$\pi$ separation as different pressures.
+
+\subparagraph{Noble Gas Cherenkov (NGC)}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{plots/ngc_schematic.png}
+    \caption{SHMS noble gas Cherenkov detector schematic. From [SHMS NIM paper]}
+    \label{fig:ngc_shcematic} 
+\end{figure}
+
+Only the SHMS is equipped with an additional gas Cherenkov. The noble gas Cherenkov (NGC) detector provides additional e/$\pi$ discrimination at high momenta between 6-11 GeV/c. It uses a Ne/Ar gas mixture at 1 atm. The NGC design consists of a light tight box with four spherical mirrors inside to redirect the Cherenkov photons into four PMTs. The box has an active area around 2 m in length along the beam direction and around 90 cm in width perpendicular to the beam.
+
+\subparagraph{Aerogel Cherenkov}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/ac_schematic.png}
+    \caption{SHMS aerogel Cherenkov detector schematic. From [SHMS NIM paper]}
+    \label{fig:cer_shcematic} 
+\end{figure}
+
+Both the HMS and the SHMS have an aerogel-based Cherenkov detector available for additional clean separation between p/$\pi$/K. The aerogel in the HMS was removed from the stack during the operations of this experiment. Both aerogel detectors have a similar design, a tray containing the aerogel and an aluminum light diffusion box holding the PMTs that read the Cherenkov signals. Particles of certain masses will trigger different Cherenkov responses based on the refractive index of the aerogel. The HMS aerogel detector has an active area of 120 cm $\times$ 70 cm with 9 cm aerogel thickness followed by 25 cm thickness of the light diffusion box. It contains two aerogel trays with indices of refraction of 1.030, and 1.015. The SHMS aerogel has an active area of 113 cm $\times$ 103 cm, with 29 cm thickness (9 cm aerogel thickness). It has four aerogel trays with refractive indices of 1.030, 1.020, 1.015, and 1.011. 
 
 \paragraph{Calibration\/}
 

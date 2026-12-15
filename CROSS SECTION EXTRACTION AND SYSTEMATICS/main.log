@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  10 DEC 2026 16:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.14)  13 DEC 2026 13:06
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1256,22 +1256,22 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 <plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf, id=610, 433.62pt x 433.62pt>
 File: plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf Graphic file (type pdf)
 <use plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf>
-Package pdftex.def Info: plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 279.
+Package pdftex.def Info: plots/pm_120_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 280.
 (pdftex.def)             Requested size: 112.74377pt x 112.73854pt.
 <plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf, id=611, 433.62pt x 433.62pt>
 File: plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf Graphic file (type pdf)
 <use plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf>
-Package pdftex.def Info: plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 284.
+Package pdftex.def Info: plots/pm_580_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 285.
 (pdftex.def)             Requested size: 112.74377pt x 112.73854pt.
 <plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf, id=612, 433.62pt x 433.62pt>
 File: plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf Graphic file (type pdf)
 <use plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf>
-Package pdftex.def Info: plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 289.
+Package pdftex.def Info: plots/pm_800_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 290.
 (pdftex.def)             Requested size: 112.74377pt x 112.73854pt.
 <plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf, id=613, 433.62pt x 433.62pt>
 File: plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf Graphic file (type pdf)
 <use plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf>
-Package pdftex.def Info: plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 294.
+Package pdftex.def Info: plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on input line 295.
 (pdftex.def)             Requested size: 112.74377pt x 112.73854pt.
 
 
@@ -1281,12 +1281,12 @@ Package pdftex.def Info: plots/pm_900_SIMC_FSI_Rad_Corr_2Dhisto.pdf  used on inp
 <plots/all_Rad_Corr_Fac_Proj_35.pdf, id=935, 1084.05pt x 433.62pt>
 File: plots/all_Rad_Corr_Fac_Proj_35.pdf Graphic file (type pdf)
 <use plots/all_Rad_Corr_Fac_Proj_35.pdf>
-Package pdftex.def Info: plots/all_Rad_Corr_Fac_Proj_35.pdf  used on input line 325.
+Package pdftex.def Info: plots/all_Rad_Corr_Fac_Proj_35.pdf  used on input line 326.
 (pdftex.def)             Requested size: 469.75502pt x 187.90198pt.
 <plots/all_Rad_Corr_Yield_Proj_35.pdf, id=936, 578.16pt x 433.62pt>
 File: plots/all_Rad_Corr_Yield_Proj_35.pdf Graphic file (type pdf)
 <use plots/all_Rad_Corr_Yield_Proj_35.pdf>
-Package pdftex.def Info: plots/all_Rad_Corr_Yield_Proj_35.pdf  used on input line 334.
+Package pdftex.def Info: plots/all_Rad_Corr_Yield_Proj_35.pdf  used on input line 335.
 (pdftex.def)             Requested size: 469.75502pt x 352.31538pt.
 
 
@@ -1296,17 +1296,17 @@ Package pdftex.def Info: plots/all_Rad_Corr_Yield_Proj_35.pdf  used on input lin
 <plots/VC_diagram.pdf, id=1057, 1927.2pt x 1084.05pt>
 File: plots/VC_diagram.pdf Graphic file (type pdf)
 <use plots/VC_diagram.pdf>
-Package pdftex.def Info: plots/VC_diagram.pdf  used on input line 356.
+Package pdftex.def Info: plots/VC_diagram.pdf  used on input line 357.
 (pdftex.def)             Requested size: 469.75502pt x 262.39694pt.
 <plots/BCfactor_allpm_35.pdf, id=1062, 578.16pt x 433.62pt>
 File: plots/BCfactor_allpm_35.pdf Graphic file (type pdf)
 <use plots/BCfactor_allpm_35.pdf>
-Package pdftex.def Info: plots/BCfactor_allpm_35.pdf  used on input line 373.
+Package pdftex.def Info: plots/BCfactor_allpm_35.pdf  used on input line 374.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/BCfactor_allpm_45.pdf, id=1063, 578.16pt x 433.62pt>
 File: plots/BCfactor_allpm_45.pdf Graphic file (type pdf)
 <use plots/BCfactor_allpm_45.pdf>
-Package pdftex.def Info: plots/BCfactor_allpm_45.pdf  used on input line 374.
+Package pdftex.def Info: plots/BCfactor_allpm_45.pdf  used on input line 375.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 
 
@@ -1316,22 +1316,22 @@ Package pdftex.def Info: plots/BCfactor_allpm_45.pdf  used on input line 374.
 <plots/pm_120set_1_dataXsecBC_35.pdf, id=1105, 578.16pt x 433.62pt>
 File: plots/pm_120set_1_dataXsecBC_35.pdf Graphic file (type pdf)
 <use plots/pm_120set_1_dataXsecBC_35.pdf>
-Package pdftex.def Info: plots/pm_120set_1_dataXsecBC_35.pdf  used on input line 383.
+Package pdftex.def Info: plots/pm_120set_1_dataXsecBC_35.pdf  used on input line 384.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_580set_1_dataXsecBC_35.pdf, id=1106, 578.16pt x 433.62pt>
 File: plots/pm_580set_1_dataXsecBC_35.pdf Graphic file (type pdf)
 <use plots/pm_580set_1_dataXsecBC_35.pdf>
-Package pdftex.def Info: plots/pm_580set_1_dataXsecBC_35.pdf  used on input line 388.
+Package pdftex.def Info: plots/pm_580set_1_dataXsecBC_35.pdf  used on input line 389.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_800set_1_dataXsecBC_35.pdf, id=1107, 578.16pt x 433.62pt>
 File: plots/pm_800set_1_dataXsecBC_35.pdf Graphic file (type pdf)
 <use plots/pm_800set_1_dataXsecBC_35.pdf>
-Package pdftex.def Info: plots/pm_800set_1_dataXsecBC_35.pdf  used on input line 393.
+Package pdftex.def Info: plots/pm_800set_1_dataXsecBC_35.pdf  used on input line 394.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_900set_1_dataXsecBC_35.pdf, id=1108, 578.16pt x 433.62pt>
 File: plots/pm_900set_1_dataXsecBC_35.pdf Graphic file (type pdf)
 <use plots/pm_900set_1_dataXsecBC_35.pdf>
-Package pdftex.def Info: plots/pm_900set_1_dataXsecBC_35.pdf  used on input line 398.
+Package pdftex.def Info: plots/pm_900set_1_dataXsecBC_35.pdf  used on input line 399.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 
 
@@ -1339,10 +1339,10 @@ Package pdftex.def Info: plots/pm_900set_1_dataXsecBC_35.pdf  used on input line
 
 [24 <./plots/pm_120set_1_dataXsecBC_35.pdf> <./plots/pm_580set_1_dataXsecBC_35.pdf> <./plots/pm_800set_1_dataXsecBC_35.pdf> <./plots/pm_900set_1_dataXsecBC_35.pdf>]
 
-LaTeX Warning: Reference `section:Event Selection' on page 25 undefined on input line 446.
+LaTeX Warning: Reference `section:Event Selection' on page 25 undefined on input line 447.
 
 
-LaTeX Warning: Reference `section:Event Selection' on page 25 undefined on input line 446.
+LaTeX Warning: Reference `section:Event Selection' on page 25 undefined on input line 447.
 
 
 
@@ -1350,67 +1350,67 @@ LaTeX Warning: Reference `section:Event Selection' on page 25 undefined on input
 <plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf, id=1521, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf  used on input line 459.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_BCM1_OFF.pdf  used on input line 460.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_CT_A.pdf, id=1522, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_CT_A.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_CT_A.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_CT_A.pdf  used on input line 466.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_CT_A.pdf  used on input line 467.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_CT_OFF.pdf, id=1523, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_CT_OFF.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_CT_OFF.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_CT_OFF.pdf  used on input line 467.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_CT_OFF.pdf  used on input line 468.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_Em_D.pdf, id=1524, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_Em_D.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_Em_D.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_Em_D.pdf  used on input line 474.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_Em_D.pdf  used on input line 475.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_HCOLL_C.pdf, id=1525, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_HCOLL_C.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_HCOLL_C.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_HCOLL_C.pdf  used on input line 481.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_HCOLL_C.pdf  used on input line 482.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf, id=1526, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf  used on input line 488.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_shms_calPID_B.pdf  used on input line 489.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf, id=1527, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf  used on input line 489.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_shms_calPID_OFF.pdf  used on input line 490.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_ZT_B.pdf, id=1528, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_ZT_B.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_ZT_B.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_ZT_B.pdf  used on input line 496.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_ZT_B.pdf  used on input line 497.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_hms_delta_A_35_45.pdf, id=1529, 867.24pt x 289.08pt>
 File: plots/R_Barlow_hms_delta_A_35_45.pdf Graphic file (type pdf)
 <use plots/R_Barlow_hms_delta_A_35_45.pdf>
-Package pdftex.def Info: plots/R_Barlow_hms_delta_A_35_45.pdf  used on input line 503.
+Package pdftex.def Info: plots/R_Barlow_hms_delta_A_35_45.pdf  used on input line 504.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_shms_delta_A_35_45.pdf, id=1530, 867.24pt x 289.08pt>
 File: plots/R_Barlow_shms_delta_A_35_45.pdf Graphic file (type pdf)
 <use plots/R_Barlow_shms_delta_A_35_45.pdf>
-Package pdftex.def Info: plots/R_Barlow_shms_delta_A_35_45.pdf  used on input line 504.
+Package pdftex.def Info: plots/R_Barlow_shms_delta_A_35_45.pdf  used on input line 505.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf, id=1531, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf  used on input line 511.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf  used on input line 512.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_BC_35_45_FSI_PWIA.pdf, id=1532, 867.24pt x 289.08pt>
 File: plots/R_Barlow_BC_35_45_FSI_PWIA.pdf Graphic file (type pdf)
 <use plots/R_Barlow_BC_35_45_FSI_PWIA.pdf>
-Package pdftex.def Info: plots/R_Barlow_BC_35_45_FSI_PWIA.pdf  used on input line 512.
+Package pdftex.def Info: plots/R_Barlow_BC_35_45_FSI_PWIA.pdf  used on input line 513.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 <plots/R_Barlow_xsec_35_45_JML_CDB.pdf, id=1533, 867.24pt x 289.08pt>
 File: plots/R_Barlow_xsec_35_45_JML_CDB.pdf Graphic file (type pdf)
 <use plots/R_Barlow_xsec_35_45_JML_CDB.pdf>
-Package pdftex.def Info: plots/R_Barlow_xsec_35_45_JML_CDB.pdf  used on input line 519.
+Package pdftex.def Info: plots/R_Barlow_xsec_35_45_JML_CDB.pdf  used on input line 520.
 (pdftex.def)             Requested size: 469.75502pt x 156.58607pt.
 
 
@@ -1423,39 +1423,39 @@ Package pdftex.def Info: plots/R_Barlow_xsec_35_45_JML_CDB.pdf  used on input li
 [29 <./plots/R_Barlow_xsec_35_45_ZT_B.pdf> <./plots/R_Barlow_hms_delta_A_35_45.pdf> <./plots/R_Barlow_shms_delta_A_35_45.pdf>]
 
 [30 <./plots/R_Barlow_xsec_35_45_FSI_PWIA.pdf> <./plots/R_Barlow_BC_35_45_FSI_PWIA.pdf> <./plots/R_Barlow_xsec_35_45_JML_CDB.pdf>]
-Overfull \hbox (4.13188pt too wide) detected at line 577
+Overfull \hbox (4.13188pt too wide) detected at line 578
 [][] \OT1/kurierm/m/n/10.95 = (\OML/kurier/m/it/10.95 ^^[[]\OT1/kurierm/m/n/10.95 )[] \OMS/kurier/m/n/10.95 ^^A []
  []
 
 <plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf, id=2361, 578.16pt x 433.62pt>
 File: plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 623.
+Package pdftex.def Info: plots/pm_120_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 624.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf, id=2362, 578.16pt x 433.62pt>
 File: plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf  used on input line 624.
+Package pdftex.def Info: plots/pm_120_set_2_rel_err_syst_thnq_35.0.pdf  used on input line 625.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf, id=2363, 578.16pt x 433.62pt>
 File: plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 625.
+Package pdftex.def Info: plots/pm_580_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 626.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf, id=2364, 578.16pt x 433.62pt>
 File: plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf  used on input line 626.
+Package pdftex.def Info: plots/pm_580_set_2_rel_err_syst_thnq_35.0.pdf  used on input line 627.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf, id=2365, 578.16pt x 433.62pt>
 File: plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 627.
+Package pdftex.def Info: plots/pm_800_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 628.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf, id=2366, 578.16pt x 433.62pt>
 File: plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf Graphic file (type pdf)
 <use plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf>
-Package pdftex.def Info: plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 628.
+Package pdftex.def Info: plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf  used on input line 629.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 
 
@@ -1465,22 +1465,22 @@ Package pdftex.def Info: plots/pm_900_set_1_rel_err_syst_thnq_35.0.pdf  used on 
 <plots/kin_derv_pm_120_thnq35.pdf, id=2888, 505.89pt x 433.62pt>
 File: plots/kin_derv_pm_120_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_derv_pm_120_thnq35.pdf>
-Package pdftex.def Info: plots/kin_derv_pm_120_thnq35.pdf  used on input line 646.
+Package pdftex.def Info: plots/kin_derv_pm_120_thnq35.pdf  used on input line 647.
 (pdftex.def)             Requested size: 211.38832pt x 181.19284pt.
 <plots/kin_derv_pm_580_thnq35.pdf, id=2889, 505.89pt x 433.62pt>
 File: plots/kin_derv_pm_580_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_derv_pm_580_thnq35.pdf>
-Package pdftex.def Info: plots/kin_derv_pm_580_thnq35.pdf  used on input line 647.
+Package pdftex.def Info: plots/kin_derv_pm_580_thnq35.pdf  used on input line 648.
 (pdftex.def)             Requested size: 211.38832pt x 181.19284pt.
 <plots/kin_derv_pm_800_thnq35.pdf, id=2890, 505.89pt x 433.62pt>
 File: plots/kin_derv_pm_800_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_derv_pm_800_thnq35.pdf>
-Package pdftex.def Info: plots/kin_derv_pm_800_thnq35.pdf  used on input line 648.
+Package pdftex.def Info: plots/kin_derv_pm_800_thnq35.pdf  used on input line 649.
 (pdftex.def)             Requested size: 211.38832pt x 181.19284pt.
 <plots/kin_derv_pm_900_thnq35.pdf, id=2891, 505.89pt x 433.62pt>
 File: plots/kin_derv_pm_900_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_derv_pm_900_thnq35.pdf>
-Package pdftex.def Info: plots/kin_derv_pm_900_thnq35.pdf  used on input line 649.
+Package pdftex.def Info: plots/kin_derv_pm_900_thnq35.pdf  used on input line 650.
 (pdftex.def)             Requested size: 211.38832pt x 181.19284pt.
 
 
@@ -1490,34 +1490,34 @@ Package pdftex.def Info: plots/kin_derv_pm_900_thnq35.pdf  used on input line 64
 <plots/kin_syst_contributions_pm_120_thnq35.pdf, id=3173, 578.16pt x 433.62pt>
 File: plots/kin_syst_contributions_pm_120_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_syst_contributions_pm_120_thnq35.pdf>
-Package pdftex.def Info: plots/kin_syst_contributions_pm_120_thnq35.pdf  used on input line 699.
+Package pdftex.def Info: plots/kin_syst_contributions_pm_120_thnq35.pdf  used on input line 700.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/kin_syst_contributions_pm_580_thnq35.pdf, id=3174, 578.16pt x 433.62pt>
 File: plots/kin_syst_contributions_pm_580_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_syst_contributions_pm_580_thnq35.pdf>
-Package pdftex.def Info: plots/kin_syst_contributions_pm_580_thnq35.pdf  used on input line 700.
+Package pdftex.def Info: plots/kin_syst_contributions_pm_580_thnq35.pdf  used on input line 701.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/kin_syst_contributions_pm_800_thnq35.pdf, id=3175, 578.16pt x 433.62pt>
 File: plots/kin_syst_contributions_pm_800_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_syst_contributions_pm_800_thnq35.pdf>
-Package pdftex.def Info: plots/kin_syst_contributions_pm_800_thnq35.pdf  used on input line 701.
+Package pdftex.def Info: plots/kin_syst_contributions_pm_800_thnq35.pdf  used on input line 702.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 <plots/kin_syst_contributions_pm_900_thnq35.pdf, id=3176, 578.16pt x 433.62pt>
 File: plots/kin_syst_contributions_pm_900_thnq35.pdf Graphic file (type pdf)
 <use plots/kin_syst_contributions_pm_900_thnq35.pdf>
-Package pdftex.def Info: plots/kin_syst_contributions_pm_900_thnq35.pdf  used on input line 702.
+Package pdftex.def Info: plots/kin_syst_contributions_pm_900_thnq35.pdf  used on input line 703.
 (pdftex.def)             Requested size: 211.38832pt x 158.53795pt.
 
 
 [35]
 
 [36 <./plots/kin_syst_contributions_pm_120_thnq35.pdf> <./plots/kin_syst_contributions_pm_580_thnq35.pdf> <./plots/kin_syst_contributions_pm_800_thnq35.pdf> <./plots/kin_syst_contributions_pm_900_thnq35.pdf>]
-Overfull \hbox (18.78082pt too wide) in paragraph at lines 720--720
+Overfull \hbox (18.78082pt too wide) in paragraph at lines 721--721
 [][]$\OT1/cmtt/m/n/10.95 10 . 1142 / S0217751X26300115$[][] \OT1/kurierm/m/n/10.95 (2026)[][], [][]$\OT1/cmtt/m/n/10.95 https : / / pdg . lbl . gov / 2026 / AtomicNuclearProperties/$[][]
  []
 
 
-Overfull \hbox (45.29472pt too wide) in paragraph at lines 720--720
+Overfull \hbox (45.29472pt too wide) in paragraph at lines 721--721
 \OT1/kurierm/m/n/10.95 ment \OT1/kurier/b/n/10.95 835\OT1/kurierm/m/n/10.95 , 186 (2016)[][], [][]$\OT1/cmtt/m/n/10.95 https : / / www . sciencedirect . com / science / article / pii / S0168900216306957$[][]
  []
 
@@ -1550,7 +1550,7 @@ Here is how much of TeX's memory you used:
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist, replaced by a fixed one
 
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/dutchcal/DutchCalReg.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/nowacki/kurier/kurierb.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/nowacki/kurier/kurierr.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/nowacki/kurier/kurierri.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (37 pages, 5258360 bytes).
+Output written on main.pdf (37 pages, 5258304 bytes).
 PDF statistics:
  3696 PDF objects out of 4296 (max. 8388607)
  1041 compressed objects within 11 object streams
