@@ -1,0 +1,8 @@
+*.aux
+*.bcf
+*.fdb*
+*.fls
+*.log
+*.out
+*.xml
+*.gz
