@@ -1,8 +1,13 @@
 *.aux
-*.bcf
+*.bcf*
 *.fdb*
 *.fls
 *.log
 *.out
 *.xml
 *.gz
+*.bbl*
+*.synctex*
+*.blg
+*.toc
+*.lof
