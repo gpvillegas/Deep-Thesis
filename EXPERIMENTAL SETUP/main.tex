@@ -472,7 +472,7 @@ The HMS slit system consists of a vacuum box mounted in front of the first quadr
         Shape & Octagonal & Holes & Octagonal & Holes\\
         \hline
         \end{tabularx}
-    \caption{Slit specifications}
+    \caption{Slit specifications.}
     \label{tab:slits}
 \end{table}
 
@@ -494,7 +494,7 @@ The SHMS has an identical magnet package of Q1, Q2, Q3, and D with the addition 
 
 \subsection{Detectors}\label{section:Detectors}
 \subsubsection{Drift Chambers}
-The drift chambers used in both spectrometers are classic wire chambers where layers of cathode-anode planes of wires are surrounded by an ionizing gas mixture inside a metal plate frame. A particle flying through the gas will ionize it producing an avalanche of electrons which can be `caught` by a nearby sense wire, then recorded by a time-to-digital converter (TDC). Both the HMS and SHMS have similar drift chambers installed around 2017 for the 12 GeV era upgrade. For information on the legacy HMS drift chambers refer to [2].
+The drift chambers used in both spectrometers are classic wire chambers where layers of cathode-anode planes of wires are surrounded by an ionizing gas mixture inside a metal plate frame. A particle flying through the gas will ionize it producing an avalanche of electrons which can be ``caught'' by a nearby sense wire, then recorded by a time-to-digital converter (TDC). Both the HMS and SHMS have similar drift chambers installed around 2017 for the 12 GeV era upgrade. For information on the legacy HMS drift chambers refer to [2].
 
 \paragraph{Design\/}
 
@@ -529,6 +529,14 @@ The drift chambers used in both spectrometers are classic wire chambers where la
 The drift chambers are sealed tight and a 50/50 gas mixture of Ethane and Argon flows across the planes. The gas mixture serves the purpose of producing ionization avalanches for the sense wires and quenching runaway electrons for better quality signals. The cathode planes and field wires are kept at a negative potential $<$ 3 kV, while the sense wires are grounded. This produces an electric field pointing away from sense wires towards nearby field wires and cathode planes.
 
 \paragraph{Calibration\/}
+% calibration procedure https://hallcweb.jlab.org/DocDB/0008/000842/003/report.pdf
+
+Precise track reconstruction relies on an accurate determination of the \textit{drift time}, which is the time it took the ionization particles to reach a sense wire. It is calculated by taking the difference between the measured TDC time (reference time subtracted) and the time it took the signal to reach the TDC (across wire and cables, also reference time subtracted), as shown in eq. \ref{eq:tdrift}.  
+\begin{equation}\label{eq:tdrift}
+    t_D=(t_{\text{meas}}-t_{REF}) - ((t_{\text{wire}}+t_{\text{cable}}) - t_{REF})
+\end{equation}
+
+Signals obtained from the X/X' planes give x-axis information, in the spectrometer coordinates. The primed planes remove the left-right ambiguity providing very precise information to reconstruct a particle trajectory. Similarly, Y/Y' planes give the y-coordinate and the U/U' and V/V' planes give angle information. Having the information from which wires were triggered from each plane gives a coarse reconstruction of the track. Then, by calculating the drift time and converting it into drift distance, one can obtain the precise location where the particle passed through.
 
 \subsubsection{Hodoscopes}
 The hodoscopes are groups of $\approx$ 10-26 long scintillator paddles arranged vertically or horizontally to form a plane, each paddle has a Photo-Multiplier Tube (PMT) at each end. If a particle passes through a paddle capable of exciting the scintillator material, light will be emitted in the paddle which can be collected by the PMTs. The main function of the hodoscopes is to set the trigger for the detector read-out electronics. The signals are read by both TDCs and ADCs for the most accurate timing measurement.
@@ -623,10 +631,20 @@ Both the HMS and the SHMS have an aerogel-based Cherenkov detector available for
 \paragraph{Calibration\/}
 
 \subsubsection{Calorimeters}
-A calorimeter is essentially a radiation bucket. Their main purpose is to catch all the energy of the incoming particles via ionization or Bremsstrahlung radiation. Electrons and positrons in a high $Z$ medium lose their energy mainly via Bremsstrahlung radiation which is produced by the change in speed brought about the atoms' electromagnetic fields. Then, the given off photon can go on to produce an electron-positron pair or interact with other electrons in the medium, triggering a shower. Other particles are more likely to deposit their energy in the detector via ionization ($\frac{dE}{dx}$) which is why the main use for the calorimeters in this experiment is to cleanly select electrons.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/hmscal_schematic.png}
+    \includegraphics[width=0.45\textwidth]{plots/cal_schematic.png}
+    \caption{HMS (left) and SHMS (right) lead glass calorimeter design schematic. From [SHMS NIM paper]}
+    \label{fig:cal_schematic} 
+\end{figure}
+
+A calorimeter is essentially a radiation bucket. Their main purpose is to catch all the energy of the incoming particles via ionization or Bremsstrahlung radiation. Electrons and positrons in a high $Z$ medium lose their energy mainly via Bremsstrahlung radiation which is produced by the change in speed brought about the atoms' electromagnetic fields. Then, the radiated photon can go on to produce an electron-positron pair or interact with other electrons in the medium, which will produce other photons that can do the same, triggering a shower. Other particles are more likely to deposit their energy in the detector via ionization ($\frac{dE}{dx}$) which is why the main use for the calorimeters in this experiment is to cleanly identify electrons. Light particles like electrons, positrons, and photons will deposit their entire energy in the calorimeter, making their $E_{\text{deposited}}/P$ essentially 1. Thus, particle identification using the calorimeters relies on placing a cut on $E_{\text{deposited}}/P$ around the peak located at 1.
 
 \paragraph{Design\/}
-The HMS calorimeter consists of 4 vertical stacks of 13 long lead glass blocks coupled to PMTs at one or two ends. The first layer is labelled the pre-shower, and is used at the trigger label to detect the earliest showers in the detectors which correlate to electrons. The subsequent layers constitute the ``shower" and are meant to catch the remaining radiation. The SHMS calorimeter has a different design, the pre-shower layer is a vertical stack of 14 lead glass blocks coupled to a PMT at each end. The shower layer consists of 228 lead blocks arranged in a grid, pointing in the incoming particle direction, each coupled to a PMT at the far end.  
+The HMS calorimeter consists of 4 vertical stacks of 13 long lead glass blocks coupled to PMTs at one or two ends. Their dimensions are 70 cm$\times$10 cm$\times$10 cm (L$\times$W$\times$T). The first layer is labelled the pre-shower, and is used at the trigger label to detect the earliest showers in the detectors which are most likely to be caused by electrons. The subsequent layers constitute the \textit{shower} and are meant to catch the remaining radiation. Because it is expected that the calorimeter with absorb all or most incoming energy from the particle, it is located at the very end of the stack.
+
+The SHMS calorimeter has a different design, the pre-shower layer is a vertical stack of 14 lead glass blocks coupled to a PMT at each end. The shower layer consists of 228 lead blocks arranged in a grid with 14 columns and 16 rows, pointing in the incoming particle direction, each coupled to a PMT at the far end. The pre-shower blocks have the same dimensions as the HMS blocks, while the shower blocks are 8.9 cm $\times$ 8.9 cm $\times$ 50 cm. The effective area of the detector is 120 cm $\times$ 140 cm, with $\sim$20 radiation lengths in thickness. This arrangement almost completely absorbs up to $\approx$10 GeV/c electrons, with an electron detection efficiency $>$98\%.
 
 \paragraph{Calibration\/}
 

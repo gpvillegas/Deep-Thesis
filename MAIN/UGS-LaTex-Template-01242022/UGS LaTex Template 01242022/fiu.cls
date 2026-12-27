@@ -174,7 +174,7 @@
 \fi
 
 % The FIU Graduate School wants footnotes to be \small.
-\renewcommand{\footnotesize}{\small}
+%\renewcommand{\footnotesize}{\small}
 \renewcommand{\@makefntext}[1]{%
   \parindent 1em%
   \noindent
@@ -189,6 +189,7 @@
 \else
 %  \setlength\topmargin{-0.4in}
   \setlength\topmargin{-0.5in}
+  
   \setlength\headheight{0.16667in}
   \setlength\headsep{0.33333in}
 %  \setlength\textheight{8.8in}

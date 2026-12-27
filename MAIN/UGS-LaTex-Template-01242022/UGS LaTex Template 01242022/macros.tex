@@ -11,7 +11,32 @@
 \newcommand{\id}[1]{\mbox{\it #1}}
 \newcommand{\tid}[1]{\mbox{\tt #1}}
 
-\newcommand{\deep}{$D(e,e'p)n$ }
-\newcommand{\heep}{$H(e,e'p)$ }
-\newcommand{\eep}{$(e,e'p)$ }
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, bending}
+% flowchart settings
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black,text width=3cm, fill=Red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black,text width=3cm, fill=RoyalBlue!30]
+\tikzstyle{arrow} = [thick,->,line width=3pt,>=stealth,color=RoyalBlue!30]
 
+\setlength{\jot}{10pt}
+
+\iffalse
+\renewbibmacro*{pageref}{%
+  \iflistundef{pageref}
+    {}
+    {\printtext[brackets]{%
+       \hypersetup{linkcolor=red}%
+       \printlist[pageref][-\value{listtotal}]{pageref}}}}
+\fi
+
+\newcommand{\deep}{$D(e,e'p)n$\,}
+\newcommand{\heep}{$H(e,e'p)$\,}
+\newcommand{\eep}{$(e,e'p)$\,}
+\newcommand{\norm}[1]{|\vec{#1}|}
+\newcommand{\xfp}{$X_{fp}$\,}
+\newcommand{\yfp}{$Y_{fp}$\,}
+\newcommand{\xpfp}{$X'_{fp}$\,}
+\newcommand{\ypfp}{$Y'_{fp}$\,}
+\newcommand{\xtar}{$X_{tar}$\,}
+\newcommand{\ytar}{$Y_{tar}$\,}
+\newcommand{\xptar}{$X'_{tar}$\,}
+\newcommand{\yptar}{$Y'_{tar}$\,}
