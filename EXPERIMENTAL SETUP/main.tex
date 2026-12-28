@@ -529,14 +529,45 @@ The drift chambers used in both spectrometers are classic wire chambers where la
 The drift chambers are sealed tight and a 50/50 gas mixture of Ethane and Argon flows across the planes. The gas mixture serves the purpose of producing ionization avalanches for the sense wires and quenching runaway electrons for better quality signals. The cathode planes and field wires are kept at a negative potential $<$ 3 kV, while the sense wires are grounded. This produces an electric field pointing away from sense wires towards nearby field wires and cathode planes.
 
 \paragraph{Calibration\/}
-% calibration procedure https://hallcweb.jlab.org/DocDB/0008/000842/003/report.pdf
+% [1] calibration procedure https://hallcweb.jlab.org/DocDB/0008/000842/003/report.pdf
 
-Precise track reconstruction relies on an accurate determination of the \textit{drift time}, which is the time it took the ionization particles to reach a sense wire. It is calculated by taking the difference between the measured TDC time (reference time subtracted) and the time it took the signal to reach the TDC (across wire and cables, also reference time subtracted), as shown in eq. \ref{eq:tdrift}.  
+\begin{figure}
+    \centering
+    \includegraphics[width=0.45\textwidth]{plots/20846_hms_2x1_dt_vs_wirenum_beforecalib.png}
+    \includegraphics[width=0.45\textwidth]{plots/20846_hms_2x1_dt_vs_wirenum_aftercalib.png}
+    \includegraphics[width=0.45\textwidth]{plots/20841_1v1_dt_vs_wirenum_beforecalib.png}
+    \includegraphics[width=0.45\textwidth]{plots/20841_1v1_dt_vs_wirenum_aftercalib.png}
+    \caption{HMS (top) and SHMS (bottom) drift time vs. drift chamber wire number for specific planes, before and after calibration.}
+    \label{fig:DC_calib} 
+\end{figure}
+
+Precise track reconstruction relies on the accurate determination of the \textit{drift time}, which is the time it takes for the ionization particles to reach a sense wire. It is calculated by taking the difference between the measured TDC time (reference time subtracted) and the time it took the signal to reach the TDC (across wire and cables, also reference time subtracted), as shown in eq. \ref{eq:tdrift}.  
 \begin{equation}\label{eq:tdrift}
     t_D=(t_{\text{meas}}-t_{REF}) - ((t_{\text{wire}}+t_{\text{cable}}) - t_{REF})
 \end{equation}
 
-Signals obtained from the X/X' planes give x-axis information, in the spectrometer coordinates. The primed planes remove the left-right ambiguity providing very precise information to reconstruct a particle trajectory. Similarly, Y/Y' planes give the y-coordinate and the U/U' and V/V' planes give angle information. Having the information from which wires were triggered from each plane gives a coarse reconstruction of the track. Then, by calculating the drift time and converting it into drift distance, one can obtain the precise location where the particle passed through.
+Signals obtained from the X/X' planes give x-axis information, in the spectrometer coordinates. The primed planes remove the left-right ambiguity providing very precise information to reconstruct a particle trajectory. Similarly, Y/Y' planes give the y-coordinate and the U/U' and V/V' planes give angle information. Having the information from which wires were triggered from each plane gives a coarse reconstruction of the track. Then, by calculating the drift time and converting it into drift distance, one can obtain the exact location where the particle passed through.
+
+The drift time spectrum for each wire plane is calculated by averaging over the drift times measured by each wire. With each drift time is associated a quantity named $t_0$, which represents the time the ionization particle touched the sense wire. This quantity should always be 0 ns, when it is not, the drift time must be offset by this $t_0$ amount in order for it to start at $t=0$ ns. $t_0$ for a wire or group of wires is calculated by fitting a line to the drift time spectrum at 20\% of the peak $\pm$ a fit range. Then this fit is used to find on the x-axis, the value of $t_0$. The calibration can be applied to individual wires or applying the same value to a group of wires. Then, the $t_0$ per plane can be calculated by taking the weighted average of all wires.
+
+Fig. \ref{fig:DC_calib} shows the before and after calibration for an example plane, for the HMS and SHMS. Before calibration, it is common to see drift times for some wires that have an offset, this is corrected by the $t_0$ correction. Note that for the HMS, in the plane shown, there are a few wires that were not functional, hence the white lines in the figure.
+
+The drift time can then be mapped to a drift distance by using eq. \ref{eq:d_drift}, where $w$ is the cell width\footnote{A cell is formed by eight wires surrounding a particular wire, all wires are separated by 0.5 cm, thus a cell is a 1 cm$^2$ square.}, $T$ is the time at which one wants to calculate the drift distance, and $F(t)$ is the drift time distribution. This translates to eq. \ref{eq:d_drift2} accounting for finite resolution, where one sums over the bin content at $t_0$ up to $t_0+T$ in the numerator, $\Delta t$ is the bin width, and the denominator is the total integral of the drift time histogram ($N_{tot}$).
+\begin{equation}\label{eq:d_drift}
+    d_{\text{drift}}(t=T) = \frac{w}{2} \frac{\int_{t_0}^{T} F(t) dt}{\int_{t_0}^{t_{max}} F(t) dt} 
+\end{equation}
+\begin{equation}\label{eq:d_drift2}
+    d_{\text{drift}}(t=T) = \frac{\sum_{t_0}^{t_0+T}F(t)\Delta t}{\sum_{t_0}^{t_0+t_{max}}F(t)\Delta t}= \frac{\sum_{t_0}^{t_0+T}F(t)}{N_{tot}}
+\end{equation}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{plots/20846_hms_2v2_drift_dist.png}
+    \caption{HMS drift distance, before and after correction.}
+    \label{fig:DC_drift_dist} 
+\end{figure}
+
+Fig. \ref{fig:DC_drift_dist} shows a drift distance distribution for the V-plane in the second drift chamber (2v2) in the HMS, before and after the calibration procedure. Before calibration, one can see an accumulation/deficit of events at the cell edges (0 cm or 0.5 cm), after the correction is applied this distribution becomes more uniform as is expected. See [1] for a more detailed discussion on the drift chambers' calibration.
 
 \subsubsection{Hodoscopes}
 The hodoscopes are groups of $\approx$ 10-26 long scintillator paddles arranged vertically or horizontally to form a plane, each paddle has a Photo-Multiplier Tube (PMT) at each end. If a particle passes through a paddle capable of exciting the scintillator material, light will be emitted in the paddle which can be collected by the PMTs. The main function of the hodoscopes is to set the trigger for the detector read-out electronics. The signals are read by both TDCs and ADCs for the most accurate timing measurement.
@@ -576,6 +607,55 @@ In the SHMS, the S1X, S1Y, and S2X planes contain plastic scintillators, while t
 \end{table}
 
 \paragraph{Calibration\/}
+% [1] calibration procedure https://hallcweb.jlab.org/DocDB/0009/000970/001/hodo_calib.pdf
+% [2] Eric Pooser's thesis https://doi.org/10.25148/etd.fidc000274 
+The calibration of the hodoscopes consists of correcting the TDC time spectrum for various effects and time offsets, in order to obtain the true timing at the time of detection and thus the true particle velocity $\beta=\tfrac{v}{c}$. To the raw TDC time is applied four timing corrections: a correction for the \textit{time walk} effect ($t_{TW}$), the time it takes the signal to travel through the cables up to where it is read ($t_{\text{cable}}$), the propagation time inside the scintillator paddle ($t_{\text{paddle}}$), and the time difference between different hodoscope planes ($t_{\text{plane}}$). The corrected time is then calculated as is eq. \ref{eq:hodo_tcorr}.
+\begin{equation}\label{eq:hodo_tcorr}
+    t_{corr} = t_{RAW}^{TDC} - t_{TW} - t_{\text{cable}} - t_{\text{paddle}} - t_{\text{plane}}
+\end{equation} 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{plots/TW.png}
+    \caption{Representation of the time walk effect. Signals A, B, and C all originate at the same time, but the discriminator outputs logic signals at different times due to the differences in amplitude. From [2]}
+    \label{fig:TW} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[trim=23cm 37cm 68cm 0cm,clip,width=0.6\textwidth]{plots/twFit_run_17232_1x_neg.png}
+    \caption{TDC-ADC time difference as a function of the ADC pulse amplitude for the \textit{negative} side PMT on paddle 2 of the plane 1x in the SHMS.}
+    \label{fig:hodo_TW} 
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{plots/TWcorrTDCTimeDiff_trkPos.pdf}
+    \caption{Time walk corrected TDC time difference between the negative and positive side PMTs as a function of the track distance in the hodoscope paddle. As an example, paddle 2 of plane 1x of the SHMS is shown in this figure.}
+    \label{fig:tcable} 
+\end{figure}
+
+The timing corrections can be summarized as follows:
+\begin{itemize}
+    \item[\ding{112}] \textbf{Time Walk Effect Correction, }$t_{TW}$: the time walk effect is an unnecessary time resolution which arises from the amplitude difference of signals originating at the same time crossing a threshold at different points. This occurs on the leading edge discriminators which receive signals from the TDCs and only produce a logic signal after a threshold is met. This means signals with higher amplitudes will reach the threshold before smaller amplitudes even if they were generated at the same time. For an illustrative figure of the time walk effect see fig. \ref{fig:TW}. To correct for this effect one looks at the TDC-ADC time difference dependence on the ADC pulse amplitude, anything other than a straight line indicates an amplitude dependence. This is done on a PMT basis. An example is shown in fig. \ref{fig:hodo_TW}, for the negative side PMT (naming convention) of paddle 2 in the 1x plane of the SHMS. A polynomial function, eq. \ref{eq:f_TW}, is fitted to the TDC-ADC time vs. pulse amplitude histogram, where $c_1$ and $c_2$ are the fit parameters, $a$ is the pulse amplitude, and $b$ is the TDC threshold. This fit is then used to remove the correlation to the amplitude.
+    \begin{equation}\label{eq:f_TW}
+        f_{TW}(a) = c_1 + \frac{1}{(a/b)^{c_2}}
+    \end{equation}
+    \item[\ding{112}] \textbf{Cable and Paddle Propagation Time Correction,} $t_{\text{cable}}$, $t_{\text{paddle}}$: to correct for the time it takes the signal to propagate across the paddle and cables the propagation velocity calculated as follows. First, the time walk corrected TDC time difference between both PMTs at the ends of a paddle (named positive and negative) is determined. Then, the hit distance in the paddle is determined using the tracking information from the drift chambers. Half the time difference and the hit distance are linearly correlated, so by fitting a line one can get the propagation velocity from the slope, and the cable time difference from the offset, as shown in eq. \ref{eq:tcable}, where $t_{TWcorr}^{(-)/(+)}$ is the time walk corrected TDC time from the negative/positive side PMT, $v_p$ is the propagation velocity, $d_{trk}$ is the position from the center in the paddle, and $b_0$ is the difference between the cable times of the positive and negative sides. Fig. \ref{fig:tcable} shows an example of the time difference as a function of the hit position.
+    \begin{equation}\label{eq:tcable}
+        \frac{1}{2}(t_{TWcorr}^{(-)} - t_{TWcorr}^{(+)}) = \frac{1}{v_p}d_{trk} + b_0
+    \end{equation}
+    \item[\ding{112}] \textbf{Plane Time Difference Correction,} $t_{\text{plane}}$: this correction aims to catch any remaining offsets due to time differences between paddles in different planes. There are six time differences between the four hodoscope planes which can be expressed through a linear system of six equations. This is then solved by the single value decomposition (SVD) method to obtain the calibration constants for each PMT.
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/Hodoscope_beta_calib.png}
+    \caption{HMS/SHMS hodoscope $\beta$ after calibration from the $P_m=120$ MeV/c setting.}
+    \label{fig:beta} 
+\end{figure}
+
+The result of this calibration procedure is a correct $\beta$ distribution for each particle, shown in fig. \ref{fig:beta}. For a more detailed explanation of the hodoscopes calibration procedure refer to [1].
 
 \subsubsection{Threshold Cherenkov Detectors}
 The main function of the Cherenkov (CER) detectors is to identify high momentum charged particles. The detection mechanism relies on the Cherenkov effect, in which a particle that can traverse a transparent medium faster than a photon, will produce a conical shock-wave of radiation due to the electromagnetic disturbance in that medium. The medium's refractive index can be set up as a threshold to trigger Cherenkov radiation based on particles of a particular mass and momentum. Cherenkov radiation produces a conical shockwave in the direction of the particle's path, with the wavefront's angle determined by eq. \ref{eq:cer}, where $\beta = v/c = p/\sqrt{m^2 + p^2}$ and $n$ is the medium index of refraction. For a particle of mass $m$ traveling at speed $v$ to emit Cherenkov radiation, it is required that $v>c/n$ or one can set up $n>1/\beta$. For the gas Cherenkov detectors, the gas pressure is proportional to (n-1), so depending on the gas used and the pressure it is kept at, particles of a particular mass will emit Cherenkov light. Note that due to the expected low coincidence rates and background in the \deep experiment, additional particle identification was not needed at the trigger level. They were used for additional particle identification in the determination of the spectrometers' tracking efficiencies. 
@@ -629,6 +709,10 @@ Only the SHMS is equipped with an additional gas Cherenkov. The noble gas Cheren
 Both the HMS and the SHMS have an aerogel-based Cherenkov detector available for additional clean separation between p/$\pi$/K. The aerogel in the HMS was removed from the stack during the operations of this experiment. Both aerogel detectors have a similar design, a tray containing the aerogel and an aluminum light diffusion box holding the PMTs that read the Cherenkov signals. Particles of certain masses will trigger different Cherenkov responses based on the refractive index of the aerogel. The HMS aerogel detector has an active area of 120 cm $\times$ 70 cm with 9 cm aerogel thickness followed by 25 cm thickness of the light diffusion box. It contains two aerogel trays with indices of refraction of 1.030, and 1.015. The SHMS aerogel has an active area of 113 cm $\times$ 103 cm, with 29 cm thickness (9 cm aerogel thickness). It has four aerogel trays with refractive indices of 1.030, 1.020, 1.015, and 1.011. 
 
 \paragraph{Calibration\/}
+% [1] hgc/ngc calibration https://hallcweb.jlab.org/DocDB/0008/000893/001/HGC_Calibration.pdf
+% [2] ac calib https://hallcweb.jlab.org/DocDB/0008/000802/001/calib_report.pdf
+
+The calibration of the Cherenkov detectors consists of identifying the location of the single photoelectron peak (SPE) in order to accurately convert fADC channels to number of photoelectrons (NPE). These are the signature signals of the particles giving off Cherenkov light. The SPE signal, after pedestal subtraction, is fitted with a gaussian of which the mean is used to obtain a conversion between fADC channel and NPE for each PMT. Each Cherenkov detector requires different cuts depending on the particle of interest, and there are different methods to identify the SPE. Refs. [1] and [2] for calibration procedures of the different Cherenkov detectors.
 
 \subsubsection{Calorimeters}
 \begin{figure}
