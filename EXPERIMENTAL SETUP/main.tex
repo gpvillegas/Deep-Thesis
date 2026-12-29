@@ -712,7 +712,7 @@ Both the HMS and the SHMS have an aerogel-based Cherenkov detector available for
 % [1] hgc/ngc calibration https://hallcweb.jlab.org/DocDB/0008/000893/001/HGC_Calibration.pdf
 % [2] ac calib https://hallcweb.jlab.org/DocDB/0008/000802/001/calib_report.pdf
 
-The calibration of the Cherenkov detectors consists of identifying the location of the single photoelectron peak (SPE) in order to accurately convert fADC channels to number of photoelectrons (NPE). These are the signature signals of the particles giving off Cherenkov light. The SPE signal, after pedestal subtraction, is fitted with a gaussian of which the mean is used to obtain a conversion between fADC channel and NPE for each PMT. Each Cherenkov detector requires different cuts depending on the particle of interest, and there are different methods to identify the SPE. Refs. [1] and [2] for calibration procedures of the different Cherenkov detectors.
+The calibration of the Cherenkov detectors consists of identifying the location of the single photoelectron peak (SPE) in order to accurately convert fADC channels to number of photoelectrons (NPE). These are the signature signals of the particles giving off Cherenkov light. The SPE signal, after pedestal subtraction, is fitted with a gaussian of which the mean is used to obtain a conversion between fADC channel and NPE for each PMT. Each Cherenkov detector requires different cuts depending on the particle of interest, and there are different methods to identify the SPE. See refs. [1] and [2] for calibration procedures of the different Cherenkov detectors.
 
 \subsubsection{Calorimeters}
 \begin{figure}
@@ -731,9 +731,25 @@ The HMS calorimeter consists of 4 vertical stacks of 13 long lead glass blocks c
 The SHMS calorimeter has a different design, the pre-shower layer is a vertical stack of 14 lead glass blocks coupled to a PMT at each end. The shower layer consists of 228 lead blocks arranged in a grid with 14 columns and 16 rows, pointing in the incoming particle direction, each coupled to a PMT at the far end. The pre-shower blocks have the same dimensions as the HMS blocks, while the shower blocks are 8.9 cm $\times$ 8.9 cm $\times$ 50 cm. The effective area of the detector is 120 cm $\times$ 140 cm, with $\sim$20 radiation lengths in thickness. This arrangement almost completely absorbs up to $\approx$10 GeV/c electrons, with an electron detection efficiency $>$98\%.
 
 \paragraph{Calibration\/}
+% [1] cal https://www.sciencedirect.com/science/article/pii/S0168900213004154?via%3Dihub
+
+The SHMS calorimeter was the main detector used for identifying electrons. The detector's particle identification capabilities rely on the accurate determination of where the energy is deposited by different particles. This signature signal is determined by converting ADC channels to energy. The calibration procedure corrects for two effects: light attenuation in the horizontal direction (y-axis in the spectrometer system), and gain differences between the PMTs in the vertical direction (x-axis), which is a result of higher momentum particles hitting lower blocks in the calorimeter than lower momentum ones. The energy deposited per channel is calculated as in eq. \ref{eq:cal_calib} for the $i$th PMT, where $A_i$ is the ADC signal amplitude, $A_{ped,i}$ is the corresponding ADC pedestal, $f(y)$ is the attenuation correction as a function of y-spectrometer, and $c_i$ is the calibration constant which compensates for the gain differences.
+\begin{equation}\label{eq:cal_calib}
+    e_i = c_i(A_i - A_{ped,i})\cdot f(y)
+\end{equation}
+The calibration constants are calculated by selecting good electron events using the Cherenkov detectors and minimizing the variance between the deposited energy estimations by using the calibration constants as parameters. The results of the calorimeter calibration are shown in fig. \ref{fig:cal_calib}, where the energy deposited by electrons is centered at 1 after the calibration. For more details about the calorimeters in Hall C and their calibration see ref. [1]
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/20851_shms_pcaletottracknorm_beforenafter.png}
+    \caption{SHMS normalized energy deposited in the calorimeter, before (blue) and after (red) calibration.}
+    \label{fig:cal_calib} 
+\end{figure}
 
 \section{Data Acquisition and Trigger Logic}\label{section:Data Acquisition and Trigger Logic}
-
+\subsection{HMS Triggers}
+\subsection{SHMS Triggers}
+\subsection{Coincidence Trigger}
 \newpage
 %\printbibliography
 
