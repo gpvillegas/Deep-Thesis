@@ -9,6 +9,7 @@
 %figure packages
 \usepackage{wrapfig}
 \usepackage{subcaption}
+\usepackage{float} %for H on figures
 
 % Useful packages
 \usepackage{chronology}
@@ -23,7 +24,7 @@
 \usepackage{enumitem}
 \usepackage{pifont} % more bullet styles
 \usepackage[cal=dutchcal]{mathalfa} %for lower case \mathcal{}
-
+\usepackage{xfrac} % for nice slanted fractions
 
 % for editing \paragraph{} 4th level heading
 \usepackage{titlesec}
@@ -747,10 +748,105 @@ The calibration constants are calculated by selecting good electron events using
 \end{figure}
 
 \section{Data Acquisition and Trigger Logic}\label{section:Data Acquisition and Trigger Logic}
-\subsection{HMS Triggers}
-\subsection{SHMS Triggers}
+% [1] CODA https://coda.jlab.org/drupal/content/introduction
+% [2] carlos trigger doc https://hallcweb.jlab.org/DocDB/0010/001028/005/trigger_v3.pdf
+
+A very important part of a nuclear physics experiment is the triggering and processing of the experimental data from the detectors. The Data AcQuisition systems (DAQ) control what and when data is read-out, and handle the data processing into digital signals and event data that can be used for experimental analysis. In hall C, the detector electronics are contained in Read-Out Controllers (ROCs) which contain VME/VME64x or VXM (more modern VMEs) crates. Into these are installed Time to Digital Converters (TDCs), Analog to Digital Converters (ADCs), or Scalers which handle the digitization of the incoming data. Hall C uses CAEN V1190 A TDC modules (C1190 TDCs), and 250 MHz Flash ADC modules (FADCs-250). The ROCs are located in the electronics room inside the counting house or inside the HMS/SHMS detector huts. In the HMS the electronics racks are right next to the detectors while in the SHMS there is a separate electronics room shielded from the detector room with most of the racks. In JLab, the hardware and software systems used for data acquisition are encompassed in the CEBAF Online Data Acquisition kit or CODA [1]. 
+
+A trigger setup can be very experiment specific depending on the priorities and particle identification requirements. Currently, there are three main high-level triggers: the hodoscope $\sfrac{3}{4}$, EL REAL, and EL CLEAN. These can be used in single-arm mode, when utilizing only one of the spectrometers, or a combination of these triggers from the HMS and SHMS in coincidence mode. These triggers will be explained in the next sections. During the deuteron experiment, the triggers were set up as follows:
+\begin{description}
+    \item[T1]: SHMS Hodoscope $\sfrac{3}{4}$ (pHODO$\sfrac{3}{4}$) 
+    \item[T2]: SHMS EL REAL (pEL REAL)
+    \item[T3]: HMS Hodoscope $\sfrac{3}{4}$  (hHODO$\sfrac{3}{4}$)
+    \item[T4]: HMS EL REAL (hEL REAL)
+    \item[T5]: [pEL REAL] AND [hHODO$\sfrac{3}{4}$] (COIN)
+    \item[T6]: [pHODO$\sfrac{3}{4}$] AND [hHODO$\sfrac{3}{4}$] (COIN)
+\end{description}
+
+The triggers used for the deuteron experiments were T1, T2, and T6. T6 was the main trigger to take coincidence data on deuterium. T1 was used to take single-arm data on hydrogen for calibrations, and T2 was used during the luminosity scan.
+
+Fig. \ref{fig:trig_overview} shows an overview of the layout of the electronics from the spectrometers. The hodoscopes, Cherenkov detectors, and pre-shower counters have similar setups. Signals from each PMT are sent into FADCs and discriminators which then transmit logic signals to TDCs and scalers. For the pre-shower and Cherenkovs, the sums of all PMT signals are also read into FADCs, TDCs, and scalers. The discriminator signals are used to form different pre-triggers which are then sent to a trigger supervisor or trigger interface (TI) in the counting room which then forms the Level 1 Accept Trigger (L1 Accept). If the pre-triggers are accepted, the L1 Accept is then distributed to all ROCs to read out data. The drift chamber signals are read by TDCs and the shower counter signals are read by FADCs directly inside the spectrometer huts. For a detailed overview of past and current Hall C triggers see ref. [2].
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_BigPicture.pdf}
+    \caption{Hall C HMS/SHMS overview of electronics setup.}
+    \label{fig:trig_overview} 
+\end{figure}
+
+An important aspect of the DAQ systems is measuring the dead time of the experiment. The Electronic Dead Time Monitors (EDTM) are the systems used in Hall C for this purpose. They inject a signal right before the pre-trigger logic is formed, mixing in the signals with the pre-triggers. Then, when the pre-triggers are read, both the electronic and computer dead times are measured. Section \ref{section:EDTM Total Live Time} gives more details about the EDTM system.
+
+\subsection{Pre-Triggers}
+The HMS/SHMS pre-triggers use the hodoscopes, gas Cherenkovs, and calorimeter. These are set up to be used in single-arm mode or coincidence mode, where a pre-trigger from both the HMS and the SHMS are required. The HMS electronics are routed to ROC3 TDCs in the hut, or to ROC1 TDCs and FADCs, and ROC5 scalers in the counting house. The SHMS electronics are routed to ROC4 FADCs or ROC6 TDCs in the hut's electronics room, or to ROC2 TDCs and FADCs, and ROC8 scalers in the counting house.    
+
+\subsubsection{Hodoscope Pre-Trigger}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_hHODO.pdf}
+    \caption{HMS hodoscope electronics diagram.}
+    \label{fig:trig_hhodo} 
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_pHODO.pdf}
+    \caption{SHMS hodoscope electronics diagram.}
+    \label{fig:trig_phodo} 
+\end{figure}
+
+The hodoscope pre-trigger, named hHODO$\sfrac{3}{4}$ for the HMS and pHODO$\sfrac{3}{4}$ for the SHMS, requires signals from 3 out of the 4 scintillator planes in order to form a trigger. Figs. \ref{fig:trig_hhodo} and \ref{fig:trig_phodo} show the electronics diagrams of how this trigger is formed for both spectrometers. Each hodoscope plane is composed of vertically/horizontally stacked scintillator bars with a PMT coupled at each end. The PMT signals are separated by side, positive/negative, of a plane. The signals from one side are sent into a splitter where a third of it is sent directly to FADCs. The remaining $\sfrac{2}{3}$ is sent to a discriminator where it is routed to TDCs and scalers before the trigger logic is formed. The per-plane pre-triggers are named h1X/s1X, h1Y/s1Y, h2X/s2X, and h2Y/s2Y, for the HMS/SHMS respectively. They involve the combined signal of the two sides of a plane (positive and negative). In other words, for a plane pre-trigger to form it is only required that any PMT from a side plus any other from the other side are fired, irrespective of which paddle the PMTs belong to. This configuration requires significantly less electronics when compared to forming a paddle signal and then adding all individual paddles to form a plane, and it does not significantly increase the number of accidentals. The combined signals from the front/back planes can form the pre-triggers h1/s1, and h2/s2, which only require $\sfrac{1}{2}$ planes to fire. These used to form the time-of-flight trigger (STOF = h1  AND h2) which is no longer used. The per-plane pre-triggers are then combined to form the hHODO$\sfrac{3}{4}$/pHODO$\sfrac{3}{4}$ pre-trigger. All individual pre-triggers are sent to TDCs and scalers. 
+
+\subsubsection{Calorimeter Pre-Triggers}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_hCAL.pdf}
+    \caption{HMS calorimeter electronics diagram.}
+    \label{fig:trig_hcal} 
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_pCAL.pdf}
+    \caption{SHMS calorimeter electronics diagram.}
+    \label{fig:trig_pcal} 
+\end{figure}
+
+The calorimeter has several pre-triggers based on the layer the signal is coming from. The HMS calorimeter has four layers of lead glass blocks coupled to a PMT at one or two ends. The electronics setup diagram is shown in fig. \ref{fig:trig_hcal}.The layers are named hA, which forms the pre-shower, and together with hB, hC, and hD, all form the shower. All PMT signals are sent to a splitter after which half is sent to FADCs, and the other half is sent to be summed per layer. The layer sum logic is shown in fig. \ref{fig:trig_hcal}. The signals from plane hA form the pre-shower sum which then based on the voltage threshold can form the hPreSh LO/HI pre-trigger if the signal is below -40 mV or -60 mV respectively. Additionally, the signals from all layers are combined to form the shower sum which can then form the hSHOWER LO pre-trigger if the signal passes a -45 mV threshold. Each layer pre-trigger, and the sums are sent to FADCs, and the hPreSh LO/HI and hSHOWER LO pre-triggers are sent to TDCs and scalers.
+
+The SHMS has a simpler setup using only the pre-shower layer. The signals from all PMTs in the pre-shower are sent to a splitter after which half of the signal is sent to FADCs in the hut electronics room, and the other half is summed and used to form the pPreSh LO/HI pre-triggers, with a lower and higher voltage thresholds respectively. The pre-triggers are sent to TDCs and scalers in the counting house. The shower layer does not form any triggers. The signals from all PMT's are sent to the hut's FADCs.
+
+\subsubsection{HMS/SHMS Single-Arm Triggers}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_hSINGLES.pdf}
+    \caption{HMS single-arm mode trigger setup diagram.}
+    \label{fig:trig_hsingles} 
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_pSINGLES.pdf}
+    \caption{SHMS single-arm mode trigger setup diagram.}
+    \label{fig:trig_psingles} 
+\end{figure}
+
+Each spectrometer can be used independently in single-arm mode. The pre-triggers from each of the trigger detectors are combined to form new pre-triggers and ultimately send to the TI to form the L1 Accept Trigger. The final main pre-triggers are the standard HODO$\sfrac{3}{4}$, EL REAL, and EL CLEAN. EL REAL, in addition to HODO$\sfrac{3}{4}$, requires the pre-triggers from the lower threshold pre-shower and Cherenkov OR the pre-triggers from the higher pre-shower and shower. EL CLEAN, in addition to HODO$\sfrac{3}{4}$, requires all other pre-triggers mentioned above. See figs. \ref{fig:trig_hsingles} and \ref{fig:trig_psingles} for the logic composition of these triggers. In order to guarantee that each event has a reference time, a copy of the HODO$\sfrac{3}{4}$ OR the EL REAL pre-trigger is taken as the reference time. Once one of the three main pre-triggers is accepted, the L1 Accept signal is distributed back to all ROCs in the counting house and spectrometer huts to read out the data.
+
+\subsubsection{Other Triggers}
+
+Other pre-triggers not detailed here are the Cherenkov detector pre-triggers. All follow a similar electronics setup where the PMT signals are sent to a splitter, then half is sent to FADCs, and half is used to make the pre-trigger with a threshold of -50 mV, which then is read by TDCs and scalers. For detailed diagrams for the Cherenkov detector electronics see ref. [2]
+
 \subsection{Coincidence Trigger}
-\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/DeutMeet_TriggerConfig_COIN.pdf}
+    \caption{HMS/SMS coincidence trigger setup diagram.}
+    \label{fig:trig_coin} 
+\end{figure}
+
+When the spectrometers are used in coincidence mode, their pre-triggers are sent to a NIM coincidence module, where the signal that arrives first will start a time window in which the coincidence can form. If the pre-trigger from the other spectrometer arrives within the time window, the coincidence signal is sent to the TI in ROC2, which will then spread the L1 Accept to all ROCs to record data in the FADCs, TDCs, and scalers. The reference times associated with the coincidence will be read by FADCs and TDCs for their respective spectrometer.
+
+%\newpage
 %\printbibliography
 
 \end{document}

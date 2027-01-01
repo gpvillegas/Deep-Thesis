@@ -707,8 +707,25 @@ The relative systematic contributions for each kinematic along with the total sy
 The kinematic systematic uncertainties were added in quadrature, together with the normalization uncertainties and statistical error for overlapping bins when combining the settings. Refer to section [] for a detailed breakdown of the uncertainties for all bins.
 
 \subsection{Uncertainty due to Target Walls Contribution}\label{section:Uncertainty due to Target Walls Contribution}
+%[1] carlos deep paper arXiv:2008.08058v3
 
-The target wall uncertainty arises from the electron interacting with the aluminum vessel of the target. Assuming that these reactions are constant across the missing energy spectrum, one can estimate this contribution by isolating a section in the negative 
+The target wall uncertainty arises from the electron interacting with the aluminum vessel of the target. Assuming that these reactions are constant across the missing energy spectrum, one can estimate this contribution by isolating a section in the negative region of the missing energy and then looking at the $Z_{tar}$ distribution. The data was processed with the event selection cuts from the standard analysis, detailed in section \ref{section:Event Selection}, to focus on those events which would pass the regular event selection but would be underneath the missing energy distribution. Then, one can take the ratio of the $Z_{tar}$ histogram with the missing energy cut over the original $Z_{tar}$ histogram with no additional cuts to get an estimate of the target wall contribution. In order to focus only on the target end caps, a cut on $Z_{tar}$ was placed from [-7,-3] and [3,7]. For this study, each \deep setting produced a different result due to the differences in the underlying \deep yield, with the lowest contribution in the lowest $P_m=120$ MeV/c setting, and highest in the highest $P_m=800,900$ MeV/c settings. For a similar study done for the previous instance of the deuteron experiment, see in the supplemental materials of ref. [1].
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.40\textwidth]{plots/Em_pm120_2.png}
+    \includegraphics[width=0.40\textwidth]{plots/ZT_pm120_2.png}
+    \includegraphics[width=0.40\textwidth]{plots/Em_pm580_1.png}
+    \includegraphics[width=0.40\textwidth]{plots/ZT_pm580_1.png}
+    \includegraphics[width=0.40\textwidth]{plots/Em_pm800.png}
+    \includegraphics[width=0.40\textwidth]{plots/ZT_pm800.png}
+    \includegraphics[width=0.40\textwidth]{plots/Em_pm900.png}
+    \includegraphics[width=0.40\textwidth]{plots/ZT_pm900.png}
+    \caption{Target Wall Contributions. On the left, the missing energy spectrum for all \deep settings, the red lines denote the cut on the negative side where most of the target wall contribution is expected to be. On the right, the $Z_{tar}$ distribution for each setting. The black lines denote where the target cell end caps are. }
+    \label{fig:tgt_wall_cont} 
+\end{figure}
+
 
 \subsection{Uncertainty due to Spectrometer Acceptance}\label{section:Uncertainty due to Spectrometer Acceptance}
 
